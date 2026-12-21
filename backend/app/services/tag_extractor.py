@@ -1,6 +1,8 @@
 import os
 from anthropic import Anthropic
 
+from app.services.claude import CLAUDE_MODEL, NO_THINKING, first_text
+
 
 def extract_research_tags(papers: list) -> list[str]:
     if not papers:
@@ -45,12 +47,13 @@ Requirements:
 """
 
         response = client.messages.create(
-            model="claude-sonnet-4-20250514",
+            model=CLAUDE_MODEL,
+            thinking=NO_THINKING,
             max_tokens=150,
             messages=[{"role": "user", "content": prompt}]
         )
 
-        raw_text = response.content[0].text.strip()
+        raw_text = first_text(response).strip()
         tags = []
 
         for line in raw_text.split("\n"):

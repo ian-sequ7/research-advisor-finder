@@ -2,6 +2,8 @@ import os
 import re
 from anthropic import Anthropic
 
+from app.services.claude import CLAUDE_MODEL, NO_THINKING, first_text
+
 EXPLANATION_MAX_TOKENS = 400
 
 
@@ -22,12 +24,13 @@ Also provide a brief breakdown:
 - Research Fit: [High/Medium/Low] - [1 sentence about methodology/approach fit]"""
 
     response = client.messages.create(
-        model="claude-sonnet-4-20250514",
+        model=CLAUDE_MODEL,
+        thinking=NO_THINKING,
         max_tokens=EXPLANATION_MAX_TOKENS,
         messages=[{"role": "user", "content": prompt}]
     )
 
-    raw_text = response.content[0].text
+    raw_text = first_text(response)
 
     explanation, breakdown = _parse_explanation_response(raw_text)
 

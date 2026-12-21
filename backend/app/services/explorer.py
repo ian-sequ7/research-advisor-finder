@@ -11,6 +11,7 @@ from sqlalchemy.orm import Session
 from sqlalchemy import text
 
 from app.services.embeddings import get_embedding
+from app.services.claude import CLAUDE_MODEL, NO_THINKING, first_text
 from app.models import Paper, Faculty
 
 DEFAULT_PAPERS_PER_ROUND = 4
@@ -173,12 +174,13 @@ Respond in this exact JSON format:
 
     try:
         response = client.messages.create(
-            model="claude-sonnet-4-20250514",
+            model=CLAUDE_MODEL,
+            thinking=NO_THINKING,
             max_tokens=PREFERENCE_EXTRACTION_MAX_TOKENS,
             messages=[{"role": "user", "content": prompt}]
         )
 
-        result = json.loads(response.content[0].text)
+        result = json.loads(first_text(response))
     except (APIError, APIConnectionError, RateLimitError, APITimeoutError) as e:
         result = {
             "liked": [],
@@ -229,12 +231,13 @@ Respond in JSON format:
 
     try:
         response = client.messages.create(
-            model="claude-sonnet-4-20250514",
+            model=CLAUDE_MODEL,
+            thinking=NO_THINKING,
             max_tokens=DIRECTION_SYNTHESIS_MAX_TOKENS,
             messages=[{"role": "user", "content": prompt}]
         )
 
-        result = json.loads(response.content[0].text)
+        result = json.loads(first_text(response))
     except (APIError, APIConnectionError, RateLimitError, APITimeoutError):
         result = {
             "title": "Research Direction",
@@ -307,11 +310,12 @@ Top paper: {data['top_paper_title'] if data['top_paper_title'] else 'N/A'}"""
 
         try:
             explanation_response = client.messages.create(
-                model="claude-sonnet-4-20250514",
+                model=CLAUDE_MODEL,
+                thinking=NO_THINKING,
                 max_tokens=FACULTY_EXPLANATION_MAX_TOKENS,
                 messages=[{"role": "user", "content": explanation_prompt}]
             )
-            explanation = explanation_response.content[0].text.strip()
+            explanation = first_text(explanation_response).strip()
         except (APIError, APIConnectionError, RateLimitError, APITimeoutError):
             explanation = f"Research focus aligns with {', '.join(data['research_tags'][:3] if data['research_tags'] else ['your interests'])}."
 

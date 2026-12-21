@@ -2,6 +2,8 @@ import fitz
 from docx import Document
 from io import BytesIO
 from anthropic import Anthropic
+
+from app.services.claude import CLAUDE_MODEL, NO_THINKING, first_text
 import os
 
 CV_MAX_CHARS = 15000
@@ -39,7 +41,8 @@ def summarize_research_interests(cv_text: str) -> str:
         cv_text = cv_text[:CV_MAX_CHARS]
 
     response = client.messages.create(
-        model="claude-sonnet-4-20250514",
+        model=CLAUDE_MODEL,
+        thinking=NO_THINKING,
         max_tokens=CV_SUMMARY_MAX_TOKENS,
         messages=[
             {
@@ -60,4 +63,4 @@ Research Interest Summary:"""
             }
         ]
     )
-    return response.content[0].text
+    return first_text(response)
