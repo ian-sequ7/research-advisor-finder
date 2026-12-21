@@ -7,8 +7,12 @@ DATABASE_URL = os.environ.get(
     "postgresql://postgres:postgres@localhost:5432/advisor_finder"
 )
 
-if DATABASE_URL.startswith("postgres://"):
-    DATABASE_URL = DATABASE_URL.replace("postgres://", "postgresql://", 1)
+# Name the driver explicitly. SQLAlchemy 2.1 made psycopg (v3) the default for
+# "postgresql://", but this app ships psycopg2-binary, so a bare URL crashes at startup.
+for prefix in ("postgres://", "postgresql://"):
+    if DATABASE_URL.startswith(prefix):
+        DATABASE_URL = "postgresql+psycopg2://" + DATABASE_URL[len(prefix):]
+        break
 
 engine = create_engine(DATABASE_URL)
 
