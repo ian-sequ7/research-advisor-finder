@@ -1,7 +1,6 @@
+import logging
 from fastapi import APIRouter, Depends, HTTPException, Request
 from sqlalchemy.orm import Session
-from slowapi import Limiter
-from slowapi.util import get_remote_address
 
 from app.database import get_db
 from app.models import Paper, Faculty
@@ -18,8 +17,10 @@ from app.services.explorer import (
     match_faculty_to_direction, generate_exploration_prompt
 )
 
+from app.limiter import limiter, ai_cap
+
+logger = logging.getLogger(__name__)
 router = APIRouter()
-limiter = Limiter(key_func=get_remote_address)
 
 
 def _get_faculty_names(papers: list[Paper], db: Session) -> dict[int, str]:
@@ -50,6 +51,7 @@ def _paper_to_response(paper: Paper, faculty_names: dict[int, str]) -> ExplorePa
 
 @router.post("/start", response_model=ExploreStartResponse)
 @limiter.limit("20/minute")
+@ai_cap
 def start_exploration(request: Request, body: ExploreStartRequest, db: Session = Depends(get_db)):
     try:
         session = create_session(body.initial_interest)
@@ -84,14 +86,16 @@ def start_exploration(request: Request, body: ExploreStartRequest, db: Session =
     except HTTPException:
         raise
     except Exception as e:
+        logger.exception("explore request failed")
         raise HTTPException(
             status_code=500,
-            detail=f"Failed to start exploration session: {str(e)}"
+            detail="Failed to start exploration session. Please try again."
         )
 
 
 @router.post("/respond", response_model=ExploreRespondResponse)
 @limiter.limit("40/minute")
+@ai_cap
 def respond_to_exploration(request: Request, body: ExploreRespondRequest, db: Session = Depends(get_db)):
     try:
         session = get_session(body.session_id)
@@ -141,14 +145,16 @@ def respond_to_exploration(request: Request, body: ExploreRespondRequest, db: Se
     except HTTPException:
         raise
     except Exception as e:
+        logger.exception("explore request failed")
         raise HTTPException(
             status_code=500,
-            detail=f"Failed to process exploration response: {str(e)}"
+            detail="Failed to process exploration response. Please try again."
         )
 
 
 @router.post("/finish", response_model=ExploreFinishResponse)
 @limiter.limit("20/minute")
+@ai_cap
 def finish_exploration(request: Request, body: ExploreFinishRequest, db: Session = Depends(get_db)):
     try:
         session = get_session(body.session_id)
@@ -181,7 +187,8 @@ def finish_exploration(request: Request, body: ExploreFinishRequest, db: Session
     except HTTPException:
         raise
     except Exception as e:
+        logger.exception("explore request failed")
         raise HTTPException(
             status_code=500,
-            detail=f"Failed to finish exploration: {str(e)}"
+            detail="Failed to finish exploration. Please try again."
         )

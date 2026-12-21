@@ -1,20 +1,21 @@
 # Pinned after the Nov 2026 crash: an unpinned rebuild pulled SQLAlchemy 2.1 (new default
-# Postgres driver) and new major versions of anthropic, openai and starlette.
-# Versions marked "known good" match the last working local environment.
-fastapi==0.128.0          # known good
-starlette==0.50.0         # known good
-uvicorn>=0.27.0,<0.40
-sqlalchemy==2.0.45        # known good
-psycopg2-binary==2.9.11   # known good
-pgvector==0.4.2           # known good
-pydantic==2.12.5          # known good
-pydantic-settings>=2.1.0,<3
-openai==2.14.0            # known good
-anthropic==0.75.0         # known good
-requests==2.32.5          # known good
-python-dotenv==1.2.1      # known good
-numpy==2.4.0              # known good
-PyMuPDF>=1.24.0,<2
-python-docx>=1.1.0,<2
-python-multipart>=0.0.9,<0.1
+# Postgres driver) and new major versions of anthropic and openai.
+# Dec 2026 security update: fastapi/starlette, requests, python-dotenv and python-multipart
+# raised to versions with no known vulnerabilities (pip-audit). Re-run pip-audit before bumping.
+fastapi==0.168.4
+starlette==1.11.2
+uvicorn==0.58.0
+sqlalchemy==2.0.45
+psycopg2-binary==2.9.11
+pgvector==0.4.2
+pydantic==2.12.5
+pydantic-settings==2.16.4
+openai==2.14.0
+anthropic==0.75.0
+requests==2.34.2
+python-dotenv==1.2.4
+numpy==2.4.0
+PyMuPDF==1.28.2
+python-docx==1.2.0
+python-multipart==0.0.37
 slowapi==0.1.10

@@ -10,18 +10,18 @@ VECTOR_SEARCH_LIMIT = 50
 MAX_PAPERS_PER_FACULTY = 5
 
 
-def _build_university_filter(universities: list[str]) -> str:
+def _build_university_filter(universities: list[str], params: dict) -> str:
     """
-    Build a SQL filter clause for university partial matching.
-    Matches affiliations that start with any of the university names.
+    Build a SQL filter clause for university prefix matching.
+    Values go in as bind parameters (added to params), never pasted into the SQL text.
     """
-    def sanitize(uni: str) -> str:
-        return uni.replace("'", "''").replace("%", "").replace("_", "")
-
-    conditions = " OR ".join(
-        f"affiliation ILIKE '{sanitize(uni)}%'" for uni in universities
-    )
-    return f"({conditions})"
+    conditions = []
+    for i, uni in enumerate(universities):
+        key = f"uni_{i}"
+        # escape LIKE wildcards so a name matches literally
+        params[key] = uni.replace("\\", "\\\\").replace("%", "\\%").replace("_", "\\_") + "%"
+        conditions.append(f"affiliation ILIKE :{key}")
+    return "(" + " OR ".join(conditions) + ")"
 
 
 def search_faculty_fulltext(
@@ -43,7 +43,7 @@ def search_faculty_fulltext(
     }
 
     if universities:
-        where_clauses.append(_build_university_filter(universities))
+        where_clauses.append(_build_university_filter(universities, params))
 
     where_sql = " AND ".join(where_clauses)
 
@@ -81,7 +81,7 @@ def search_faculty_by_embedding(
     }
 
     if universities:
-        where_clauses.append(_build_university_filter(universities))
+        where_clauses.append(_build_university_filter(universities, params))
 
     where_sql = " AND ".join(where_clauses)
 
@@ -168,7 +168,7 @@ def search_faculty_hybrid(
     }
 
     if universities:
-        where_clauses.append(_build_university_filter(universities))
+        where_clauses.append(_build_university_filter(universities, params))
 
     where_sql = " AND ".join(where_clauses)
 

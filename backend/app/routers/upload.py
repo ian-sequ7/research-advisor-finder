@@ -1,8 +1,8 @@
+import logging
+
 from fastapi import APIRouter, UploadFile, File, HTTPException, Query, Depends, Request
 from sqlalchemy.orm import Session
 from typing import Optional
-from slowapi import Limiter
-from slowapi.util import get_remote_address
 
 from app.database import get_db
 from app.schemas import CVUploadResponse
@@ -10,14 +10,17 @@ from app.services.cv_parser import extract_text, summarize_research_interests
 from app.services.embeddings import get_embedding
 from app.services.search import search_faculty_by_embedding
 
+from app.limiter import limiter, ai_cap
+
+logger = logging.getLogger(__name__)
 router = APIRouter()
-limiter = Limiter(key_func=get_remote_address)
 
 MAX_FILE_SIZE = 10 * 1024 * 1024
 
 
 @router.post("/cv", response_model=CVUploadResponse)
 @limiter.limit("10/minute")
+@ai_cap
 async def upload_cv(
     request: Request,
     file: UploadFile = File(...),
@@ -26,6 +29,9 @@ async def upload_cv(
     universities: Optional[list[str]] = Query(default=None),
     db: Session = Depends(get_db),
 ):
+    if universities and (len(universities) > 60 or any(len(u) > 100 for u in universities)):
+        raise HTTPException(status_code=400, detail="Too many or too long university filters")
+
     if not file.filename:
         raise HTTPException(status_code=400, detail="No filename provided")
 
@@ -39,7 +45,8 @@ async def upload_cv(
     try:
         file_bytes = await file.read()
     except Exception as e:
-        raise HTTPException(status_code=400, detail=f"Error reading file: {str(e)}")
+        logger.warning("CV read failed: %s", e)
+        raise HTTPException(status_code=400, detail="Could not read the uploaded file")
 
     if len(file_bytes) > MAX_FILE_SIZE:
         raise HTTPException(
@@ -52,7 +59,8 @@ async def upload_cv(
     try:
         cv_text = extract_text(file_bytes, file.filename)
     except Exception as e:
-        raise HTTPException(status_code=400, detail=f"Error parsing file: {str(e)}")
+        logger.warning("CV parse failed: %s", e)
+        raise HTTPException(status_code=400, detail="Could not parse the file. Try another PDF or DOCX.")
 
     if not cv_text.strip():
         raise HTTPException(status_code=400, detail="Could not extract text from file")
@@ -60,18 +68,14 @@ async def upload_cv(
     try:
         interests_summary = summarize_research_interests(cv_text)
     except Exception as e:
-        raise HTTPException(
-            status_code=500,
-            detail=f"Error analyzing CV: {str(e)}"
-        )
+        logger.exception("CV analysis failed")
+        raise HTTPException(status_code=502, detail="CV analysis is unavailable right now. Please try again later.")
 
     try:
         query_embedding = get_embedding(interests_summary)
     except Exception as e:
-        raise HTTPException(
-            status_code=500,
-            detail=f"Error generating embedding: {str(e)}"
-        )
+        logger.exception("Embedding failed")
+        raise HTTPException(status_code=502, detail="Search is unavailable right now. Please try again later.")
 
     search_results = search_faculty_by_embedding(
         db=db,

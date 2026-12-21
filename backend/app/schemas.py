@@ -1,5 +1,8 @@
 from pydantic import BaseModel, Field
-from typing import Optional, List
+from typing import Annotated, Optional, List
+
+# Input caps: every text field here is sent to a paid AI API, so unbounded input = unbounded cost.
+UniversityName = Annotated[str, Field(min_length=1, max_length=100)]
 import uuid
 
 
@@ -34,13 +37,13 @@ class SearchResult(BaseModel):
 
 
 class SearchRequest(BaseModel):
-    query: str
-    limit: int = 10
-    min_h_index: int = 0
-    universities: Optional[List[str]] = None
+    query: str = Field(min_length=1, max_length=1000)
+    limit: int = Field(default=10, ge=1, le=50)
+    min_h_index: int = Field(default=0, ge=0, le=1000)
+    universities: Optional[List[UniversityName]] = Field(default=None, max_length=60)
 
 class ExplanationRequest(BaseModel):
-    interests: str
+    interests: str = Field(min_length=1, max_length=4000)
     faculty_id: int
 
 
@@ -99,7 +102,7 @@ class ExploreRespondResponse(BaseModel):
 
 
 class ExploreFinishRequest(BaseModel):
-    session_id: str
+    session_id: str = Field(pattern=r'^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$')
 
 
 class FacultyMatch(BaseModel):

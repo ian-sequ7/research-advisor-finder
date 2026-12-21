@@ -1,7 +1,5 @@
 from fastapi import APIRouter, Depends, Request
 from sqlalchemy.orm import Session
-from slowapi import Limiter
-from slowapi.util import get_remote_address
 
 from app.database import get_db
 from app.schemas import ExplanationRequest, ExplanationResponse, SearchRequest, SearchResult
@@ -11,11 +9,13 @@ from app.services.query_expansion import expand_query
 from app.services.search import search_faculty_hybrid
 from app.models import Faculty, Paper
 
+from app.limiter import limiter, ai_cap
+
 router = APIRouter()
-limiter = Limiter(key_func=get_remote_address)
 
 @router.post("/", response_model=list[SearchResult])
 @limiter.limit("30/minute")
+@ai_cap
 def search_faculty(request: Request, body: SearchRequest, db: Session = Depends(get_db)):
     expanded_query = expand_query(body.query)
     query_embedding = get_embedding(expanded_query)
@@ -30,6 +30,7 @@ def search_faculty(request: Request, body: SearchRequest, db: Session = Depends(
 
 @router.post("/explain", response_model=ExplanationResponse)
 @limiter.limit("20/minute")
+@ai_cap
 def explain_match(request: Request, body: ExplanationRequest, db: Session = Depends(get_db)):
     faculty = db.query(Faculty).filter(Faculty.id == body.faculty_id).first()
     if not faculty:
