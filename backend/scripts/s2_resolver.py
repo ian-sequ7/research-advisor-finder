@@ -10,9 +10,10 @@ fullest profile.
 import os
 import re
 import time
-import unicodedata
 
 import requests
+
+from names import clean_name, names_match
 
 S2_API = "https://api.semanticscholar.org/graph/v1"
 SEARCH_FIELDS = "name,affiliations,paperCount,hIndex,citationCount"
@@ -82,40 +83,6 @@ _SCHOOL_NAMES = {
 }
 # Labels that start with "UC" name the campus next ("UC Berkeley CS", "UC Davis ...").
 _UC_CAMPUS = {"Berkeley": "berkeley", "Davis": "davis", "Irvine": "irvine"}
-
-
-def clean_name(name: str) -> str:
-    """Drop notes like "(UPenn)" and collapse spaces."""
-    return " ".join(re.sub(r"\([^)]*\)", " ", name).split())
-
-
-_SUFFIXES = {"jr", "sr", "ii", "iii", "iv"}
-
-
-def _norm(name: str) -> list[str]:
-    """Lowercase ASCII name parts, without suffixes like "Jr." or "III"
-    (Semantic Scholar profiles usually leave them out). A hyphenated part stays one
-    part ("Safavi-Naeini" -> "safavinaeini"), so "Hernandez-Reynoso" != "Reynoso"."""
-    text = unicodedata.normalize("NFKD", name).encode("ascii", "ignore").decode()
-    parts = [re.sub(r"[^a-z]", "", w) for w in re.split(r"[\s.,]+", text.lower())]
-    parts = [p for p in parts if p]
-    while len(parts) > 1 and parts[-1] in _SUFFIXES:
-        parts.pop()
-    return parts
-
-
-def names_match(candidate: str, listed: str) -> bool:
-    """Same last name, and first names agree (a full first name or a matching initial).
-
-    "Michael I. Jordan" and "M. Jordan" match "Michael Jordan"; "Mark Jordan" does not.
-    """
-    c, ls = _norm(candidate), _norm(listed)
-    if not c or not ls or c[-1] != ls[-1]:
-        return False
-    cf, lf = c[0], ls[0]
-    if len(cf) == 1 or len(lf) == 1:
-        return cf[0] == lf[0]
-    return cf == lf
 
 
 def school_terms(label: str) -> list[str]:

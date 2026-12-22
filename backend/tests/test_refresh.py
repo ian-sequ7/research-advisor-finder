@@ -1,0 +1,117 @@
+"""The refresh job's decisions: status, faculty-list name, duplicates. No DB, no network."""
+
+import pathlib
+import sys
+from types import SimpleNamespace
+
+sys.path.insert(0, str(pathlib.Path(__file__).parents[1] / "scripts"))
+
+import refresh_faculty as rf  # noqa: E402
+
+
+def test_orcid_naming_the_school_means_active():
+    assert rf.decide_status(
+        ["Harvard T.H. Chan School of Public Health"], (0, 0), "Harvard_Biostatistics"
+    ) == ("active", "orcid", None)
+
+
+def test_most_recent_papers_at_school_means_active():
+    assert rf.decide_status(None, (53, 57), "Harvard CS") == ("active", "papers", None)
+
+
+def test_orcid_elsewhere_but_papers_at_school_stays_active():
+    # people often list only a hospital or institute in ORCID
+    assert (
+        rf.decide_status(["Broad Institute"], (20, 25), "MIT Biological Engineering")[0]
+        == "active"
+    )
+
+
+def test_orcid_elsewhere_and_papers_elsewhere_means_moved():
+    status, source, note = rf.decide_status(
+        ["Indian Institute of Science Bangalore"], (0, 8), "Rutgers Computer Science"
+    )
+    assert (status, source) == ("moved", "orcid")
+    assert "Indian Institute of Science" in note
+
+
+def test_no_orcid_and_no_recent_papers_at_school_means_moved():
+    assert rf.decide_status(None, (0, 6), "Princeton SPIA")[:2] == ("moved", "papers")
+
+
+def test_one_odd_paper_does_not_move_anyone():
+    # Vasconcelos: one 2026 paper listing Northwestern, rest UCSD
+    assert rf.decide_status(None, (9, 10), "UCSD ECE")[0] == "active"
+
+
+def test_too_few_recent_papers_is_unconfirmed_not_moved():
+    assert rf.decide_status(None, (0, 2), "UCLA English")[0] == "unconfirmed"
+    assert rf.decide_status([], (0, 0), "UCLA English")[0] == "unconfirmed"
+
+
+def test_listed_name_prefers_the_faculty_list_spelling():
+    assert rf.listed_name("J. Hoffmann", ["Jan Hoffmann", "Ana Lee"]) == "Jan Hoffmann"
+
+
+def test_listed_name_keeps_a_full_stored_name_with_no_list_entry():
+    assert rf.listed_name("Gall Kenneth", []) == "Gall Kenneth"
+    assert rf.listed_name("T. K. Butrus", []) is None
+
+
+def test_listed_name_ambiguous_list_gives_up():
+    assert rf.listed_name("J. Wang", ["Jing Wang", "Jun Wang"]) is None
+
+
+def _row(i, name, label):
+    return SimpleNamespace(id=i, name=name, affiliation=label)
+
+
+def test_same_person_at_same_school_is_a_duplicate():
+    row = _row(1, "L. Kaelbling", "MIT")
+    others = [_row(2, "Leslie Pack Kaelbling", "MIT CS")]
+    assert rf.same_person_elsewhere("Leslie Kaelbling", row, others).id == 2
+
+
+def test_same_name_at_another_school_is_not_a_duplicate():
+    row = _row(1, "P. Diamond", "UCSD Physics")
+    assert (
+        rf.same_person_elsewhere(
+            "Patrick Diamond", row, [_row(2, "Peter Diamond", "MIT Economics")]
+        )
+        is None
+    )
+
+
+def test_initials_never_count_as_a_duplicate():
+    row = _row(1, "J. Wang", "UCLA CS")
+    assert (
+        rf.same_person_elsewhere("J. Wang", row, [_row(2, "Jing Wang", "UCLA CS")])
+        is None
+    )
+    assert (
+        rf.same_person_elsewhere("Jing Wang", row, [_row(2, "J. Wang", "UCLA Stats")])
+        is None
+    )
+
+
+def test_lookup_retries_a_surname_first_name(monkeypatch):
+    tried = []
+
+    def fake_find(name, ids):
+        tried.append(name)
+        return {"id": "A1", "orcid": None} if name == "Haotian Jia" else None
+
+    monkeypatch.setattr(rf.oa, "find_author", fake_find)
+    monkeypatch.setattr(rf.oa, "recent_papers_at", lambda *a: (5, 6))
+    info = rf.lookup("Jia Haotian", "UChicago Computer Science")
+    assert tried == ["Jia Haotian", "Haotian Jia"]
+    assert (
+        info["found"] and info["name"] == "Haotian Jia" and info["status"] == "active"
+    )
+
+
+def test_lookup_does_not_reverse_longer_names(monkeypatch):
+    tried = []
+    monkeypatch.setattr(rf.oa, "find_author", lambda n, ids: tried.append(n))
+    assert rf.lookup("Cabral Jean Pierre", "UChicago Booth")["found"] is False
+    assert tried == ["Cabral Jean Pierre"]

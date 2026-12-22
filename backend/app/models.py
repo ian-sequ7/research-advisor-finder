@@ -29,6 +29,15 @@ class Faculty(Base):
 
     created_at = Column(DateTime, server_default=func.now())
 
+    # Filled by scripts/refresh_faculty.py (OpenAlex + ORCID). Added Dec 2026 by
+    # scripts/add_refresh_columns.py: run that BEFORE deploying this model.
+    openalex_id = Column(String(20), unique=True, index=True)
+    orcid = Column(String(40))
+    status = Column(String(20))  # active / unconfirmed / moved / unresolved
+    status_source = Column(String(20))  # orcid / papers / openalex
+    status_note = Column(String(255))  # e.g. where ORCID says they work now
+    checked_at = Column(DateTime)
+
     papers = relationship("Paper", back_populates="faculty")
 
 
