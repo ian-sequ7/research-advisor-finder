@@ -40,7 +40,7 @@ sys.path[:0] = [_HERE, os.path.dirname(_HERE)]  # scripts/ and backend/ (for app
 
 import openalex as oa  # noqa: E402
 import orcid  # noqa: E402
-from names import names_match  # noqa: E402
+from names import clean_name, names_match  # noqa: E402
 from schools import institution_ids, names_school  # noqa: E402
 
 RECENT_YEARS = 3  # "recent papers" = this year and the two before
@@ -81,13 +81,29 @@ def title_overlap(stored: list[str], openalex: list[str]) -> int:
     return sum(1 for t in stored if _norm_title(t) in theirs)
 
 
-def listed_name(stored: str, label_names: list[str]) -> str | None:
-    """The faculty-list spelling of a stored name ("J. Hoffmann" -> "Jan Hoffmann"),
-    or the stored name itself when it is already a full name and no list entry fits."""
-    hits = [n for n in label_names if names_match(stored, n)]
-    if len(hits) == 1:
+def _one_person(stored: str, pool) -> str | None:
+    """The longest list spelling that fits, when every fit is the same person
+    ("Christopher D. Manning" and "Christopher Manning"). None if none or two people."""
+    hits = sorted({n for n in pool if names_match(stored, n)}, key=len, reverse=True)
+    if hits and all(names_match(hits[0], h) for h in hits[1:]):
         return hits[0]
-    return stored if _full_first_name(stored) and not hits else None
+    return None
+
+
+def listed_name(stored: str, label_names, school_names=()) -> str | None:
+    """The faculty-list spelling of a stored name ("J. Hoffmann" -> "Jan Hoffmann").
+
+    Looks in the row's own list first. A full stored name that fits nobody there is
+    kept as it is. Initials that fit nobody there are looked up in every list of
+    the same school (old rows say just "MIT" or "Stanford")."""
+    hit = _one_person(stored, label_names)
+    if hit:
+        return hit
+    if any(names_match(stored, n) for n in label_names):
+        return None  # two different people in its own list fit
+    if _full_first_name(stored):
+        return stored
+    return _one_person(stored, school_names)
 
 
 def _full_first_name(name: str) -> bool:
@@ -224,6 +240,10 @@ def run_rows(db, args, report):
     q = q.order_by(func.random() if args.sample else Faculty.id)
     rows = q.limit(args.limit).all() if args.limit else q.all()
     good = [] if good_mode else db.query(Faculty).filter(~is_suspect).all()
+    by_school: dict[str, list[str]] = {}  # OpenAlex school id -> names in all its lists
+    for label, names in lists.items():
+        for i in institution_ids(label):
+            by_school.setdefault(i, []).extend(names)
     embed = _embedder() if args.apply else None
     print(f"{len(rows)} {args.what} rows to check")
 
@@ -238,7 +258,14 @@ def run_rows(db, args, report):
             "before": f"{row.h_index}/{row.paper_count}",
         }
 
-        name = listed_name(row.name, lists.get(row.affiliation, []))
+        school_names = [
+            n for i in institution_ids(row.affiliation) for n in by_school.get(i, [])
+        ]
+        name = listed_name(row.name, lists.get(row.affiliation, []), school_names)
+        from_initials = False
+        if not name and institution_ids(row.affiliation):
+            # no list has the full name: let OpenAlex find it from the initials
+            name, from_initials = clean_name(row.name), True
         dup = same_person_elsewhere(name, row, good) if name and not good_mode else None
         if dup:
             entry.update(
@@ -255,7 +282,7 @@ def run_rows(db, args, report):
                 entry.update(action="unresolved", why="not found at school", name=name)
             else:
                 a = info["author"]
-                name = info["name"]
+                name = a["display_name"] if from_initials else info["name"]
                 overlap = None
                 if good_mode:
                     stored = [
@@ -308,6 +335,13 @@ def run_rows(db, args, report):
                         why="OpenAlex profile is no bigger",
                         name=name,
                     )
+                elif taken and from_initials:
+                    # "D. Fox" may be a different D. Fox from the one we have
+                    entry.update(
+                        action="unresolved",
+                        why=f"initials fit #{taken.id} {taken.name}, already listed",
+                        name=name,
+                    )
                 elif taken:
                     entry.update(
                         action="delete-duplicate",
@@ -338,6 +372,7 @@ def run_rows(db, args, report):
                 # a good row we just couldn't find keeps showing, as unconfirmed
                 row.status = "unconfirmed" if good_mode else "unresolved"
                 row.status_source = "openalex"
+                row.status_note = entry.get("why", "")[:255]
                 row.checked_at = dt.datetime.now(dt.UTC).replace(tzinfo=None)
             elif entry["action"] == "review":
                 row.status, row.status_source = "unconfirmed", "openalex"

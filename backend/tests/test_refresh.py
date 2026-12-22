@@ -125,3 +125,22 @@ def test_title_overlap_ignores_case_and_punctuation():
 
 def test_title_overlap_ignores_very_short_titles():
     assert rf.title_overlap(["Editorial"], ["Editorial"]) == 0
+
+
+def test_listed_name_finds_initials_in_other_lists_of_the_school():
+    assert (
+        rf.listed_name("D. Katabi", [], ["Dina Katabi", "Jim Smith"]) == "Dina Katabi"
+    )
+
+
+def test_listed_name_merges_spellings_of_one_person():
+    pool = ["Christopher D. Manning", "Christopher Manning"]
+    assert rf.listed_name("C. Manning", [], pool) == "Christopher D. Manning"
+
+
+def test_listed_name_initials_fitting_two_people_is_none():
+    assert rf.listed_name("J. Wang", [], ["Jing Wang", "James Wang"]) is None
+
+
+def test_listed_name_full_name_ignores_school_lists():
+    assert rf.listed_name("Jing Wang", [], ["Jing Wang", "Jing Wang Li"]) == "Jing Wang"
