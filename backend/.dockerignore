@@ -1,0 +1,13 @@
+# Keep secrets, local envs and dev files out of the image (Dockerfile does COPY . .).
+# scripts/ stays in: data jobs run inside the Railway container to reach the private DB.
+.env
+.env.*
+venv/
+.venv/
+**/__pycache__/
+**/*.pyc
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+tests/
+**/.DS_Store

@@ -1,14 +1,22 @@
-import os
+import logging
 import re
-from anthropic import Anthropic
 
-from app.services.claude import CLAUDE_MODEL, NO_THINKING, first_text
+from app.services.claude import (
+    CLAUDE_MODEL,
+    claude_client,
+    NO_THINKING,
+    first_text,
+    strip_markdown,
+)
 
-EXPLANATION_MAX_TOKENS = 400
+logger = logging.getLogger(__name__)
+
+# 400 cut replies off mid-word (seen live); a full reply is about 250-450 tokens.
+EXPLANATION_MAX_TOKENS = 700
 
 
 def generate_explanation(interests: str, faculty_name: str, papers: list[str]) -> dict:
-    client = Anthropic(api_key=os.environ.get("ANTHROPIC_API_KEY"))
+    client = claude_client()
     paper_list = "\n".join(f"- {p}" for p in papers[:5])
 
     prompt = f"""A prospective PhD student is interested in: {interests}
@@ -27,64 +35,100 @@ Also provide a brief breakdown:
         model=CLAUDE_MODEL,
         thinking=NO_THINKING,
         max_tokens=EXPLANATION_MAX_TOKENS,
-        messages=[{"role": "user", "content": prompt}]
+        messages=[{"role": "user", "content": prompt}],
     )
 
     raw_text = first_text(response)
 
-    explanation, breakdown = _parse_explanation_response(raw_text)
+    explanation, breakdown = _parse_explanation_response(
+        raw_text, truncated=response.stop_reason == "max_tokens"
+    )
 
+    return {"explanation": explanation, "breakdown": breakdown}
+
+
+# Breakdown lines start with one of these keys; the level may follow on the same line
+# ("Topic Alignment: High - ...") or on the next one ("Topic Alignment:" then "High - ...").
+_BREAKDOWN_KEYS = {
+    "topic_alignment": re.compile(r"^topic\s*alignment\b[:\s]*(.*)$", re.IGNORECASE),
+    "paper_relevance": re.compile(r"^paper\s*relevance\b[:\s]*(.*)$", re.IGNORECASE),
+    "research_fit": re.compile(r"^research\s*fit\b[:\s]*(.*)$", re.IGNORECASE),
+}
+_LEVEL = re.compile(r"^\[?(high|medium|low)\]?[:\s\-]*(.*)$", re.IGNORECASE)
+# header lines Claude sometimes adds before the breakdown ("Breakdown:", "Brief breakdown:")
+_HEADER = re.compile(r"^(brief\s+)?breakdown:?$", re.IGNORECASE)
+
+
+_ENDS_SENTENCE = re.compile(r"[.!?][\"')\]]*$")
+# "1." / "2)" list markers, which strip_markdown leaves in place
+_NUMBERED = re.compile(r"^\d+[.)]\s+")
+
+
+def _end_at_full_sentence(text: str) -> str:
+    """Cut a reply that hit max_tokens back to its last complete sentence."""
+    if _ENDS_SENTENCE.search(text):
+        return text
+    cut = max(text.rfind(p + " ") for p in ".!?")
+    return text[: cut + 1] if cut > 0 else text
+
+
+def _level_entry(text: str) -> dict | None:
+    match = _LEVEL.match(text)
+    if not match:
+        return None
+    # slice from the original text so names and acronyms keep their case
+    reason = re.sub(r"^[\-\s]+", "", match.group(2).strip())
     return {
-        "explanation": explanation,
-        "breakdown": breakdown
+        "level": match.group(1).capitalize(),
+        "reason": reason[:1].upper() + reason[1:],
     }
 
 
-def _parse_explanation_response(raw_text: str) -> tuple[str, dict | None]:
+def _parse_explanation_response(
+    raw_text: str, truncated: bool = False
+) -> tuple[str, dict | None]:
     try:
-        lines = raw_text.strip().split("\n")
         explanation_lines = []
         breakdown = {}
+        pending_key = None  # key seen on its own line, level expected next
 
-        patterns = {
-            "topic_alignment": r"topic\s*alignment[:\s]*\[?(high|medium|low)\]?[:\s\-]*(.+)",
-            "paper_relevance": r"paper\s*relevance[:\s]*\[?(high|medium|low)\]?[:\s\-]*(.+)",
-            "research_fit": r"research\s*fit[:\s]*\[?(high|medium|low)\]?[:\s\-]*(.+)",
-        }
+        for line in strip_markdown(raw_text).split("\n"):
+            line = _NUMBERED.sub("", line.strip())
+            if not line or _HEADER.match(line):
+                continue
 
-        for line in lines:
-            line_lower = line.lower().strip()
-            matched = False
+            if pending_key:
+                entry = _level_entry(line)
+                key, pending_key = pending_key, None
+                if entry:
+                    breakdown[key] = entry
+                    continue
 
-            for key, pattern in patterns.items():
-                match = re.search(pattern, line_lower, re.IGNORECASE)
+            for key, pattern in _BREAKDOWN_KEYS.items():
+                match = pattern.match(line)
                 if match:
-                    level = match.group(1).capitalize()
-                    reason = match.group(2).strip()
-                    reason = re.sub(r'^[\-\s]+', '', reason)
-                    breakdown[key] = {
-                        "level": level,
-                        "reason": reason.capitalize() if reason else ""
-                    }
-                    matched = True
-                    break
-
-            if not matched and line.strip():
-                if not any(key.replace("_", " ") in line_lower for key in patterns.keys()):
-                    explanation_lines.append(line.strip())
+                    rest = match.group(1).strip()
+                    entry = _level_entry(rest)
+                    if entry:
+                        breakdown[key] = entry
+                    elif not rest:
+                        pending_key = key
+                    break  # breakdown lines never go into the summary
+            else:
+                explanation_lines.append(line)
 
         explanation = " ".join(explanation_lines).strip()
-
-        if not breakdown:
-            breakdown = None
-
-        return explanation, breakdown
+        if truncated:
+            explanation = _end_at_full_sentence(explanation)
+        return explanation, breakdown or None
 
     except Exception as e:
-        print(f"Error parsing explanation response: {e}")
+        logger.warning("failed parsing explanation response: %s", type(e).__name__)
         return raw_text.strip(), None
 
 
-def generate_explanation_simple(interests: str, faculty_name: str, papers: list[str]) -> str:
+def generate_explanation_simple(
+    interests: str, faculty_name: str, papers: list[str]
+) -> str:
     result = generate_explanation(interests, faculty_name, papers)
     return result["explanation"]

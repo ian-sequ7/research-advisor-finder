@@ -1,15 +1,19 @@
 import fitz
 from docx import Document
 from io import BytesIO
-from anthropic import Anthropic
 
-from app.services.claude import CLAUDE_MODEL, NO_THINKING, first_text
-import os
+from app.services.claude import (
+    CLAUDE_MODEL,
+    claude_client,
+    NO_THINKING,
+    first_text,
+    strip_markdown,
+)
 
 CV_MAX_CHARS = 15000
 CV_SUMMARY_MAX_TOKENS = 500
 
-client = Anthropic(api_key=os.getenv("ANTHROPIC_API_KEY"))
+client = claude_client()
 
 
 def extract_text_from_pdf(file_bytes: bytes) -> str:
@@ -59,8 +63,8 @@ Focus on:
 CV Text:
 {cv_text}
 
-Research Interest Summary:"""
+Research Interest Summary:""",
             }
-        ]
+        ],
     )
-    return first_text(response)
+    return strip_markdown(first_text(response))

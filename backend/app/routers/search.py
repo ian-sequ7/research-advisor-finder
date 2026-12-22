@@ -2,7 +2,12 @@ from fastapi import APIRouter, Depends, Request
 from sqlalchemy.orm import Session
 
 from app.database import get_db
-from app.schemas import ExplanationRequest, ExplanationResponse, SearchRequest, SearchResult
+from app.schemas import (
+    ExplanationRequest,
+    ExplanationResponse,
+    SearchRequest,
+    SearchResult,
+)
 from app.services.embeddings import get_embedding
 from app.services.explanations import generate_explanation
 from app.services.query_expansion import expand_query
@@ -13,10 +18,13 @@ from app.limiter import limiter, ai_cap
 
 router = APIRouter()
 
+
 @router.post("/", response_model=list[SearchResult])
-@limiter.limit("30/minute")
 @ai_cap
-def search_faculty(request: Request, body: SearchRequest, db: Session = Depends(get_db)):
+@limiter.limit("30/minute")
+def search_faculty(
+    request: Request, body: SearchRequest, db: Session = Depends(get_db)
+):
     expanded_query = expand_query(body.query)
     query_embedding = get_embedding(expanded_query)
     return search_faculty_hybrid(
@@ -28,28 +36,31 @@ def search_faculty(request: Request, body: SearchRequest, db: Session = Depends(
         universities=body.universities,
     )
 
+
 @router.post("/explain", response_model=ExplanationResponse)
-@limiter.limit("20/minute")
 @ai_cap
-def explain_match(request: Request, body: ExplanationRequest, db: Session = Depends(get_db)):
+@limiter.limit("20/minute")
+def explain_match(
+    request: Request, body: ExplanationRequest, db: Session = Depends(get_db)
+):
     faculty = db.query(Faculty).filter(Faculty.id == body.faculty_id).first()
     if not faculty:
         from fastapi import HTTPException
+
         raise HTTPException(status_code=404, detail="Faculty not found")
 
-    papers = db.query(Paper).filter(
-        Paper.faculty_id == faculty.id
-    ).order_by(Paper.citation_count.desc()).limit(5).all()
+    papers = (
+        db.query(Paper)
+        .filter(Paper.faculty_id == faculty.id)
+        .order_by(Paper.citation_count.desc())
+        .limit(5)
+        .all()
+    )
 
     paper_titles = [p.title for p in papers]
 
-    result = generate_explanation(
-        body.interests,
-        faculty.name,
-        paper_titles
-    )
+    result = generate_explanation(body.interests, faculty.name, paper_titles)
 
     return ExplanationResponse(
-        explanation=result["explanation"],
-        breakdown=result.get("breakdown")
+        explanation=result["explanation"], breakdown=result.get("breakdown")
     )

@@ -1,6 +1,6 @@
-'use client';
+"use client";
 
-import { Badge } from '@/components/ui/badge';
+import { Badge } from "@/components/ui/badge";
 
 interface ResearchTagsProps {
   tags: string[];
@@ -18,11 +18,7 @@ export function ResearchTags({ tags, maxDisplay = 5 }: ResearchTagsProps) {
   return (
     <div className="flex flex-wrap gap-1.5 mt-2">
       {displayTags.map((tag) => (
-        <Badge
-          key={tag}
-          variant="secondary"
-          className="text-xs font-normal"
-        >
+        <Badge key={tag} variant="secondary" className="text-xs font-normal">
           {tag}
         </Badge>
       ))}

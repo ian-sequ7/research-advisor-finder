@@ -1,18 +1,27 @@
-import os
-import uuid
 import json
+import logging
+import uuid
 import threading
 from datetime import datetime, timedelta
 from dataclasses import dataclass, field
 from typing import Optional
 
-from anthropic import Anthropic, APIError, APIConnectionError, RateLimitError, APITimeoutError
+import anthropic
 from sqlalchemy.orm import Session
 from sqlalchemy import text
 
 from app.services.embeddings import get_embedding
-from app.services.claude import CLAUDE_MODEL, NO_THINKING, first_text
-from app.models import Paper, Faculty
+from app.errors import AIResponseError
+from app.services.claude import (
+    CLAUDE_MODEL,
+    NO_THINKING,
+    claude_client,
+    first_text,
+    strip_markdown,
+)
+from app.models import Paper
+
+logger = logging.getLogger(__name__)
 
 DEFAULT_PAPERS_PER_ROUND = 4
 PAPER_DIVERSITY_MULTIPLIER = 3
@@ -25,6 +34,38 @@ _sessions: dict[str, "ExploreSession"] = {}
 _sessions_lock = threading.Lock()
 
 SESSION_TTL = timedelta(hours=1)
+# Sessions live in this process's memory; cap them so a burst of /start calls can't grow it forever.
+MAX_SESSIONS = 500
+# Live sessions one visitor (IP) may hold; opening another drops their own oldest.
+MAX_SESSIONS_PER_OWNER = 3
+# Each round is a paid Claude call; after this many, the user should finish.
+MAX_ROUNDS = 8
+
+# What a Claude call can fail with; Explore falls back to plain defaults on any of these.
+_CLAUDE_FAILURES = (anthropic.AnthropicError, AIResponseError, ValueError)
+
+
+class SessionStoreFull(Exception):
+    """MAX_SESSIONS live sessions already exist."""
+
+
+def _parse_json(text: str) -> dict:
+    """The JSON object in a Claude reply, even when wrapped in ```json fences or prose."""
+    start, end = text.find("{"), text.rfind("}")
+    if start == -1 or end < start:
+        raise ValueError("no JSON object in reply")
+    value = json.loads(text[start : end + 1])
+    if not isinstance(value, dict):
+        raise ValueError("reply JSON is not an object")
+    return value
+
+
+def _str_list(value) -> list[str]:
+    return [v for v in value if isinstance(v, str)] if isinstance(value, list) else []
+
+
+def round_limit_reached(session: "ExploreSession") -> bool:
+    return session.rounds >= MAX_ROUNDS
 
 
 @dataclass
@@ -33,18 +74,32 @@ class ExploreSession:
     initial_interest: str
     shown_paper_ids: list[int] = field(default_factory=list)
     conversation: list[dict] = field(default_factory=list)
-    preferences: dict = field(default_factory=lambda: {"liked": [], "disliked": [], "curious": []})
+    preferences: dict = field(
+        default_factory=lambda: {"liked": [], "disliked": [], "curious": []}
+    )
     created_at: datetime = field(default_factory=datetime.now)
+    owner: str = ""  # client IP that started it
     rounds: int = 0
 
 
-def create_session(initial_interest: str) -> ExploreSession:
+def create_session(initial_interest: str, owner: str = "") -> ExploreSession:
     session_id = str(uuid.uuid4())
     session = ExploreSession(
-        session_id=session_id,
-        initial_interest=initial_interest
+        session_id=session_id, initial_interest=initial_interest, owner=owner
     )
+    now = datetime.now()
     with _sessions_lock:
+        for sid in [
+            k for k, v in _sessions.items() if now - v.created_at > SESSION_TTL
+        ]:
+            del _sessions[sid]
+        # dicts keep insertion order, so this lists the owner's sessions oldest first
+        own = [k for k, v in _sessions.items() if v.owner == owner]
+        for sid in own[: max(0, len(own) - MAX_SESSIONS_PER_OWNER + 1)]:
+            del _sessions[sid]
+        if len(_sessions) >= MAX_SESSIONS:
+            # refuse rather than evict: evicting would cut off someone mid-exploration
+            raise SessionStoreFull()
         _sessions[session_id] = session
     return session
 
@@ -64,13 +119,18 @@ def delete_session(session_id: str) -> None:
         _sessions.pop(session_id, None)
 
 
-def get_diverse_papers(db: Session, interest: str, exclude_ids: list[int], limit: int = DEFAULT_PAPERS_PER_ROUND) -> list[Paper]:
+def get_diverse_papers(
+    db: Session,
+    interest: str,
+    exclude_ids: list[int],
+    limit: int = DEFAULT_PAPERS_PER_ROUND,
+) -> list[Paper]:
     query_embedding = get_embedding(interest)
 
     exclude_clause = ""
     params = {
         "embedding": str(query_embedding),
-        "limit": limit * PAPER_DIVERSITY_MULTIPLIER
+        "limit": limit * PAPER_DIVERSITY_MULTIPLIER,
     }
 
     if exclude_ids:
@@ -89,7 +149,7 @@ def get_diverse_papers(db: Session, interest: str, exclude_ids: list[int], limit
             ORDER BY embedding <=> :embedding
             LIMIT :limit
         """),
-        params
+        params,
     ).fetchall()
 
     if not results:
@@ -108,14 +168,16 @@ def get_diverse_papers(db: Session, interest: str, exclude_ids: list[int], limit
     return diverse_papers
 
 
-def get_similar_papers(db: Session, query: str, exclude_ids: list[int], limit: int = DEFAULT_PAPERS_PER_ROUND) -> list[Paper]:
+def get_similar_papers(
+    db: Session,
+    query: str,
+    exclude_ids: list[int],
+    limit: int = DEFAULT_PAPERS_PER_ROUND,
+) -> list[Paper]:
     query_embedding = get_embedding(query)
 
     exclude_clause = ""
-    params = {
-        "embedding": str(query_embedding),
-        "limit": limit
-    }
+    params = {"embedding": str(query_embedding), "limit": limit}
 
     if exclude_ids:
         exclude_clause = "AND id != ALL(:exclude_ids)"
@@ -131,7 +193,7 @@ def get_similar_papers(db: Session, query: str, exclude_ids: list[int], limit: i
             ORDER BY embedding <=> :embedding
             LIMIT :limit
         """),
-        params
+        params,
     ).fetchall()
 
     paper_ids = [r.id for r in results]
@@ -139,14 +201,16 @@ def get_similar_papers(db: Session, query: str, exclude_ids: list[int], limit: i
 
 
 def extract_preferences_and_refine(session: ExploreSession, user_response: str) -> dict:
-    client = Anthropic(api_key=os.environ.get("ANTHROPIC_API_KEY"))
+    client = claude_client()
 
     conv_context = f"Initial interest: {session.initial_interest}\n"
     conv_context += f"Rounds so far: {session.rounds}\n"
     if session.preferences["liked"]:
         conv_context += f"Previously liked: {', '.join(session.preferences['liked'])}\n"
     if session.preferences["curious"]:
-        conv_context += f"Previously curious about: {', '.join(session.preferences['curious'])}\n"
+        conv_context += (
+            f"Previously curious about: {', '.join(session.preferences['curious'])}\n"
+        )
 
     prompt = f"""Analyze this user's response about research papers they were shown.
 
@@ -177,41 +241,35 @@ Respond in this exact JSON format:
             model=CLAUDE_MODEL,
             thinking=NO_THINKING,
             max_tokens=PREFERENCE_EXTRACTION_MAX_TOKENS,
-            messages=[{"role": "user", "content": prompt}]
+            messages=[{"role": "user", "content": prompt}],
         )
 
-        result = json.loads(first_text(response))
-    except (APIError, APIConnectionError, RateLimitError, APITimeoutError) as e:
-        result = {
-            "liked": [],
-            "disliked": [],
-            "curious": [],
-            "refined_query": user_response,
-            "is_converged": False,
-            "convergence_reason": f"API error: {str(e)}"
-        }
-    except json.JSONDecodeError:
-        result = {
-            "liked": [],
-            "disliked": [],
-            "curious": [],
-            "refined_query": user_response,
-            "is_converged": False,
-            "convergence_reason": "Failed to parse LLM response"
-        }
+        reply = _parse_json(first_text(response))
+    except _CLAUDE_FAILURES as e:
+        logger.warning("preference extraction fell back: %s", type(e).__name__)
+        reply = {}
 
-    return result
+    refined = reply.get("refined_query")
+    return {
+        "liked": _str_list(reply.get("liked")),
+        "disliked": _str_list(reply.get("disliked")),
+        "curious": _str_list(reply.get("curious")),
+        "refined_query": refined.strip()
+        if isinstance(refined, str) and refined.strip()
+        else user_response,
+        "is_converged": reply.get("is_converged") is True,
+    }
 
 
 def synthesize_direction(session: ExploreSession) -> dict:
-    client = Anthropic(api_key=os.environ.get("ANTHROPIC_API_KEY"))
+    client = claude_client()
 
     context = f"Initial interest: {session.initial_interest}\n\n"
     context += "Conversation history:\n"
     for msg in session.conversation:
         context += f"- {msg['role']}: {msg['content'][:200]}...\n"
 
-    context += f"\nFinal preferences:\n"
+    context += "\nFinal preferences:\n"
     context += f"- Liked: {', '.join(session.preferences['liked'])}\n"
     context += f"- Curious about: {', '.join(session.preferences['curious'])}\n"
 
@@ -234,38 +292,31 @@ Respond in JSON format:
             model=CLAUDE_MODEL,
             thinking=NO_THINKING,
             max_tokens=DIRECTION_SYNTHESIS_MAX_TOKENS,
-            messages=[{"role": "user", "content": prompt}]
+            messages=[{"role": "user", "content": prompt}],
         )
 
-        result = json.loads(first_text(response))
-    except (APIError, APIConnectionError, RateLimitError, APITimeoutError):
-        result = {
-            "title": "Research Direction",
-            "description": f"Based on your interest in {session.initial_interest} and exploration of related topics."
-        }
-    except json.JSONDecodeError:
-        result = {
-            "title": "Research Direction",
-            "description": f"Based on your interest in {session.initial_interest} and exploration of related topics."
-        }
+        reply = _parse_json(first_text(response))
+    except _CLAUDE_FAILURES as e:
+        logger.warning("direction synthesis fell back: %s", type(e).__name__)
+        reply = {}
 
-    return result
+    title, description = reply.get("title"), reply.get("description")
+    return {
+        "title": title if isinstance(title, str) and title else "Research Direction",
+        "description": description
+        if isinstance(description, str) and description
+        else f"Based on your interest in {session.initial_interest} and exploration of related topics.",
+    }
 
 
-def match_faculty_to_direction(db: Session, direction_description: str, limit: int = DEFAULT_FACULTY_MATCHES) -> list[dict]:
+def match_faculty_to_direction(
+    db: Session, direction_description: str, limit: int = DEFAULT_FACULTY_MATCHES
+) -> list[dict]:
     query_embedding = get_embedding(direction_description)
 
     results = db.execute(
         text("""
-            WITH top_papers AS (
-                SELECT
-                    p.faculty_id,
-                    p.title,
-                    p.citation_count,
-                    ROW_NUMBER() OVER (PARTITION BY p.faculty_id ORDER BY p.citation_count DESC NULLS LAST) as rn
-                FROM papers p
-            ),
-            matched_faculty AS (
+            WITH matched_faculty AS (
                 SELECT id, name, affiliation, h_index, paper_count,
                        semantic_scholar_id, research_tags,
                        1 - (embedding <=> :embedding) as similarity
@@ -273,6 +324,16 @@ def match_faculty_to_direction(db: Session, direction_description: str, limit: i
                 WHERE embedding IS NOT NULL
                 ORDER BY embedding <=> :embedding
                 LIMIT :limit
+            ),
+            top_papers AS (
+                -- rank only the matched faculty's papers, not the whole table
+                SELECT
+                    p.faculty_id,
+                    p.title,
+                    p.citation_count,
+                    ROW_NUMBER() OVER (PARTITION BY p.faculty_id ORDER BY p.citation_count DESC NULLS LAST) as rn
+                FROM papers p
+                WHERE p.faculty_id IN (SELECT id FROM matched_faculty)
             )
             SELECT
                 mf.id, mf.name, mf.affiliation, mf.h_index, mf.paper_count,
@@ -281,11 +342,11 @@ def match_faculty_to_direction(db: Session, direction_description: str, limit: i
             FROM matched_faculty mf
             LEFT JOIN top_papers tp ON mf.id = tp.faculty_id AND tp.rn = 1
         """),
-        {"embedding": str(query_embedding), "limit": limit}
+        {"embedding": str(query_embedding), "limit": limit},
     ).fetchall()
 
     matches = []
-    client = Anthropic(api_key=os.environ.get("ANTHROPIC_API_KEY"))
+    client = claude_client()
 
     faculty_data = {
         row.id: {
@@ -296,7 +357,7 @@ def match_faculty_to_direction(db: Session, direction_description: str, limit: i
             "semantic_scholar_id": row.semantic_scholar_id,
             "research_tags": row.research_tags,
             "similarity": row.similarity,
-            "top_paper_title": row.top_paper_title
+            "top_paper_title": row.top_paper_title,
         }
         for row in results
     }
@@ -304,35 +365,38 @@ def match_faculty_to_direction(db: Session, direction_description: str, limit: i
     for faculty_id, data in faculty_data.items():
         explanation_prompt = f"""In 1-2 sentences, explain why this faculty member matches a student interested in: "{direction_description}"
 
-Faculty: {data['name']} at {data['affiliation']}
-Research areas: {', '.join(data['research_tags'] or [])}
-Top paper: {data['top_paper_title'] if data['top_paper_title'] else 'N/A'}"""
+Faculty: {data["name"]} at {data["affiliation"]}
+Research areas: {", ".join(data["research_tags"] or [])}
+Top paper: {data["top_paper_title"] if data["top_paper_title"] else "N/A"}"""
 
         try:
             explanation_response = client.messages.create(
                 model=CLAUDE_MODEL,
                 thinking=NO_THINKING,
                 max_tokens=FACULTY_EXPLANATION_MAX_TOKENS,
-                messages=[{"role": "user", "content": explanation_prompt}]
+                messages=[{"role": "user", "content": explanation_prompt}],
             )
-            explanation = first_text(explanation_response).strip()
-        except (APIError, APIConnectionError, RateLimitError, APITimeoutError):
+            explanation = strip_markdown(first_text(explanation_response))
+        except _CLAUDE_FAILURES as e:
+            logger.warning("faculty explanation fell back: %s", type(e).__name__)
             explanation = f"Research focus aligns with {', '.join(data['research_tags'][:3] if data['research_tags'] else ['your interests'])}."
 
-        matches.append({
-            "faculty": {
-                "id": faculty_id,
-                "name": data['name'],
-                "affiliation": data['affiliation'],
-                "h_index": data['h_index'],
-                "paper_count": data['paper_count'],
-                "semantic_scholar_id": data['semantic_scholar_id'],
-                "research_tags": data['research_tags'] or []
-            },
-            "similarity": float(data['similarity']),
-            "explanation": explanation,
-            "key_paper": data['top_paper_title']
-        })
+        matches.append(
+            {
+                "faculty": {
+                    "id": faculty_id,
+                    "name": data["name"],
+                    "affiliation": data["affiliation"],
+                    "h_index": data["h_index"],
+                    "paper_count": data["paper_count"],
+                    "semantic_scholar_id": data["semantic_scholar_id"],
+                    "research_tags": data["research_tags"] or [],
+                },
+                "similarity": float(data["similarity"]),
+                "explanation": explanation,
+                "key_paper": data["top_paper_title"],
+            }
+        )
 
     return matches
 

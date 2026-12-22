@@ -49,13 +49,14 @@ def populate_all_tags():
 
             tags = extract_research_tags(paper_dicts)
 
-            if tags:
-                print(f"  -> Tags: {tags}")
-                faculty.research_tags = tags
-            else:
-                print(f"  -> No tags extracted")
-                faculty.research_tags = []
+            if tags is None:
+                # leave the row NULL so the next run retries it
+                print("  -> Failed, will retry on the next run")
+                time.sleep(1)
+                continue
 
+            print(f"  -> Tags: {tags}" if tags else "  -> No tags extracted")
+            faculty.research_tags = tags
             db.commit()
 
             time.sleep(1)

@@ -1,16 +1,47 @@
+# Secrets: never commit
 .env
 .env.local
+.env.*.local
+backend/.env
+
+# Python
 __pycache__/
 *.pyc
+venv/
+.venv/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+
+# Node / Next.js
 node_modules/
 .next/
+*.tsbuildinfo
+next-env.d.ts
+# written by `next dev` (Next 16+), regenerated on every run
+frontend/AGENTS.md
+
+# Local data and tool caches
 pgdata/
+.demongrep.db/
+.fastembed_cache/
+.playwright-mcp/
+
+# Editors / OS
 .DS_Store
 .vscode/
 .idea/
-.env
-__pycache__
-*.pyc
-backend/.env
-.env
-.DS_Store
+
+# Personal notes and drafts kept out of the public repo
+HANDOFF.md
+PLAN.md
+SPEC.md
+EXPANSION_PLAN.md
+RESEARCH_NOTES.md
+ECONOMICS_FACULTY_RESEARCH.md
+ucdavis_engineering_home.md
+Research_Advisor_Finder_FullStack_Guide.pdf
+example_usage.py
+
+# debug output of scripts/faculty_lists/scrape_mit_nse.py
+nse_faculty_debug.html

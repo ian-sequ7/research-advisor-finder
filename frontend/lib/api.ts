@@ -1,3 +1,5 @@
+import { errorMessage } from "./errors";
+
 const API_URL = process.env.NEXT_PUBLIC_API_URL || "http://localhost:8000";
 
 export interface Paper {
@@ -44,7 +46,7 @@ export async function searchFaculty(
   query: string,
   limit: number = 10,
   minHIndex: number = 0,
-  universities: string[] = []
+  universities: string[] = [],
 ): Promise<SearchResult[]> {
   const response = await fetch(`${API_URL}/api/search/`, {
     method: "POST",
@@ -58,8 +60,7 @@ export async function searchFaculty(
   });
 
   if (!response.ok) {
-    const error = await response.json().catch(() => ({}));
-    throw new Error(error.detail || `Search failed (${response.status})`);
+    throw new Error(await errorMessage(response, "Search failed"));
   }
 
   return response.json();
@@ -67,7 +68,7 @@ export async function searchFaculty(
 
 export async function getExplanation(
   interests: string,
-  facultyId: number
+  facultyId: number,
 ): Promise<ExplanationResponse> {
   const response = await fetch(`${API_URL}/api/search/explain`, {
     method: "POST",
@@ -79,8 +80,7 @@ export async function getExplanation(
   });
 
   if (!response.ok) {
-    const error = await response.json().catch(() => ({}));
-    throw new Error(error.detail || `Explanation failed (${response.status})`);
+    throw new Error(await errorMessage(response, "Explanation failed"));
   }
 
   return response.json();
@@ -98,27 +98,29 @@ export interface CVUploadParams {
   universities?: string[];
 }
 
-export async function uploadCV(params: CVUploadParams): Promise<CVUploadResponse> {
+export async function uploadCV(
+  params: CVUploadParams,
+): Promise<CVUploadResponse> {
   const formData = new FormData();
-  formData.append('file', params.file);
+  formData.append("file", params.file);
 
   const queryParams = new URLSearchParams();
-  if (params.limit) queryParams.append('limit', params.limit.toString());
-  if (params.minHIndex) queryParams.append('min_h_index', params.minHIndex.toString());
+  if (params.limit) queryParams.append("limit", params.limit.toString());
+  if (params.minHIndex)
+    queryParams.append("min_h_index", params.minHIndex.toString());
   if (params.universities) {
-    params.universities.forEach(u => queryParams.append('universities', u));
+    params.universities.forEach((u) => queryParams.append("universities", u));
   }
 
   const url = `${API_URL}/api/upload/cv?${queryParams.toString()}`;
 
   const response = await fetch(url, {
-    method: 'POST',
+    method: "POST",
     body: formData,
   });
 
   if (!response.ok) {
-    const error = await response.json();
-    throw new Error(error.detail || 'Failed to upload CV');
+    throw new Error(await errorMessage(response, "Failed to upload CV"));
   }
 
   return response.json();
@@ -158,7 +160,9 @@ export interface ExploreFinishResponse {
   faculty_matches: FacultyMatch[];
 }
 
-export async function startExploration(initialInterest: string): Promise<ExploreStartResponse> {
+export async function startExploration(
+  initialInterest: string,
+): Promise<ExploreStartResponse> {
   const response = await fetch(`${API_URL}/api/explore/start`, {
     method: "POST",
     headers: { "Content-Type": "application/json" },
@@ -166,8 +170,9 @@ export async function startExploration(initialInterest: string): Promise<Explore
   });
 
   if (!response.ok) {
-    const error = await response.json();
-    throw new Error(error.detail || "Failed to start exploration");
+    throw new Error(
+      await errorMessage(response, "Failed to start exploration"),
+    );
   }
 
   return response.json();
@@ -175,7 +180,7 @@ export async function startExploration(initialInterest: string): Promise<Explore
 
 export async function respondToExploration(
   sessionId: string,
-  response: string
+  response: string,
 ): Promise<ExploreRespondResponse> {
   const res = await fetch(`${API_URL}/api/explore/respond`, {
     method: "POST",
@@ -184,14 +189,15 @@ export async function respondToExploration(
   });
 
   if (!res.ok) {
-    const error = await res.json();
-    throw new Error(error.detail || "Failed to process response");
+    throw new Error(await errorMessage(res, "Failed to process response"));
   }
 
   return res.json();
 }
 
-export async function finishExploration(sessionId: string): Promise<ExploreFinishResponse> {
+export async function finishExploration(
+  sessionId: string,
+): Promise<ExploreFinishResponse> {
   const response = await fetch(`${API_URL}/api/explore/finish`, {
     method: "POST",
     headers: { "Content-Type": "application/json" },
@@ -199,8 +205,9 @@ export async function finishExploration(sessionId: string): Promise<ExploreFinis
   });
 
   if (!response.ok) {
-    const error = await response.json();
-    throw new Error(error.detail || "Failed to finish exploration");
+    throw new Error(
+      await errorMessage(response, "Failed to finish exploration"),
+    );
   }
 
   return response.json();

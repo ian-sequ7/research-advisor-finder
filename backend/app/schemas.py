@@ -1,9 +1,10 @@
-from pydantic import BaseModel, Field
+from pydantic import BaseModel, Field, field_validator
+
+from app.services.institutions import display_affiliation
 from typing import Annotated, Optional, List
 
 # Input caps: every text field here is sent to a paid AI API, so unbounded input = unbounded cost.
 UniversityName = Annotated[str, Field(min_length=1, max_length=100)]
-import uuid
 
 
 class PaperResponse(BaseModel):
@@ -26,6 +27,12 @@ class FacultyResponse(BaseModel):
     semantic_scholar_id: Optional[str]
     research_tags: list[str] = []
 
+    @field_validator("affiliation")
+    @classmethod
+    def _readable_affiliation(cls, v: Optional[str]) -> Optional[str]:
+        # stored labels are list keys like "Johns_Hopkins_Biostatistics"
+        return display_affiliation(v)
+
     class Config:
         from_attributes = True
 
@@ -41,6 +48,7 @@ class SearchRequest(BaseModel):
     limit: int = Field(default=10, ge=1, le=50)
     min_h_index: int = Field(default=0, ge=0, le=1000)
     universities: Optional[List[UniversityName]] = Field(default=None, max_length=60)
+
 
 class ExplanationRequest(BaseModel):
     interests: str = Field(min_length=1, max_length=4000)
@@ -91,7 +99,9 @@ class ExploreStartResponse(BaseModel):
 
 
 class ExploreRespondRequest(BaseModel):
-    session_id: str = Field(pattern=r'^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$')
+    session_id: str = Field(
+        pattern=r"^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$"
+    )
     response: str = Field(min_length=1, max_length=2000)
 
 
@@ -102,7 +112,9 @@ class ExploreRespondResponse(BaseModel):
 
 
 class ExploreFinishRequest(BaseModel):
-    session_id: str = Field(pattern=r'^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$')
+    session_id: str = Field(
+        pattern=r"^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$"
+    )
 
 
 class FacultyMatch(BaseModel):

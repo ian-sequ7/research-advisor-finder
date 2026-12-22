@@ -1,15 +1,26 @@
-'use client';
+"use client";
 
-import { useState } from 'react';
-import { Card, CardHeader, CardContent } from '@/components/ui/card';
-import { Button } from '@/components/ui/button';
-import { Badge } from '@/components/ui/badge';
-import { Separator } from '@/components/ui/separator';
-import { SearchResult, getExplanation, ExplanationBreakdown } from '@/lib/api';
-import { ResearchTags } from '@/components/ResearchTags';
-import { getMatchColor, getFacultyBadge } from '@/lib/faculty-utils';
-import { truncate } from '@/lib/utils';
-import { ExternalLink, Loader2, Info, FileText, Plus, Check } from 'lucide-react';
+import { useState } from "react";
+import { Card, CardHeader, CardContent } from "@/components/ui/card";
+import { Button } from "@/components/ui/button";
+import { Badge } from "@/components/ui/badge";
+import { Separator } from "@/components/ui/separator";
+import { SearchResult, getExplanation, ExplanationBreakdown } from "@/lib/api";
+import { ResearchTags } from "@/components/ResearchTags";
+import {
+  getMatchColor,
+  getFacultyBadge,
+  isLowConfidence,
+} from "@/lib/faculty-utils";
+import { truncate } from "@/lib/utils";
+import {
+  ExternalLink,
+  Loader2,
+  Info,
+  FileText,
+  Plus,
+  Check,
+} from "lucide-react";
 
 interface ResultCardProps {
   result: SearchResult;
@@ -20,7 +31,14 @@ interface ResultCardProps {
   compareDisabled?: boolean;
 }
 
-export function ResultCard({ result, rank, interests, onCompareToggle, isInCompare, compareDisabled }: ResultCardProps) {
+export function ResultCard({
+  result,
+  rank,
+  interests,
+  onCompareToggle,
+  isInCompare,
+  compareDisabled,
+}: ResultCardProps) {
   const [explanation, setExplanation] = useState<string | null>(null);
   const [breakdown, setBreakdown] = useState<ExplanationBreakdown | null>(null);
   const [loadingExplanation, setLoadingExplanation] = useState(false);
@@ -42,32 +60,35 @@ export function ResultCard({ result, rank, interests, onCompareToggle, isInCompa
 
   const getLevelColor = (level: string) => {
     switch (level.toLowerCase()) {
-      case 'high':
-        return 'bg-green-100 text-green-800';
-      case 'medium':
-        return 'bg-yellow-100 text-yellow-800';
-      case 'low':
-        return 'bg-slate-100 text-slate-600';
+      case "high":
+        return "bg-green-100 text-green-800";
+      case "medium":
+        return "bg-yellow-100 text-yellow-800";
+      case "low":
+        return "bg-slate-100 text-slate-600";
       default:
-        return 'bg-slate-100 text-slate-600';
+        return "bg-slate-100 text-slate-600";
     }
   };
 
   const getLevelIcon = (level: string) => {
     switch (level.toLowerCase()) {
-      case 'high':
-        return '✓';
-      case 'medium':
-        return '~';
-      case 'low':
-        return '○';
+      case "high":
+        return "✓";
+      case "medium":
+        return "~";
+      case "low":
+        return "○";
       default:
-        return '○';
+        return "○";
     }
   };
 
   const matchColor = getMatchColor(similarity);
-  const facultyBadge = getFacultyBadge(faculty.h_index);
+  const facultyBadge = getFacultyBadge(
+    faculty.h_index,
+    isLowConfidence(faculty),
+  );
 
   return (
     <Card className="transition-shadow hover:shadow-md">
@@ -76,14 +97,16 @@ export function ResultCard({ result, rank, interests, onCompareToggle, isInCompa
           <div>
             <div className="flex items-center gap-2 mb-1">
               <span className="text-sm text-muted-foreground">#{rank}</span>
-               <h3 className="text-lg font-semibold">{faculty.name}</h3>
-                {facultyBadge && (
-                  <Badge className={facultyBadge.className}>
-                    {facultyBadge.label}
-                  </Badge>
-                )}
+              <h3 className="text-lg font-semibold">{faculty.name}</h3>
+              {facultyBadge && (
+                <Badge className={facultyBadge.className}>
+                  {facultyBadge.label}
+                </Badge>
+              )}
             </div>
-            <p className="text-sm text-muted-foreground">{faculty.affiliation}</p>
+            <p className="text-sm text-muted-foreground">
+              {faculty.affiliation}
+            </p>
             <ResearchTags tags={faculty.research_tags} />
           </div>
           <Badge className={matchColor}>
@@ -96,11 +119,11 @@ export function ResultCard({ result, rank, interests, onCompareToggle, isInCompa
         <div className="flex gap-4 text-sm">
           <div>
             <span className="text-muted-foreground">H-Index: </span>
-            <span className="font-medium">{faculty.h_index ?? 'N/A'}</span>
+            <span className="font-medium">{faculty.h_index ?? "N/A"}</span>
           </div>
           <div>
             <span className="text-muted-foreground">Papers: </span>
-            <span className="font-medium">{faculty.paper_count ?? 'N/A'}</span>
+            <span className="font-medium">{faculty.paper_count ?? "N/A"}</span>
           </div>
           {faculty.semantic_scholar_id && (
             <a
@@ -123,16 +146,23 @@ export function ResultCard({ result, rank, interests, onCompareToggle, isInCompa
             </h4>
             <ul className="space-y-1.5">
               {papers.slice(0, 5).map((paper) => (
-                <li key={paper.id} className="text-sm text-muted-foreground flex items-start gap-1">
+                <li
+                  key={paper.id}
+                  className="text-sm text-muted-foreground flex items-start gap-1"
+                >
                   <span className="mt-0.5">•</span>
                   <span className="flex-1">
                     {truncate(paper.title, 80)}
                     {paper.year && ` (${paper.year})`}
-                    {paper.citation_count !== null && paper.citation_count > 0 && (
-                      <Badge variant="outline" className="ml-2 text-xs py-0 h-5">
-                        {paper.citation_count} citations
-                      </Badge>
-                    )}
+                    {paper.citation_count !== null &&
+                      paper.citation_count > 0 && (
+                        <Badge
+                          variant="outline"
+                          className="ml-2 text-xs py-0 h-5"
+                        >
+                          {paper.citation_count} citations
+                        </Badge>
+                      )}
                   </span>
                 </li>
               ))}
@@ -150,18 +180,27 @@ export function ResultCard({ result, rank, interests, onCompareToggle, isInCompa
             {breakdown && (
               <div className="flex flex-wrap gap-2 pt-2 border-t border-primary/10">
                 {breakdown.topic_alignment && (
-                  <Badge className={`${getLevelColor(breakdown.topic_alignment.level)} text-xs`}>
-                    {getLevelIcon(breakdown.topic_alignment.level)} Topic: {breakdown.topic_alignment.level}
+                  <Badge
+                    className={`${getLevelColor(breakdown.topic_alignment.level)} text-xs`}
+                  >
+                    {getLevelIcon(breakdown.topic_alignment.level)} Topic:{" "}
+                    {breakdown.topic_alignment.level}
                   </Badge>
                 )}
                 {breakdown.paper_relevance && (
-                  <Badge className={`${getLevelColor(breakdown.paper_relevance.level)} text-xs`}>
-                    {getLevelIcon(breakdown.paper_relevance.level)} Papers: {breakdown.paper_relevance.level}
+                  <Badge
+                    className={`${getLevelColor(breakdown.paper_relevance.level)} text-xs`}
+                  >
+                    {getLevelIcon(breakdown.paper_relevance.level)} Papers:{" "}
+                    {breakdown.paper_relevance.level}
                   </Badge>
                 )}
                 {breakdown.research_fit && (
-                  <Badge className={`${getLevelColor(breakdown.research_fit.level)} text-xs`}>
-                    {getLevelIcon(breakdown.research_fit.level)} Fit: {breakdown.research_fit.level}
+                  <Badge
+                    className={`${getLevelColor(breakdown.research_fit.level)} text-xs`}
+                  >
+                    {getLevelIcon(breakdown.research_fit.level)} Fit:{" "}
+                    {breakdown.research_fit.level}
                   </Badge>
                 )}
               </div>
@@ -174,13 +213,19 @@ export function ResultCard({ result, rank, interests, onCompareToggle, isInCompa
             <Button
               variant="outline"
               size="sm"
+              className="min-h-11 sm:min-h-8"
               onClick={handleExplain}
               disabled={loadingExplanation}
             >
               {loadingExplanation ? (
-                <><Loader2 className="mr-2 h-4 w-4 animate-spin" /> Generating...</>
+                <>
+                  <Loader2 className="mr-2 h-4 w-4 animate-spin" />{" "}
+                  Generating...
+                </>
               ) : (
-                <><Info className="mr-2 h-4 w-4" /> Explain Match</>
+                <>
+                  <Info className="mr-2 h-4 w-4" /> Explain Match
+                </>
               )}
             </Button>
           )}
@@ -188,14 +233,23 @@ export function ResultCard({ result, rank, interests, onCompareToggle, isInCompa
             <Button
               variant={isInCompare ? "default" : "outline"}
               size="sm"
+              className="min-h-11 sm:min-h-8"
               onClick={() => onCompareToggle(result)}
               disabled={compareDisabled && !isInCompare}
-              title={compareDisabled && !isInCompare ? "Maximum 3 faculty can be compared" : undefined}
+              title={
+                compareDisabled && !isInCompare
+                  ? "Maximum 3 faculty can be compared"
+                  : undefined
+              }
             >
               {isInCompare ? (
-                <><Check className="mr-2 h-4 w-4" /> In Compare</>
+                <>
+                  <Check className="mr-2 h-4 w-4" /> In Compare
+                </>
               ) : (
-                <><Plus className="mr-2 h-4 w-4" /> Add to Compare</>
+                <>
+                  <Plus className="mr-2 h-4 w-4" /> Add to Compare
+                </>
               )}
             </Button>
           )}

@@ -1,0 +1,660 @@
+Berkeley Astronomy
+Berkeley Bioengineering
+Berkeley Chemical & Biomolecular Engineering
+Berkeley Chemical Engineering
+Berkeley Chemistry
+Berkeley Civil & Environmental Engineering
+Berkeley Computational Biology
+Berkeley Data Science
+Berkeley Demography
+Berkeley Earth & Planetary Science
+Berkeley Economics
+Berkeley EECS
+Berkeley Haas Finance
+Berkeley IEOR
+Berkeley Integrative Biology
+Berkeley Materials Science
+Berkeley Materials Science & Engineering
+Berkeley Mathematics
+Berkeley Mechanical Engineering
+Berkeley Molecular & Cell Biology
+Berkeley Nuclear Engineering
+Berkeley Physics
+Berkeley Psychology
+Berkeley Public Health - Biostatistics
+Berkeley Public Health - Epidemiology
+Berkeley School of Education
+Berkeley School of Information
+Berkeley Statistics
+Berkeley Stats
+Berkeley_Biostatistics
+Berkeley_EECS
+Boston University BME
+Brown Applied Math
+Brown CS
+Brown Economics
+Brown_Biostatistics
+Brown_DSI
+Caltech Applied Physics & Materials
+Caltech Bioengineering
+Caltech Biology and Biological Engineering
+Caltech Chemical Engineering
+Caltech Chemistry and Chemical Engineering
+Caltech CMS
+Caltech CS
+Caltech Economics and Social Sciences
+Caltech Engineering and Applied Science
+Caltech Geological and Planetary Sciences
+Caltech Physics, Mathematics and Astronomy
+Caltech_EE
+Carnegie Mellon Chemical Engineering
+CMU
+CMU Biological Sciences
+CMU Biomedical Engineering
+CMU Chemical Engineering
+CMU Chemistry
+CMU Civil & Environmental Engineering
+CMU Computational Biology
+CMU Computer Science
+CMU CS
+CMU Economics
+CMU Economics/Tepper
+CMU Electrical & Computer Engineering
+CMU Heinz
+CMU Heinz College
+CMU Human-Computer Interaction
+CMU Language Technologies
+CMU Machine Learning
+CMU Materials Science & Engineering
+CMU Mathematical Sciences
+CMU Mechanical Engineering
+CMU Philosophy
+CMU Physics
+CMU Psychology
+CMU Robotics Institute
+CMU Social & Decision Sciences
+CMU Software Engineering
+CMU Statistics & Data Science
+CMU Stats
+CMU Tepper
+CMU Tepper School
+CMU_ECE
+Columbia BME
+Columbia CS
+Columbia Data Science
+Columbia Economics
+Columbia IEOR
+Columbia Stats
+Columbia_Biostatistics
+Columbia_EE
+Cornell
+Cornell Computational Biology
+Cornell CS
+Cornell Economics
+Cornell Materials Science
+Cornell ORIE
+Cornell Stats
+Cornell_ECE
+Delaware Chemical Engineering
+Duke Biology
+Duke Biomedical Engineering
+Duke Biostatistics & Bioinformatics
+Duke BME
+Duke Chemistry
+Duke Civil & Environmental Engineering
+Duke Computational Biology
+Duke Computer Science
+Duke CS
+Duke Economics
+Duke Electrical & Computer Engineering
+Duke Mathematics
+Duke Mechanical Engineering & Materials Science
+Duke Physics
+Duke Political Science
+Duke Psychology & Neuroscience
+Duke Sociology
+Duke Statistical Science
+Duke Stats
+Duke_Biostatistics
+Duke_DataScience
+Emory_Biostatistics
+Georgia Tech
+Georgia Tech Chemical & Biomolecular Engineering
+Georgia Tech CS
+Georgia Tech ISyE
+Georgia Tech Materials Science
+Georgia Tech/Emory BME
+Georgia_Tech_ECE
+Georgia_Tech_IDEaS
+Harvard Bioinformatics
+Harvard CS
+Harvard Data Science
+Harvard Economics
+Harvard Stats
+Harvard_Biostatistics
+Iowa State Stats
+Johns Hopkins Biostat
+Johns Hopkins BME
+Johns Hopkins Computational Genomics
+Johns_Hopkins_Biostatistics
+Maryland_ECE
+Minnesota Chemical Engineering
+Minnesota Economics
+Minnesota Stats
+Minnesota_Biostatistics
+MIT
+MIT Aeronautics & Astronautics
+MIT AI + Decision Making
+MIT Applied Math
+MIT Biological Engineering
+MIT Biology
+MIT Brain & Cognitive Sciences
+MIT Chemical Engineering
+MIT Chemistry
+MIT Civil & Environmental Engineering
+MIT Computational Biology
+MIT Computer Science
+MIT CS
+MIT DMSE
+MIT Earth, Atmospheric & Planetary Sciences
+MIT Economics
+MIT Electrical Engineering
+MIT IDSS
+MIT Institute for Data, Systems & Society
+MIT Linguistics & Philosophy
+MIT Materials Science & Engineering
+MIT Mathematics
+MIT Mechanical Engineering
+MIT Media Lab
+MIT Nuclear Science & Engineering
+MIT Physics
+MIT Sloan School of Management
+MIT_EECS
+NC State Stats
+Northwestern BME
+Northwestern Chemical & Biological Engineering
+Northwestern CS
+Northwestern Data Science
+Northwestern Economics
+Northwestern IEMS
+Northwestern Materials Science
+NYU Courant
+NYU CS
+NYU Data Science
+NYU Economics
+Ohio State CS
+Penn State Materials Science
+Penn Wharton Stats
+Penn_Biostatistics
+Pittsburgh_Biostatistics
+Princeton
+Princeton Anthropology
+Princeton Astrophysical Sciences
+Princeton Chemical & Biological Engineering
+Princeton Chemistry
+Princeton Civil & Environmental Engineering
+Princeton Computer Science
+Princeton CS
+Princeton Ecology & Evolutionary Biology
+Princeton Economics
+Princeton Electrical & Computer Engineering
+Princeton Geosciences
+Princeton High Meadows Environmental Institute
+Princeton History
+Princeton Lewis-Sigler Institute for Integrative Genomics
+Princeton Mathematics
+Princeton Mechanical & Aerospace Engineering
+Princeton Molecular Biology
+Princeton Neuroscience Institute
+Princeton Operations Research & Financial Engineering
+Princeton ORFE
+Princeton Philosophy
+Princeton Physics
+Princeton Plasma Physics Laboratory
+Princeton Politics
+Princeton Psychology
+Princeton Quantitative & Computational Biology
+Princeton School of Public & International Affairs
+Princeton Sociology
+Princeton_CSML
+Princeton_EE
+Purdue Chemical Engineering
+Purdue CS
+Purdue IE
+Purdue Materials Engineering
+Purdue Stats
+Purdue_ECE
+Rice Bioengineering
+Rice BioSciences
+Rice Chemical & Biomolecular Engineering
+Rice Chemistry
+Rice Civil & Environmental Engineering
+Rice Computational & Applied Mathematics
+Rice Computer Science
+Rice Earth, Environmental & Planetary Sciences
+Rice Economics
+Rice Electrical & Computer Engineering
+Rice Jones Business School
+Rice Materials Science & NanoEngineering
+Rice Mathematics
+Rice Mechanical Engineering
+Rice Physics & Astronomy
+Rice Psychology
+Rice Statistics
+Rice Stats
+Rutgers Biomedical Engineering
+Rutgers Cell Biology and Neuroscience
+Rutgers Chemical and Biochemical Engineering
+Rutgers Chemistry and Chemical Biology
+Rutgers Civil and Environmental Engineering
+Rutgers Computer Science
+Rutgers Ecology, Evolution, and Natural Resources
+Rutgers Economics
+Rutgers Electrical and Computer Engineering
+Rutgers Industrial and Systems Engineering
+Rutgers Materials Science and Engineering
+Rutgers Mathematics
+Rutgers Mechanical and Aerospace Engineering
+Rutgers Molecular Biology and Biochemistry
+Rutgers Physics and Astronomy
+Rutgers Political Science
+Rutgers Psychology
+Rutgers Sociology
+Rutgers Statistics
+SDSU Aerospace Engineering
+SDSU Astronomy
+SDSU Biology
+SDSU Chemistry & Biochemistry
+SDSU Civil, Construction & Environmental Engineering
+SDSU Computer Science
+SDSU Electrical & Computer Engineering
+SDSU Geological Sciences
+SDSU Mathematics
+SDSU Mechanical Engineering
+SDSU Physics
+SDSU Public Health
+SDSU Statistics
+Stanford
+Stanford Aeronautics & Astronautics
+Stanford Anthropology
+Stanford Applied Physics
+Stanford Art History
+Stanford Bioengineering
+Stanford Biology
+Stanford Biomedical Informatics
+Stanford Chemical Engineering
+Stanford Chemistry
+Stanford Civil & Environmental Engineering
+Stanford Communication
+Stanford Comparative Literature
+Stanford Computer Science
+Stanford CS
+Stanford Data Science
+Stanford Earth & Planetary Sciences
+Stanford Economics
+Stanford Economics/GSB
+Stanford Electrical Engineering
+Stanford English
+Stanford Geophysics
+Stanford Graduate School of Education
+Stanford History
+Stanford ICME
+Stanford Law School
+Stanford Linguistics
+Stanford Management Science & Engineering
+Stanford Materials Science
+Stanford Materials Science & Engineering
+Stanford Mathematics
+Stanford Mechanical Engineering
+Stanford Music
+Stanford Philosophy
+Stanford Physics
+Stanford Political Science
+Stanford Psychology
+Stanford Sociology
+Stanford Statistics
+Stanford Stats
+Stanford_EE
+Texas A&M Stats
+UC Berkeley
+UC Berkeley Bioengineering
+UC Berkeley CS
+UC Davis Biological & Agricultural Engineering
+UC Davis Biomedical Engineering
+UC Davis Chemical Engineering
+UC Davis Chemistry
+UC Davis Civil & Environmental Engineering
+UC Davis Computer Science
+UC Davis Earth & Planetary Sciences
+UC Davis Electrical & Computer Engineering
+UC Davis Evolution & Ecology
+UC Davis Materials Science & Engineering
+UC Davis Mathematics
+UC Davis Mechanical & Aerospace Engineering
+UC Davis Microbiology & Molecular Genetics
+UC Davis Molecular & Cellular Biology
+UC Davis Neurobiology, Physiology & Behavior
+UC Davis Physics & Astronomy
+UC Davis Plant Biology
+UC Davis Statistics
+UC San Diego Bioengineering
+UC Santa Barbara Materials
+UChicago Astronomy & Astrophysics
+UChicago Biochemistry & Molecular Biology
+UChicago Booth School of Business
+UChicago CAM
+UChicago Chemistry
+UChicago Computational & Applied Mathematics
+UChicago Computer Science
+UChicago Data Science Institute
+UChicago Ecology & Evolution
+UChicago Economics
+UChicago Geophysical Sciences
+UChicago Harris School of Public Policy
+UChicago Human Genetics
+UChicago Mathematics
+UChicago Molecular Engineering
+UChicago Molecular Genetics & Cell Biology
+UChicago Neurobiology
+UChicago Physics
+UChicago Political Science
+UChicago Psychology
+UChicago Sociology
+UChicago Statistics
+UChicago Stats
+UChicago_DSI
+UCI Biomedical Engineering
+UCI Chemical & Biomolecular Engineering
+UCI Chemistry
+UCI Civil & Environmental Engineering
+UCI Cognitive Sciences
+UCI Computer Science
+UCI CS
+UCI Earth System Science
+UCI Ecology & Evolutionary Biology
+UCI Economics
+UCI Electrical Engineering & Computer Science
+UCI Epidemiology & Biostatistics
+UCI Informatics
+UCI Materials Science & Engineering
+UCI Mathematics
+UCI Mechanical & Aerospace Engineering
+UCI Molecular Biology & Biochemistry
+UCI Neurobiology & Behavior
+UCI Physics & Astronomy
+UCI Political Science
+UCI Population Health & Disease Prevention
+UCI Psychological Science
+UCI Sociology
+UCI Statistics
+UCI Stats
+UCLA Anthropology
+UCLA Applied Math
+UCLA Art History
+UCLA Atmospheric & Oceanic Sciences
+UCLA Bioengineering
+UCLA Bioinformatics
+UCLA Chemical & Biomolecular Engineering
+UCLA Chemistry & Biochemistry
+UCLA Civil & Environmental Engineering
+UCLA Communication
+UCLA Comparative Literature
+UCLA Computer Science
+UCLA CS
+UCLA Earth, Planetary & Space Sciences
+UCLA Ecology & Evolutionary Biology
+UCLA Economics
+UCLA Electrical & Computer Engineering
+UCLA English
+UCLA Geography
+UCLA History
+UCLA Information Studies
+UCLA Linguistics
+UCLA Materials Science
+UCLA Materials Science & Engineering
+UCLA Mathematics
+UCLA Mechanical & Aerospace Engineering
+UCLA Microbiology, Immunology & Molecular Genetics
+UCLA Molecular, Cell & Developmental Biology
+UCLA Musicology
+UCLA Philosophy
+UCLA Physics & Astronomy
+UCLA Political Science
+UCLA Psychology
+UCLA Public Policy (Luskin)
+UCLA Sociology
+UCLA Statistics & Data Science
+UCLA Stats
+UCLA_Biostatistics
+UCLA_EE
+UCR Bioengineering
+UCR Chemical & Environmental Engineering
+UCR Chemistry
+UCR Computer Science & Engineering
+UCR Earth & Planetary Sciences
+UCR Economics
+UCR Electrical & Computer Engineering
+UCR Environmental Sciences
+UCR Evolution, Ecology & Organismal Biology
+UCR Materials Science & Engineering
+UCR Mathematics
+UCR Mechanical Engineering
+UCR Microbiology & Plant Pathology
+UCR Molecular, Cell & Systems Biology
+UCR Neuroscience
+UCR Physics & Astronomy
+UCR Political Science
+UCR Psychology
+UCR School of Business
+UCR Sociology
+UCR Statistics
+UCSB Anthropology
+UCSB Applied Math
+UCSB Art History
+UCSB Chemical Engineering
+UCSB Chemistry & Biochemistry
+UCSB Classics
+UCSB Communication
+UCSB Computer Science
+UCSB CS
+UCSB Earth Science
+UCSB Ecology, Evolution & Marine Biology
+UCSB Economics
+UCSB Education
+UCSB Electrical & Computer Engineering
+UCSB English
+UCSB Environmental Studies
+UCSB Film & Media Studies
+UCSB Geography
+UCSB History
+UCSB Linguistics
+UCSB Materials Science
+UCSB Mathematics
+UCSB Mechanical Engineering
+UCSB Molecular, Cellular & Developmental Biology
+UCSB Music
+UCSB Philosophy
+UCSB Physics
+UCSB Political Science
+UCSB Psychological & Brain Sciences
+UCSB Religious Studies
+UCSB Sociology
+UCSB Statistics & Applied Probability
+UCSB Stats
+UCSC Anthropology
+UCSC Applied Mathematics
+UCSC Astronomy & Astrophysics
+UCSC Biomolecular Engineering
+UCSC Chemistry & Biochemistry
+UCSC Computational Media
+UCSC Computer Science & Engineering
+UCSC Critical Race & Ethnic Studies
+UCSC Earth & Planetary Sciences
+UCSC Ecology & Evolutionary Biology
+UCSC Economics
+UCSC Education
+UCSC Electrical & Computer Engineering
+UCSC Environmental Studies
+UCSC Film & Digital Media
+UCSC History
+UCSC History of Art & Visual Culture
+UCSC History of Consciousness
+UCSC Latin American & Latino Studies
+UCSC Linguistics
+UCSC Literature
+UCSC Mathematics
+UCSC Microbiology & Environmental Toxicology
+UCSC Molecular, Cell & Developmental Biology
+UCSC Music
+UCSC Ocean Sciences
+UCSC Philosophy
+UCSC Physics
+UCSC Politics
+UCSC Psychology
+UCSC Sociology
+UCSC Statistics
+UCSC Technology & Information Management
+UCSD Astronomy & Astrophysics
+UCSD Bioinformatics
+UCSD Biological Sciences
+UCSD Chemical Engineering
+UCSD Chemistry & Biochemistry
+UCSD CS
+UCSD Electrical & Computer Engineering
+UCSD Mathematics
+UCSD Mechanical & Aerospace Engineering
+UCSD NanoEngineering
+UCSD Physics
+UCSD Scripps Institution of Oceanography
+UCSD Structural Engineering
+UCSD_ECE
+UCSD_HDSI
+UIUC
+UIUC Chemical & Biomolecular Engineering
+UIUC CS
+UIUC ISE
+UIUC Materials Science
+UIUC_ECE
+UMaryland CS
+UMass Amherst CS
+UMich Chemical Engineering
+UMich Computational Medicine
+UMich CS
+UMich Economics
+UMich IOE
+UMich Materials Science
+UMich MIDAS
+UMich Stats
+UMich_Biostatistics
+UMich_ECE
+UNC Biochemistry & Biophysics
+UNC Biology
+UNC Biomedical Engineering
+UNC Biostatistics
+UNC Cell Biology & Physiology
+UNC Chemistry
+UNC Computer Science
+UNC Economics
+UNC Environmental Sciences & Engineering
+UNC Epidemiology
+UNC Health Policy & Management
+UNC Kenan-Flagler Business School
+UNC Marine Sciences
+UNC Mathematics
+UNC Physics & Astronomy
+UNC Political Science
+UNC Psychology & Neuroscience
+UNC School of Information and Library Science
+UNC Sociology
+UNC Statistics & Operations Research
+UNC Stats
+UNC_Biostatistics
+University of Michigan BME
+UPenn Bioengineering
+UPenn CS
+UPenn Economics
+UPenn Genomics & Computational Biology
+UPenn Materials Science
+UPenn_ESE
+USC Aerospace & Mechanical Engineering
+USC Biomedical Engineering
+USC Chemical Engineering & Materials Science
+USC Chemistry
+USC CS
+USC Earth Sciences
+USC Human & Evolutionary Biology
+USC Industrial & Systems Engineering
+USC ISI
+USC Marine & Environmental Biology
+USC Mathematics
+USC Molecular & Computational Biology
+USC Neurobiology
+USC Physics & Astronomy
+USC Psychology
+USC_EE
+UT Austin
+UT Austin Aerospace Engineering & Engineering Mechanics
+UT Austin Astronomy
+UT Austin Biomedical Engineering
+UT Austin Chemical Engineering
+UT Austin Chemistry
+UT Austin Civil, Architectural & Environmental Engineering
+UT Austin Computer Science
+UT Austin CS
+UT Austin Economics
+UT Austin Electrical & Computer Engineering
+UT Austin Government
+UT Austin Information School
+UT Austin Integrative Biology
+UT Austin Jackson School of Geosciences
+UT Austin Mathematics
+UT Austin McCombs School of Business
+UT Austin Mechanical Engineering
+UT Austin Molecular Biosciences
+UT Austin Neuroscience
+UT Austin ORIE
+UT Austin Petroleum & Geosystems Engineering
+UT Austin Physics
+UT Austin Psychology
+UT Austin Statistics & Data Sciences
+UT_Austin_ECE
+UT_Austin_Stats_DS
+Utah Biology
+Utah Biomedical Informatics
+Utah Chemical Engineering
+Utah Chemistry
+Utah Civil & Environmental Engineering
+Utah Computer Science
+Utah Economics
+Utah Electrical & Computer Engineering
+Utah Materials Science & Engineering
+Utah Mathematics
+Utah Mechanical Engineering
+Utah Physics & Astronomy
+Utah Political Science
+Utah Psychology
+Utah Sociology
+UVA Data Science
+UW
+UW Bioengineering
+UW CS
+UW Genome Sciences
+UW Stats
+UW_Biostatistics
+UW_ECE
+UW_eScience
+UWisconsin CS
+Virginia Tech CS
+Wisconsin Chemical Engineering
+Wisconsin Economics
+Wisconsin Materials Science
+Wisconsin Math
+Wisconsin Stats
+Wisconsin_DSI
+Wisconsin_ECE
+Yale Computational Biology
+Yale CS
+Yale Economics
+Yale Stats
+Yale_Biostatistics
+Yale_Stats_DS

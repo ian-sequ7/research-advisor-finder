@@ -19,9 +19,11 @@ MAX_FILE_SIZE = 10 * 1024 * 1024
 
 
 @router.post("/cv", response_model=CVUploadResponse)
-@limiter.limit("10/minute")
 @ai_cap
-async def upload_cv(
+@limiter.limit("10/minute")
+# plain def: the Claude, OpenAI and DB calls below block, so FastAPI must run this
+# in its threadpool instead of on the event loop
+def upload_cv(
     request: Request,
     file: UploadFile = File(...),
     limit: int = Query(default=10, ge=1, le=20),
@@ -29,8 +31,12 @@ async def upload_cv(
     universities: Optional[list[str]] = Query(default=None),
     db: Session = Depends(get_db),
 ):
-    if universities and (len(universities) > 60 or any(len(u) > 100 for u in universities)):
-        raise HTTPException(status_code=400, detail="Too many or too long university filters")
+    if universities and (
+        len(universities) > 60 or any(len(u) > 100 for u in universities)
+    ):
+        raise HTTPException(
+            status_code=400, detail="Too many or too long university filters"
+        )
 
     if not file.filename:
         raise HTTPException(status_code=400, detail="No filename provided")
@@ -38,12 +44,12 @@ async def upload_cv(
     filename_lower = file.filename.lower()
     if not (filename_lower.endswith(".pdf") or filename_lower.endswith(".docx")):
         raise HTTPException(
-            status_code=400,
-            detail="Only PDF and DOCX files are supported"
+            status_code=400, detail="Only PDF and DOCX files are supported"
         )
 
     try:
-        file_bytes = await file.read()
+        # read at most one byte past the limit, enough to tell the file is too big
+        file_bytes = file.file.read(MAX_FILE_SIZE + 1)
     except Exception as e:
         logger.warning("CV read failed: %s", e)
         raise HTTPException(status_code=400, detail="Could not read the uploaded file")
@@ -51,31 +57,38 @@ async def upload_cv(
     if len(file_bytes) > MAX_FILE_SIZE:
         raise HTTPException(
             status_code=413,
-            detail=f"File size exceeds maximum allowed size of {MAX_FILE_SIZE / (1024 * 1024):.0f}MB. "
-                   f"Your file is {len(file_bytes) / (1024 * 1024):.2f}MB. "
-                   f"Please upload a smaller file."
+            detail=f"File is larger than the {MAX_FILE_SIZE // (1024 * 1024)}MB limit. "
+            "Please upload a smaller file.",
         )
 
     try:
         cv_text = extract_text(file_bytes, file.filename)
     except Exception as e:
         logger.warning("CV parse failed: %s", e)
-        raise HTTPException(status_code=400, detail="Could not parse the file. Try another PDF or DOCX.")
+        raise HTTPException(
+            status_code=400, detail="Could not parse the file. Try another PDF or DOCX."
+        )
 
     if not cv_text.strip():
         raise HTTPException(status_code=400, detail="Could not extract text from file")
 
     try:
         interests_summary = summarize_research_interests(cv_text)
-    except Exception as e:
+    except Exception:
         logger.exception("CV analysis failed")
-        raise HTTPException(status_code=502, detail="CV analysis is unavailable right now. Please try again later.")
+        raise HTTPException(
+            status_code=502,
+            detail="CV analysis is unavailable right now. Please try again later.",
+        )
 
     try:
         query_embedding = get_embedding(interests_summary)
-    except Exception as e:
+    except Exception:
         logger.exception("Embedding failed")
-        raise HTTPException(status_code=502, detail="Search is unavailable right now. Please try again later.")
+        raise HTTPException(
+            status_code=502,
+            detail="Search is unavailable right now. Please try again later.",
+        )
 
     search_results = search_faculty_by_embedding(
         db=db,
@@ -86,6 +99,5 @@ async def upload_cv(
     )
 
     return CVUploadResponse(
-        extracted_interests=interests_summary,
-        results=search_results
+        extracted_interests=interests_summary, results=search_results
     )

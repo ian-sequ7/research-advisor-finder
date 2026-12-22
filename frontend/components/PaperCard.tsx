@@ -1,12 +1,12 @@
-'use client';
+"use client";
 
-import { useState } from 'react';
-import { Card, CardHeader, CardContent } from '@/components/ui/card';
-import { Badge } from '@/components/ui/badge';
-import { Button } from '@/components/ui/button';
-import { ExplorePaper } from '@/lib/api';
-import { truncate } from '@/lib/utils';
-import { ChevronDown, ChevronUp, User, Calendar, BookOpen } from 'lucide-react';
+import { useState } from "react";
+import { Card, CardHeader, CardContent } from "@/components/ui/card";
+import { Badge } from "@/components/ui/badge";
+import { Button } from "@/components/ui/button";
+import { ExplorePaper } from "@/lib/api";
+import { truncate } from "@/lib/utils";
+import { ChevronDown, ChevronUp, User, Calendar, BookOpen } from "lucide-react";
 
 interface PaperCardProps {
   paper: ExplorePaper;
@@ -16,7 +16,9 @@ interface PaperCardProps {
 export function PaperCard({ paper, index }: PaperCardProps) {
   const [expanded, setExpanded] = useState(false);
 
-  const truncatedAbstract = paper.abstract ? truncate(paper.abstract, 200) : null;
+  const truncatedAbstract = paper.abstract
+    ? truncate(paper.abstract, 200)
+    : null;
 
   return (
     <Card className="hover:shadow-md transition-shadow">
@@ -67,7 +69,9 @@ export function PaperCard({ paper, index }: PaperCardProps) {
               className="mt-2 h-6 px-2 text-xs"
               onClick={() => setExpanded(!expanded)}
               aria-expanded={expanded}
-              aria-label={expanded ? "Show less of abstract" : "Read full abstract"}
+              aria-label={
+                expanded ? "Show less of abstract" : "Read full abstract"
+              }
             >
               {expanded ? (
                 <>

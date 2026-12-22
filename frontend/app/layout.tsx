@@ -28,6 +28,18 @@ export default function RootLayout({
         className={`${geistSans.variable} ${geistMono.variable} antialiased`}
       >
         {children}
+        <footer className="border-t bg-white py-4 text-center text-xs text-muted-foreground">
+          Faculty and paper data from{" "}
+          <a
+            href="https://www.semanticscholar.org"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="underline hover:text-foreground"
+          >
+            Semantic Scholar
+          </a>
+          .
+        </footer>
       </body>
     </html>
   );

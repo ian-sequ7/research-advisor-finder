@@ -6,11 +6,11 @@ from pgvector.sqlalchemy import Vector
 
 from app.database import Base
 
-class Faculty(Base):
 
+class Faculty(Base):
     __tablename__ = "faculty"
 
-    id = Column(Integer, primary_key=True, index =True)
+    id = Column(Integer, primary_key=True, index=True)
 
     semantic_scholar_id = Column(String(50), unique=True, index=True)
 
@@ -22,7 +22,6 @@ class Faculty(Base):
     citation_count = Column(Integer)
     paper_count = Column(Integer)
 
-
     research_sumary = Column(Text)
     research_tags = Column(ARRAY(String), nullable=True)
 
@@ -32,8 +31,8 @@ class Faculty(Base):
 
     papers = relationship("Paper", back_populates="faculty")
 
-class Paper(Base):
 
+class Paper(Base):
     __tablename__ = "papers"
 
     id = Column(Integer, primary_key=True, index=True)

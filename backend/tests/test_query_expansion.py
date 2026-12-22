@@ -1,6 +1,5 @@
 """Tests for query expansion service."""
 
-import pytest
 from app.services.query_expansion import expand_query
 
 
@@ -73,3 +72,35 @@ def test_multiple_same_abbreviation():
     # Should only add "machine learning" once at the end
     count = result.count("machine learning")
     assert count == 1
+
+
+def test_ambiguous_words_not_expanded():
+    """Everyday words that collide with abbreviations add nothing."""
+    for q in [
+        "update my CV",
+        "map of protein folding",
+        "OS kernels",
+        "DB systems",
+        "API design",
+    ]:
+        assert expand_query(q) == q
+
+
+def test_mixed_case_key_matches():
+    assert "functional magnetic resonance imaging" in expand_query("fMRI studies")
+    assert "functional magnetic resonance imaging" in expand_query("FMRI studies")
+
+
+def test_plural_abbreviation():
+    assert "large language model" in expand_query("LLMs for code")
+    assert "convolutional neural network" in expand_query("CNNs")
+
+
+def test_slash_and_hyphen_split():
+    result = expand_query("ML/AI and RL-based control")
+    for term in [
+        "machine learning",
+        "artificial intelligence",
+        "reinforcement learning",
+    ]:
+        assert term in result

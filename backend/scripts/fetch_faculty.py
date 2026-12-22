@@ -1,45 +1,50 @@
 import os
 import sys
 import argparse
-import requests
 import time
 from sqlalchemy.orm import Session
 from dotenv import load_dotenv
 from app.database import SessionLocal
 from app.models import Faculty, Paper
 
-sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))))
+# the school lists live next to this script, in faculty_lists/
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
-from economics_faculty import ECONOMICS_FACULTY
-from biostat_faculty import BIOSTAT_FACULTY
-from ds_expansion_faculty import DS_EXPANSION_FACULTY
-from ee_faculty import EE_FACULTY
-from materials_faculty import MATERIALS_FACULTY
-from compbio_faculty import COMPBIO_FACULTY
-from bme_faculty import BME_FACULTY
-from chemeng_faculty import CHEMENG_FACULTY
-from ucsb_faculty import UCSB_FACULTY
-from ucla_faculty import UCLA_FACULTY
-from stanford_faculty import STANFORD_FACULTY
-from uci_faculty import UCI_FACULTY
-from berkeley_faculty import BERKELEY_FACULTY
-from ucsd_faculty import UCSD_FACULTY
-from usc_faculty import USC_FACULTY
-from caltech_faculty import CALTECH_FACULTY
-from ucdavis_faculty import UCDAVIS_FACULTY
-from sdsu_faculty import SDSU_FACULTY
-from ucr_faculty import UCR_FACULTY
-from ucsc_faculty import UCSC_FACULTY
-from rutgers_faculty import RUTGERS_FACULTY
-from utah_faculty import UTAH_FACULTY
-from duke_faculty import DUKE_FACULTY
+from faculty_lists import merge_lists
+from s2_resolver import S2_API, s2_get, search_author
+from faculty_lists.economics_faculty import ECONOMICS_FACULTY
+from faculty_lists.biostat_faculty import BIOSTAT_FACULTY
+from faculty_lists.ds_expansion_faculty import DS_EXPANSION_FACULTY
+from faculty_lists.ee_faculty import EE_FACULTY
+from faculty_lists.materials_faculty import MATERIALS_FACULTY
+from faculty_lists.compbio_faculty import COMPBIO_FACULTY
+from faculty_lists.bme_faculty import BME_FACULTY
+from faculty_lists.chemeng_faculty import CHEMENG_FACULTY
+from faculty_lists.ucsb_faculty import UCSB_FACULTY
+from faculty_lists.ucla_faculty import UCLA_FACULTY
+from faculty_lists.stanford_faculty import STANFORD_FACULTY
+from faculty_lists.uci_faculty import UCI_FACULTY
+from faculty_lists.berkeley_faculty import BERKELEY_FACULTY
+from faculty_lists.ucsd_faculty import UCSD_FACULTY
+from faculty_lists.usc_faculty import USC_FACULTY
+from faculty_lists.caltech_faculty import CALTECH_FACULTY
+from faculty_lists.ucdavis_faculty import UCDAVIS_FACULTY
+from faculty_lists.sdsu_faculty import SDSU_FACULTY
+from faculty_lists.ucr_faculty import UCR_FACULTY
+from faculty_lists.ucsc_faculty import UCSC_FACULTY
+from faculty_lists.rutgers_faculty import RUTGERS_FACULTY
+from faculty_lists.utah_faculty import UTAH_FACULTY
+from faculty_lists.duke_faculty import DUKE_FACULTY
+from faculty_lists.rice_faculty import RICE_FACULTY
+from faculty_lists.unc_faculty import UNC_FACULTY
+from faculty_lists.cmu_faculty import CMU_FACULTY
+from faculty_lists.mit_faculty import MIT_FACULTY
+from faculty_lists.harvard_faculty import HARVARD_FACULTY
+from faculty_lists.uchicago_faculty import UCHICAGO_FACULTY
+from faculty_lists.princeton_faculty import PRINCETON_FACULTY
+from faculty_lists.utaustin_faculty import UTAUSTIN_FACULTY
 
-load_dotenv()
-
-S2_API = "https://api.semanticscholar.org/graph/v1"
-S2_API_KEY = os.environ.get("SEMANTIC_SCHOLAR_API_KEY")
-
-HEADERS = {"x-api-key": S2_API_KEY} if S2_API_KEY else {}
+load_dotenv()  # s2_resolver reads SEMANTIC_SCHOLAR_API_KEY at request time
 
 CS_FACULTY = {
     "MIT CS": [
@@ -817,53 +822,18 @@ CATEGORY_MAP = {
     "rutgers": RUTGERS_FACULTY,
     "utah": UTAH_FACULTY,
     "duke": DUKE_FACULTY,
+    "rice": RICE_FACULTY,
+    "unc": UNC_FACULTY,
+    "cmu": CMU_FACULTY,
+    "mit": MIT_FACULTY,
+    "harvard": HARVARD_FACULTY,
+    "uchicago": UCHICAGO_FACULTY,
+    "princeton": PRINCETON_FACULTY,
+    "utaustin": UTAUSTIN_FACULTY,
 }
 
-FACULTY_BY_SCHOOL = {}
-FACULTY_BY_SCHOOL.update(CS_FACULTY)
-FACULTY_BY_SCHOOL.update(STATS_FACULTY)
-FACULTY_BY_SCHOOL.update(DS_FACULTY)
-FACULTY_BY_SCHOOL.update(MATH_FACULTY)
-FACULTY_BY_SCHOOL.update(MATH_GENERAL_FACULTY)
-FACULTY_BY_SCHOOL.update(PHYSICS_FACULTY)
-FACULTY_BY_SCHOOL.update(CS_GENERAL_FACULTY)
-FACULTY_BY_SCHOOL.update(ECONOMICS_FACULTY)
-FACULTY_BY_SCHOOL.update(BIOSTAT_FACULTY)
-FACULTY_BY_SCHOOL.update(DS_EXPANSION_FACULTY)
-FACULTY_BY_SCHOOL.update(EE_FACULTY)
-FACULTY_BY_SCHOOL.update(MATERIALS_FACULTY)
-FACULTY_BY_SCHOOL.update(COMPBIO_FACULTY)
-FACULTY_BY_SCHOOL.update(BME_FACULTY)
-FACULTY_BY_SCHOOL.update(CHEMENG_FACULTY)
-FACULTY_BY_SCHOOL.update(UCSB_FACULTY)
-FACULTY_BY_SCHOOL.update(UCLA_FACULTY)
-FACULTY_BY_SCHOOL.update(STANFORD_FACULTY)
-FACULTY_BY_SCHOOL.update(UCI_FACULTY)
-FACULTY_BY_SCHOOL.update(BERKELEY_FACULTY)
-FACULTY_BY_SCHOOL.update(UCSD_FACULTY)
-FACULTY_BY_SCHOOL.update(USC_FACULTY)
-FACULTY_BY_SCHOOL.update(CALTECH_FACULTY)
-FACULTY_BY_SCHOOL.update(UCDAVIS_FACULTY)
-FACULTY_BY_SCHOOL.update(SDSU_FACULTY)
-FACULTY_BY_SCHOOL.update(UCR_FACULTY)
-FACULTY_BY_SCHOOL.update(UCSC_FACULTY)
-FACULTY_BY_SCHOOL.update(RUTGERS_FACULTY)
-FACULTY_BY_SCHOOL.update(UTAH_FACULTY)
-FACULTY_BY_SCHOOL.update(DUKE_FACULTY)
-
-
-def search_author(name: str) -> dict | None:
-    url = f"{S2_API}/author/search"
-    params = {"query": name, "limit": 1}
-    try:
-        resp = requests.get(url, params=params, headers=HEADERS, timeout=10)
-        resp.raise_for_status()
-        data = resp.json()
-        if data.get("data"):
-            return data["data"][0]
-    except Exception as e:
-        print(f"  Error: {e}")
-    return None
+# merge, not update: several lists share department keys (e.g. "MIT Economics")
+FACULTY_BY_SCHOOL = merge_lists(*CATEGORY_MAP.values())
 
 
 def get_author_details(author_id: str) -> dict | None:
@@ -871,13 +841,7 @@ def get_author_details(author_id: str) -> dict | None:
     params = {
         "fields": "name,affiliations,homepage,hIndex,citationCount,paperCount,papers.title,papers.year,papers.abstract,papers.venue,papers.citationCount"
     }
-    try:
-        resp = requests.get(url, params=params, headers=HEADERS, timeout=10)
-        resp.raise_for_status()
-        return resp.json()
-    except Exception as e:
-        print(f"  Error: {e}")
-    return None
+    return s2_get(url, params)
 
 
 def save_faculty(db: Session, author: dict, school: str) -> Faculty | None:
@@ -931,12 +895,13 @@ def fetch_all_faculty(categories: list[str] | None = None):
     """
     # Build the faculty dict based on categories filter
     if categories:
-        faculty_to_fetch = {}
+        selected = []
         for cat in categories:
             if cat not in CATEGORY_MAP:
                 print(f"Warning: Unknown category '{cat}'. Available: {', '.join(CATEGORY_MAP.keys())}")
                 continue
-            faculty_to_fetch.update(CATEGORY_MAP[cat])
+            selected.append(CATEGORY_MAP[cat])
+        faculty_to_fetch = merge_lists(*selected)
         if not faculty_to_fetch:
             print("No valid categories specified. Exiting.")
             return
@@ -962,7 +927,7 @@ def fetch_all_faculty(categories: list[str] | None = None):
                 processed += 1
                 print(f"[{processed}/{total_count}] {name}")
 
-                search_result = search_author(name)
+                search_result = search_author(name, school)
                 if not search_result:
                     print(f"  Not found")
                     failed += 1

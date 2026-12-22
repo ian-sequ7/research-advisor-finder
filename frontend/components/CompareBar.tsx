@@ -28,7 +28,7 @@ export function CompareBar({
       className={cn(
         "fixed bottom-0 left-0 right-0 z-50 border-t bg-background shadow-sm",
         "transition-transform duration-300 ease-in-out",
-        "animate-in slide-in-from-bottom"
+        "animate-in slide-in-from-bottom",
       )}
     >
       <div className="container mx-auto px-4 py-3 sm:py-4">
@@ -76,8 +76,9 @@ export function CompareBar({
               aria-label={`Compare ${selected.length} faculty members`}
             >
               <GitCompare className="h-4 w-4" />
-              <span className="inline xs:hidden">Comp.</span>
-              <span className="hidden xs:inline">Compare</span> ({selected.length})
+              <span className="inline sm:hidden">Comp.</span>
+              <span className="hidden sm:inline">Compare</span> (
+              {selected.length})
             </Button>
           </div>
         </div>

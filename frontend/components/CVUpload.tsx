@@ -1,7 +1,7 @@
-'use client';
+"use client";
 
-import { useState, useRef } from 'react';
-import { Upload, FileText, Loader2, X } from 'lucide-react';
+import { useState, useRef } from "react";
+import { Upload, FileText, Loader2, X } from "lucide-react";
 
 interface CVUploadProps {
   onUpload: (file: File) => void;
@@ -9,7 +9,11 @@ interface CVUploadProps {
   error?: string | null;
 }
 
-export default function CVUpload({ onUpload, isLoading, error }: CVUploadProps) {
+export default function CVUpload({
+  onUpload,
+  isLoading,
+  error,
+}: CVUploadProps) {
   const [dragActive, setDragActive] = useState(false);
   const [selectedFile, setSelectedFile] = useState<File | null>(null);
   const [validationError, setValidationError] = useState<string | null>(null);
@@ -18,9 +22,9 @@ export default function CVUpload({ onUpload, isLoading, error }: CVUploadProps) 
   const handleDrag = (e: React.DragEvent) => {
     e.preventDefault();
     e.stopPropagation();
-    if (e.type === 'dragenter' || e.type === 'dragover') {
+    if (e.type === "dragenter" || e.type === "dragover") {
       setDragActive(true);
-    } else if (e.type === 'dragleave') {
+    } else if (e.type === "dragleave") {
       setDragActive(false);
     }
   };
@@ -59,19 +63,19 @@ export default function CVUpload({ onUpload, isLoading, error }: CVUploadProps) 
 
   const validateFile = (file: File): { isValid: boolean; error: string } => {
     const validTypes = [
-      'application/pdf',
-      'application/vnd.openxmlformats-officedocument.wordprocessingml.document'
+      "application/pdf",
+      "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
     ];
 
     if (!validTypes.includes(file.type)) {
-      return { isValid: false, error: 'Please upload a PDF or DOCX file.' };
+      return { isValid: false, error: "Please upload a PDF or DOCX file." };
     }
 
     if (file.size > MAX_FILE_SIZE) {
-      return { isValid: false, error: 'File size must be less than 10MB.' };
+      return { isValid: false, error: "File size must be less than 10MB." };
     }
 
-    return { isValid: true, error: '' };
+    return { isValid: true, error: "" };
   };
 
   const handleSubmit = () => {
@@ -84,7 +88,7 @@ export default function CVUpload({ onUpload, isLoading, error }: CVUploadProps) 
     setSelectedFile(null);
     setValidationError(null);
     if (inputRef.current) {
-      inputRef.current.value = '';
+      inputRef.current.value = "";
     }
   };
 
@@ -93,14 +97,31 @@ export default function CVUpload({ onUpload, isLoading, error }: CVUploadProps) 
       <div
         className={`
           border-2 border-dashed rounded-lg p-8 text-center transition-colors
-          ${dragActive ? 'border-primary bg-primary/5' : 'border-input hover:border-muted-foreground/40'}
-          ${isLoading ? 'opacity-50 pointer-events-none' : 'cursor-pointer'}
+          focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring
+          ${dragActive ? "border-primary bg-primary/5" : "border-input hover:border-muted-foreground/40"}
+          ${isLoading ? "opacity-50 pointer-events-none" : "cursor-pointer"}
         `}
         onDragEnter={handleDrag}
         onDragLeave={handleDrag}
         onDragOver={handleDrag}
         onDrop={handleDrop}
         onClick={() => inputRef.current?.click()}
+        // Keyboard users reach the empty dropzone with Tab and open the picker with
+        // Enter or Space. Once a file is chosen it holds its own remove button, so it
+        // stops being a button itself (no nested interactive elements).
+        role={selectedFile ? undefined : "button"}
+        tabIndex={selectedFile || isLoading ? -1 : 0}
+        aria-label={
+          selectedFile ? undefined : "Upload your CV, PDF or DOCX, up to 10MB"
+        }
+        aria-disabled={selectedFile ? undefined : isLoading}
+        onKeyDown={(e) => {
+          if (e.target !== e.currentTarget) return;
+          if (e.key === "Enter" || e.key === " ") {
+            e.preventDefault();
+            inputRef.current?.click();
+          }
+        }}
       >
         <input
           ref={inputRef}
@@ -115,6 +136,8 @@ export default function CVUpload({ onUpload, isLoading, error }: CVUploadProps) 
             <FileText className="h-8 w-8 text-primary" />
             <span className="text-foreground">{selectedFile.name}</span>
             <button
+              type="button"
+              aria-label="Remove file"
               onClick={(e) => {
                 e.stopPropagation();
                 clearFile();
@@ -128,9 +151,12 @@ export default function CVUpload({ onUpload, isLoading, error }: CVUploadProps) 
           <>
             <Upload className="mx-auto h-10 w-10 text-muted-foreground/50" />
             <p className="mt-2 text-sm text-muted-foreground">
-              <span className="font-medium text-primary">Click to upload</span> or drag and drop
+              <span className="font-medium text-primary">Click to upload</span>{" "}
+              or drag and drop
             </p>
-            <p className="mt-1 text-xs text-muted-foreground/70">PDF or DOCX (max 10MB)</p>
+            <p className="mt-1 text-xs text-muted-foreground/70">
+              PDF or DOCX (max 10MB)
+            </p>
           </>
         )}
       </div>
@@ -151,7 +177,7 @@ export default function CVUpload({ onUpload, isLoading, error }: CVUploadProps) 
               Analyzing CV...
             </>
           ) : (
-            'Find Matching Advisors'
+            "Find Matching Advisors"
           )}
         </button>
       )}

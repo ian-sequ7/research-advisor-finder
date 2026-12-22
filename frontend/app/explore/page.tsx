@@ -1,7 +1,7 @@
-'use client';
+"use client";
 
-import { ChatExplorer } from '@/components/ChatExplorer';
-import { Header } from '@/components/Header';
+import { ChatExplorer } from "@/components/ChatExplorer";
+import { Header } from "@/components/Header";
 
 export default function ExplorePage() {
   return (

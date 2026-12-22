@@ -1,7 +1,7 @@
-'use client';
+"use client";
 
-import { Label } from '@/components/ui/label';
-import { Slider } from '@/components/ui/slider';
+import { Label } from "@/components/ui/label";
+import { Slider } from "@/components/ui/slider";
 
 const UNIVERSITIES = [
   "MIT",
@@ -49,6 +49,11 @@ const UNIVERSITIES = [
   "Rutgers",
   "Utah",
   "Delaware",
+  "Emory",
+  "Pittsburgh",
+  "NC State",
+  "UVA",
+  "Iowa State",
 ];
 
 interface FiltersProps {
@@ -79,6 +84,7 @@ export function Filters({
             Minimum H-Index: {minHIndex}
           </Label>
           <Slider
+            aria-label="Minimum h-index"
             value={[minHIndex]}
             onValueChange={(v) => setMinHIndex(v[0])}
             min={0}
@@ -90,6 +96,7 @@ export function Filters({
         <div>
           <Label className="text-sm">Results: {resultCount}</Label>
           <Slider
+            aria-label="Number of results"
             value={[resultCount]}
             onValueChange={(v) => setResultCount(v[0])}
             min={5}
@@ -113,7 +120,7 @@ export function Filters({
                   setUniversities([...universities, uni]);
                 }
               }}
-              className={`px-3 py-1 text-sm rounded-full border transition-colors focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2 ${
+              className={`px-3 py-1 min-h-11 sm:min-h-0 text-sm rounded-full border transition-colors focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2 ${
                 universities.includes(uni)
                   ? "bg-primary text-primary-foreground border-primary"
                   : "bg-background hover:bg-muted border-input"
