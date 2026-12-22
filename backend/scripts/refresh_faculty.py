@@ -6,6 +6,7 @@ Prints what it would change. Nothing is written without --apply.
     python scripts/refresh_faculty.py suspects --apply --limit 20     # fix 20 rows
     python scripts/refresh_faculty.py harvard --apply                 # add missing Harvard faculty
     python scripts/refresh_faculty.py pennstate --apply               # remove Penn State
+    python scripts/refresh_faculty.py good --limit 100 --sample       # preview the other rows
 
 "suspects" are rows that look like a fragment of a profile or the wrong person
 (h-index < 5 and fewer than 10 papers). Each run skips rows it already checked, so
@@ -20,6 +21,12 @@ For each row it decides a status:
 A "moved" row only gets the flag: its data is left alone, because a profile whose
 recent papers are all elsewhere may just as well be a different person.
 A row that turns out to be someone already in the database is deleted as a duplicate.
+
+"good" checks every other row the same way, with one extra test: the OpenAlex
+profile must share at least one paper title with the papers we already have, or
+be confirmed at the school (then our old papers were someone else's). Otherwise
+the sources disagree about who this is, so the row only gets a review note and
+keeps its data. Good rows are never deleted.
 """
 
 import argparse
@@ -62,6 +69,16 @@ def decide_status(orcid_jobs: list[str] | None, recent: tuple[int, int], label: 
     if total >= MIN_RECENT and at_school == 0:
         return "moved", "papers", f"none of {total} recent papers list this school"
     return "unconfirmed", "papers", None
+
+
+def _norm_title(t: str) -> str:
+    return "".join(ch for ch in (t or "").lower() if ch.isalnum())
+
+
+def title_overlap(stored: list[str], openalex: list[str]) -> int:
+    """How many stored paper titles also appear among the OpenAlex profile's titles."""
+    theirs = {_norm_title(t) for t in openalex if len(_norm_title(t)) >= 15}
+    return sum(1 for t in stored if _norm_title(t) in theirs)
 
 
 def listed_name(stored: str, label_names: list[str]) -> str | None:
@@ -188,30 +205,27 @@ def _write_profile(db, row, info: dict, name: str, embed):
     row.embedding = embed([build_faculty_text(row, top10)])[0]
 
 
-def run_suspects(db, args, report):
+def run_rows(db, args, report):
+    """suspects: rows that look broken. good: all the others (never deleted)."""
     from app.models import Faculty, Paper
     from sqlalchemy import func
 
     lists = _lists()
+    is_suspect = (func.coalesce(Faculty.h_index, 0) < 5) & (
+        func.coalesce(Faculty.paper_count, 0) < 10
+    )
+    good_mode = args.what == "good"
     q = db.query(Faculty).filter(
-        func.coalesce(Faculty.h_index, 0) < 5,
-        func.coalesce(Faculty.paper_count, 0) < 10,
+        ~is_suspect if good_mode else is_suspect,
         Faculty.checked_at.is_(None),
     )
     if args.ids:
         q = q.filter(Faculty.id.in_([int(i) for i in args.ids.split(",")]))
     q = q.order_by(func.random() if args.sample else Faculty.id)
     rows = q.limit(args.limit).all() if args.limit else q.all()
-    good = (
-        db.query(Faculty)
-        .filter(
-            ~(func.coalesce(Faculty.h_index, 0) < 5)
-            | ~(func.coalesce(Faculty.paper_count, 0) < 10)
-        )
-        .all()
-    )
+    good = [] if good_mode else db.query(Faculty).filter(~is_suspect).all()
     embed = _embedder() if args.apply else None
-    print(f"{len(rows)} suspect rows to check")
+    print(f"{len(rows)} {args.what} rows to check")
 
     for row in rows:
         if oa.spent_usd >= args.budget:
@@ -225,7 +239,7 @@ def run_suspects(db, args, report):
         }
 
         name = listed_name(row.name, lists.get(row.affiliation, []))
-        dup = same_person_elsewhere(name, row, good) if name else None
+        dup = same_person_elsewhere(name, row, good) if name and not good_mode else None
         if dup:
             entry.update(
                 action="delete-duplicate",
@@ -242,6 +256,16 @@ def run_suspects(db, args, report):
             else:
                 a = info["author"]
                 name = info["name"]
+                overlap = None
+                if good_mode:
+                    stored = [
+                        p.title
+                        for p in db.query(Paper.title).filter(
+                            Paper.faculty_id == row.id
+                        )
+                    ]
+                    overlap = title_overlap(stored, oa.work_titles(a["id"]))
+                    entry["overlap"] = f"{overlap}/{len(stored)}"
                 taken = (
                     db.query(Faculty)
                     .filter(
@@ -250,7 +274,24 @@ def run_suspects(db, args, report):
                     )
                     .first()
                 )
-                if info["status"] == "moved":
+                if good_mode and overlap == 0 and info["status"] != "active":
+                    # no shared papers: fine if ORCID or recent papers confirm them at
+                    # the school (our old papers were someone else's), otherwise ask
+                    entry.update(
+                        action="review",
+                        why="OpenAlex profile shares no papers with ours",
+                        name=name,
+                        after=f"{(a.get('summary_stats') or {}).get('h_index')}/{a.get('works_count')}",
+                        status=info["status"],
+                        source=info["source"],
+                    )
+                elif good_mode and taken:
+                    entry.update(
+                        action="review",
+                        why=f"same OpenAlex person as #{taken.id} {taken.name} ({taken.affiliation})",
+                        name=name,
+                    )
+                elif info["status"] == "moved":
                     # a real move or the wrong person: either way, don't copy this
                     # profile's papers onto the row, just flag it
                     entry.update(
@@ -259,7 +300,9 @@ def run_suspects(db, args, report):
                         note=info["note"],
                         recent=info["recent"],
                     )
-                elif (a.get("works_count") or 0) <= (row.paper_count or 0):
+                elif not good_mode and (a.get("works_count") or 0) <= (
+                    row.paper_count or 0
+                ):
                     entry.update(
                         action="unresolved",
                         why="OpenAlex profile is no bigger",
@@ -292,7 +335,13 @@ def run_suspects(db, args, report):
                 row.status_note = info["note"]
                 row.checked_at = dt.datetime.now(dt.UTC).replace(tzinfo=None)
             elif entry["action"] == "unresolved":
-                row.status, row.status_source = "unresolved", "openalex"
+                # a good row we just couldn't find keeps showing, as unconfirmed
+                row.status = "unconfirmed" if good_mode else "unresolved"
+                row.status_source = "openalex"
+                row.checked_at = dt.datetime.now(dt.UTC).replace(tzinfo=None)
+            elif entry["action"] == "review":
+                row.status, row.status_source = "unconfirmed", "openalex"
+                row.status_note = entry["why"][:255]
                 row.checked_at = dt.datetime.now(dt.UTC).replace(tzinfo=None)
             db.commit()
         report(entry)
@@ -387,7 +436,7 @@ def main():
     parser = argparse.ArgumentParser(
         description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter
     )
-    parser.add_argument("what", choices=["suspects", "harvard", "pennstate"])
+    parser.add_argument("what", choices=["suspects", "good", "harvard", "pennstate"])
     parser.add_argument(
         "--apply", action="store_true", help="write changes (default: just show them)"
     )
@@ -426,9 +475,12 @@ def main():
     print("APPLYING CHANGES" if args.apply else "DRY RUN: nothing will be written")
     db = SessionLocal()
     try:
-        {"suspects": run_suspects, "harvard": run_harvard, "pennstate": run_pennstate}[
-            args.what
-        ](db, args, report)
+        {
+            "suspects": run_rows,
+            "good": run_rows,
+            "harvard": run_harvard,
+            "pennstate": run_pennstate,
+        }[args.what](db, args, report)
     except oa.OutOfBudget as e:
         print(
             f"Stopping: OpenAlex daily budget used up ({e}). Run again after it resets."

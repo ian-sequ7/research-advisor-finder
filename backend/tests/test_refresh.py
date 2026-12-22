@@ -115,3 +115,13 @@ def test_lookup_does_not_reverse_longer_names(monkeypatch):
     monkeypatch.setattr(rf.oa, "find_author", lambda n, ids: tried.append(n))
     assert rf.lookup("Cabral Jean Pierre", "UChicago Booth")["found"] is False
     assert tried == ["Cabral Jean Pierre"]
+
+
+def test_title_overlap_ignores_case_and_punctuation():
+    stored = ["Deep Learning: A Review", "Some other paper about things"]
+    theirs = ["deep learning - a review", "Unrelated work on topics here"]
+    assert rf.title_overlap(stored, theirs) == 1
+
+
+def test_title_overlap_ignores_very_short_titles():
+    assert rf.title_overlap(["Editorial"], ["Editorial"]) == 0

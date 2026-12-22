@@ -165,6 +165,20 @@ def top_works(author_id: str, n: int = 20) -> list[dict]:
     return papers
 
 
+def work_titles(author_id: str, n: int = 100) -> list[str]:
+    """Titles of the author's n most-cited works (one cheap list call, no abstracts)."""
+    data = oa_get(
+        "works",
+        {
+            "filter": f"author.id:{short_id(author_id)}",
+            "sort": "cited_by_count:desc",
+            "per-page": n,
+            "select": "title",
+        },
+    )
+    return [w["title"] for w in (data or {}).get("results") or [] if w.get("title")]
+
+
 def recent_papers_at(
     author_id: str, institution_ids: list[str], since_year: int
 ) -> tuple[int, int]:
