@@ -13,7 +13,9 @@ _NICKNAMES = {
     "al": "albert",
     "alex": "alexander",
     "andy": "andrew",
+    "becky": "rebecca",
     "ben": "benjamin",
+    "beth": "elizabeth",
     "bill": "william",
     "bob": "robert",
     "charlie": "charles",
@@ -25,23 +27,32 @@ _NICKNAMES = {
     "ed": "edward",
     "greg": "gregory",
     "jeff": "jeffrey",
+    "jen": "jennifer",
+    "jenny": "jennifer",
     "jim": "james",
     "joe": "joseph",
     "jon": "jonathan",
+    "josh": "joshua",
+    "katie": "katherine",
     "ken": "kenneth",
     "kate": "katherine",
     "liz": "elizabeth",
     "matt": "matthew",
     "mike": "michael",
     "nick": "nicholas",
+    "nate": "nathan",
     "pat": "patrick",
+    "rich": "richard",
+    "rick": "richard",
     "rob": "robert",
     "ron": "ronald",
     "sam": "samuel",
     "steve": "steven",
+    "sue": "susan",
     "tom": "thomas",
     "tony": "anthony",
     "will": "william",
+    "zach": "zachary",
 }
 
 
@@ -75,3 +86,29 @@ def names_match(candidate: str, listed: str) -> bool:
     if len(cf) == 1 or len(lf) == 1:
         return cf[0] == lf[0]
     return _NICKNAMES.get(cf, cf) == _NICKNAMES.get(lf, lf)
+
+
+def names_loosely_match(candidate: str, listed: str) -> bool:
+    """A second, looser check for names our lists store oddly. Only used after the
+    normal search finds nobody, and only among people at the listed school.
+
+    "S. Nader" fits "Nader Sehatbakhsh" (initial of the surname, then the first name),
+    "J. P. Dourish" fits "Paul Dourish" (goes by the middle name),
+    "Dan Zhuo" fits "Danyang Zhuo" and "Vineeta Goyal" fits "Vineet Goyal" (one first
+    name starts with the other).
+    """
+    if names_match(candidate, listed):
+        return True
+    c, ls = _norm(candidate), _norm(listed)
+    if len(c) < 2 or len(ls) < 2:
+        return False
+    if len(ls) == 2 and len(ls[0]) == 1 and len(ls[1]) > 1:
+        if c[0] == ls[1] and c[-1].startswith(ls[0]):
+            return True
+    if c[-1] != ls[-1]:
+        return False
+    given, cf = ls[:-1], c[0]
+    if all(len(g) == 1 for g in given):
+        return cf[0] in given
+    short, long = sorted((cf, given[0]), key=len)
+    return len(short) >= 2 and long.startswith(short)

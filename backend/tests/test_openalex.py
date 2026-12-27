@@ -246,3 +246,92 @@ def test_orcid_current_jobs_have_no_end_date():
     }
     assert orcid.parse_current(data) == ["Indian Institute of Science"]
     assert orcid.parse_current({}) == []
+
+
+def test_loose_match_fits_odd_spellings_from_the_spot_check():
+    from names import names_loosely_match as loose
+
+    assert loose("Nader Sehatbakhsh", "S. Nader")  # surname initial, then first name
+    assert loose("Sean Follmer", "F. Sean")
+    assert loose("Paul Dourish", "J. P. Dourish")  # goes by the middle name
+    assert loose("Danyang Zhuo", "Dan Zhuo")  # first name shortened
+    assert loose("Bolei Zhou", "Bo Zhou")
+    assert loose("Vineet Goyal", "Vineeta Goyal")
+    assert loose("Jenny Sharpe", "Jennifer A. Sharpe")  # nickname
+    assert loose("Tony Nowatzki", "Anthony Nowatzki")
+
+
+def test_loose_match_still_needs_the_same_person():
+    from names import names_loosely_match as loose
+
+    assert not loose("Mark Jordan", "Michael Jordan")  # different first name
+    assert not loose("Nader Sehatbakhsh", "T. Nader")  # surname initial is wrong
+    assert not loose("Paul Smith", "J. P. Dourish")  # different surname
+    assert not loose("Danyang Zhuo", "D Zhang")
+
+
+def test_strict_match_is_unchanged_by_the_loose_rule():
+    from names import names_match
+
+    assert not names_match("Danyang Zhuo", "Dan Zhuo")
+    assert not names_match("Nader Sehatbakhsh", "S. Nader")
+
+
+def test_find_author_loosely_searches_the_surname_at_the_school(calls):
+    queue, seen = calls
+    queue.append(
+        FakeResp(
+            body={
+                "results": [
+                    _author("A1", "Danyang Zhuo", 90),
+                    _author("A2", "Ming Zhuo", 40),
+                ]
+            }
+        )
+    )
+    a = oa.find_author_loosely("Dan Zhuo", [MIT])
+    assert a["display_name"] == "Danyang Zhuo"
+    assert seen[0]["params"]["search"] == "Zhuo"
+    assert seen[0]["params"]["filter"] == f"affiliations.institution.lineage:{MIT}"
+
+
+def test_find_author_loosely_swapped_initial_searches_the_first_name(calls):
+    queue, seen = calls
+    queue.append(FakeResp(body={"results": [_author("A1", "Nader Sehatbakhsh", 60)]}))
+    a = oa.find_author_loosely("S. Nader", [MIT])
+    assert a["display_name"] == "Nader Sehatbakhsh"
+    assert [s["params"]["search"] for s in seen] == ["Nader"]
+
+
+def test_find_author_loosely_gives_up_on_close_namesakes(calls):
+    queue, _ = calls
+    queue.append(
+        FakeResp(
+            body={
+                "results": [
+                    _author("A1", "Bolei Zhou", 50),
+                    _author("A2", "Bowen Zhou", 45),
+                ]
+            }
+        )
+    )
+    queue.append(FakeResp(body={"results": []}))  # then the first-name search: nobody
+    assert oa.find_author_loosely("Bo Zhou", [MIT]) is None
+
+
+def test_paper_count_counts_only_real_publications(calls):
+    queue, seen = calls
+    queue.append(FakeResp(body={"meta": {"count": 412}, "results": [{"id": "W1"}]}))
+    assert oa.paper_count("https://openalex.org/A5012862284") == 412
+    params = seen[0]["params"]
+    assert (
+        params["filter"]
+        == "author.id:A5012862284,type:article|review|book|book-chapter"
+    )
+    assert params["per-page"] == 1
+
+
+def test_paper_count_is_none_when_openalex_has_nothing(calls):
+    queue, _ = calls
+    queue.append(FakeResp(status=404))
+    assert oa.paper_count("A1") is None

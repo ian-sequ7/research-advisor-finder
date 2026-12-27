@@ -113,8 +113,25 @@ def test_lookup_retries_a_surname_first_name(monkeypatch):
 def test_lookup_does_not_reverse_longer_names(monkeypatch):
     tried = []
     monkeypatch.setattr(rf.oa, "find_author", lambda n, ids: tried.append(n))
+    monkeypatch.setattr(rf.oa, "find_author_loosely", lambda n, ids: None)
     assert rf.lookup("Cabral Jean Pierre", "UChicago Booth")["found"] is False
     assert tried == ["Cabral Jean Pierre"]
+
+
+def test_lookup_falls_back_to_loose_search_and_takes_its_spelling(monkeypatch):
+    loose_tried = []
+    monkeypatch.setattr(rf.oa, "find_author", lambda n, ids: None)
+
+    def fake_loose(name, ids):
+        loose_tried.append(name)
+        return {"id": "A1", "orcid": None, "display_name": "Danyang Zhuo"}
+
+    monkeypatch.setattr(rf.oa, "find_author_loosely", fake_loose)
+    monkeypatch.setattr(rf.oa, "recent_papers_at", lambda *a: (5, 6))
+    info = rf.lookup("Dan Zhuo", "Duke Computer Science")
+    # the reversed retry ("Zhuo Dan") must not leak into the loose search
+    assert loose_tried == ["Dan Zhuo"]
+    assert info["found"] and info["name"] == "Danyang Zhuo"
 
 
 def test_title_overlap_ignores_case_and_punctuation():

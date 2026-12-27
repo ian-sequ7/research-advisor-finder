@@ -7,6 +7,7 @@ Prints what it would change. Nothing is written without --apply.
     python scripts/refresh_faculty.py harvard --apply                 # add missing Harvard faculty
     python scripts/refresh_faculty.py pennstate --apply               # remove Penn State
     python scripts/refresh_faculty.py good --limit 100 --sample       # preview the other rows
+    python scripts/refresh_faculty.py counts --apply                  # recount papers of checked rows
 
 "suspects" are rows that look like a fragment of a profile or the wrong person
 (h-index < 5 and fewer than 10 papers). Each run skips rows it already checked, so
@@ -174,6 +175,14 @@ def lookup(name: str, label: str) -> dict:
         # stored surname-first ("Jia Haotian"): try the other order once
         name = f"{parts[1]} {parts[0]}"
         author = oa.find_author(name, ids)
+        if not author:
+            name = " ".join(parts)
+    if not author:
+        # odd spellings ("Dan Zhuo" for Danyang, "S. Nader" for Nader Sehatbakhsh):
+        # search the school by surname and take the OpenAlex spelling of the name
+        author = oa.find_author_loosely(name, ids)
+        if author:
+            name = author["display_name"]
     if not author:
         return {"found": False}
     since = dt.date.today().year - (RECENT_YEARS - 1)
@@ -205,7 +214,7 @@ def _write_profile(db, row, info: dict, name: str, embed):
     row.semantic_scholar_id = None  # the old Semantic Scholar profile was the wrong one
     row.h_index = (author.get("summary_stats") or {}).get("h_index")
     row.citation_count = author.get("cited_by_count")
-    row.paper_count = author.get("works_count")
+    row.paper_count = oa.paper_count(author["id"]) or author.get("works_count")
     row.status, row.status_source, row.status_note = (
         info["status"],
         info["source"],
@@ -458,6 +467,38 @@ def run_harvard(db, args, report):
                 db.commit()
 
 
+def run_counts(db, args, report):
+    """Recount papers for rows already matched to OpenAlex, counting only real
+    publications (rows checked before this rule got OpenAlex's works_count)."""
+    from app.models import Faculty
+
+    q = db.query(Faculty).filter(Faculty.openalex_id.isnot(None))
+    if args.ids:
+        q = q.filter(Faculty.id.in_([int(i) for i in args.ids.split(",")]))
+    rows = q.order_by(Faculty.id).all()
+    if args.limit:
+        rows = rows[: args.limit]
+    for row in rows:
+        if oa.spent_usd >= args.budget:
+            print(f"Stopping: spent ${oa.spent_usd:.3f} of the ${args.budget} budget")
+            break
+        n = oa.paper_count(row.openalex_id)
+        if n is None or n == row.paper_count:
+            continue
+        report(
+            {
+                "id": row.id,
+                "stored": row.name,
+                "action": "recount",
+                "before": row.paper_count,
+                "after": n,
+            }
+        )
+        if args.apply:
+            row.paper_count = n
+            db.commit()
+
+
 def run_pennstate(db, args, report):
     from app.models import Faculty, Paper
 
@@ -486,7 +527,9 @@ def main():
     parser = argparse.ArgumentParser(
         description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter
     )
-    parser.add_argument("what", choices=["suspects", "good", "harvard", "pennstate"])
+    parser.add_argument(
+        "what", choices=["suspects", "good", "harvard", "counts", "pennstate"]
+    )
     parser.add_argument(
         "--apply", action="store_true", help="write changes (default: just show them)"
     )
@@ -529,6 +572,7 @@ def main():
             "suspects": run_rows,
             "good": run_rows,
             "harvard": run_harvard,
+            "counts": run_counts,
             "pennstate": run_pennstate,
         }[args.what](db, args, report)
     except oa.OutOfBudget as e:

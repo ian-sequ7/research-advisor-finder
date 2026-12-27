@@ -9,11 +9,12 @@ free. A free key gets $1/day. Every response says what it cost; we add it up in
 """
 
 import os
+import re
 import time
 
 import requests
 
-from names import clean_name, names_match
+from names import clean_name, names_loosely_match, names_match
 
 API = "https://api.openalex.org"
 RETRIES = 3  # for network errors and 5xx: waits 2s, 4s, 8s
@@ -118,6 +119,11 @@ def find_author(name: str, institution_ids: list[str]) -> dict | None:
             for n in [a["display_name"], *(a.get("display_name_alternatives") or [])]
         )
     ]
+    return _pick(matches)
+
+
+def _pick(matches: list[dict]) -> dict | None:
+    """One clear person, or None when two same-name profiles are too close to tell apart."""
     if not matches:
         return None
     matches.sort(key=lambda a: a.get("works_count") or 0, reverse=True)
@@ -125,6 +131,41 @@ def find_author(name: str, institution_ids: list[str]) -> dict | None:
         return matches[0]
     best, second = (m.get("works_count") or 0 for m in matches[:2])
     return matches[0] if best >= DOMINANCE * max(second, 1) else None
+
+
+def find_author_loosely(name: str, institution_ids: list[str]) -> dict | None:
+    """Second try when find_author finds nobody: search the school for each longer
+    word of the name (surname first) and accept looser fits, like "Dan Zhuo" for
+    Danyang Zhuo or "S. Nader" for Nader Sehatbakhsh. Costs one or two searches."""
+    if not institution_ids:
+        return None
+    listed = clean_name(name)
+    words = [w for w in re.split(r"[\s.]+", listed) if len(w) > 1]
+    for word in reversed(words):
+        data = oa_get(
+            "authors",
+            {
+                "search": word,
+                "filter": "affiliations.institution.lineage:"
+                + "|".join(institution_ids),
+                "per-page": 100,
+                "select": AUTHOR_FIELDS,
+            },
+        )
+        matches = [
+            a
+            for a in (data or {}).get("results") or []
+            if any(
+                names_loosely_match(n, listed)
+                for n in [
+                    a["display_name"],
+                    *(a.get("display_name_alternatives") or []),
+                ]
+            )
+        ]
+        if matches:
+            return _pick(matches)
+    return None
 
 
 def abstract_text(inverted_index: dict | None) -> str | None:
@@ -163,6 +204,24 @@ def top_works(author_id: str, n: int = 20) -> list[dict]:
             }
         )
     return papers
+
+
+# What counts as a paper. OpenAlex's own works_count also counts datasets, data
+# components and the like, which pushed some profiles to thousands of "papers".
+PAPER_TYPES = "article|review|book|book-chapter"
+
+
+def paper_count(author_id: str) -> int | None:
+    """How many real publications the author has (one cheap list call)."""
+    data = oa_get(
+        "works",
+        {
+            "filter": f"author.id:{short_id(author_id)},type:{PAPER_TYPES}",
+            "per-page": 1,
+            "select": "id",
+        },
+    )
+    return ((data or {}).get("meta") or {}).get("count")
 
 
 def work_titles(author_id: str, n: int = 100) -> list[str]:
