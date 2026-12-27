@@ -63,6 +63,8 @@ interface FiltersProps {
   setResultCount: (value: number) => void;
   universities: string[];
   setUniversities: (value: string[]) => void;
+  showAll: boolean;
+  setShowAll: (value: boolean) => void;
 }
 
 export function Filters({
@@ -72,6 +74,8 @@ export function Filters({
   setResultCount,
   universities,
   setUniversities,
+  showAll,
+  setShowAll,
 }: FiltersProps) {
   return (
     <div className="space-y-4">
@@ -140,6 +144,15 @@ export function Filters({
           </button>
         )}
       </div>
+      <label className="flex items-center gap-2 text-sm text-muted-foreground cursor-pointer min-h-11 sm:min-h-0">
+        <input
+          type="checkbox"
+          checked={showAll}
+          onChange={(e) => setShowAll(e.target.checked)}
+          className="h-4 w-4 accent-primary"
+        />
+        Include professors who may have moved to another school
+      </label>
     </div>
   );
 }

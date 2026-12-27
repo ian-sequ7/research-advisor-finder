@@ -14,6 +14,13 @@ def _row(fid, cosine=None):
         paper_count=10,
         semantic_scholar_id=str(fid),
         research_tags=[],
+        homepage=None,
+        openalex_id=None,
+        orcid=None,
+        status=None,
+        status_source=None,
+        status_note=None,
+        checked_at=None,
         similarity=cosine,
     )
 
@@ -109,3 +116,37 @@ def test_similarity_in_unit_range_not_rrf_scale(monkeypatch):
         db=db, query="q", embedding=[0.1] * 3, limit=5
     )
     assert result.similarity > 1 / 30  # RRF tops out at 2/61, about 0.033
+
+
+def _captured_sql(**kw):
+    captured = {}
+
+    class _DB:
+        def execute(self, stmt, params):
+            captured["sql"] = str(stmt)
+            return _Result([])
+
+    search.search_faculty_fulltext(db=_DB(), query="q", **kw)
+    return captured["sql"]
+
+
+def test_moved_professors_hidden_by_default():
+    assert search.HIDDEN_STATUSES_SQL in _captured_sql()
+
+
+def test_show_all_includes_moved_professors():
+    assert search.HIDDEN_STATUSES_SQL not in _captured_sql(show_all=True)
+
+
+def test_result_carries_check_status(monkeypatch):
+    monkeypatch.setattr(search, "search_faculty_fulltext", lambda **kw: [])
+    row = _row(9, 0.5)
+    row.status, row.status_source, row.orcid = "active", "orcid", "0000-0001-2345-6789"
+    db = FakeDB([row], {9: 0.5})
+    db.execute = lambda stmt, params: _Result([row])
+    [result] = search.search_faculty_hybrid(
+        db=db, query="q", embedding=[0.1] * 3, limit=5
+    )
+    assert result.faculty.status == "active"
+    assert result.faculty.status_source == "orcid"
+    assert result.faculty.orcid == "0000-0001-2345-6789"

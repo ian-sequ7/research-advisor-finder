@@ -29,6 +29,7 @@ def upload_cv(
     limit: int = Query(default=10, ge=1, le=20),
     min_h_index: Optional[int] = Query(default=0, ge=0),
     universities: Optional[list[str]] = Query(default=None),
+    show_all: bool = Query(default=False),
     db: Session = Depends(get_db),
 ):
     if universities and (
@@ -96,6 +97,7 @@ def upload_cv(
         limit=limit,
         min_h_index=min_h_index,
         universities=universities,
+        show_all=show_all,
     )
 
     return CVUploadResponse(

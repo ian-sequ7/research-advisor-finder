@@ -1,6 +1,7 @@
 from pydantic import BaseModel, Field, field_validator
 
 from app.services.institutions import display_affiliation
+from datetime import datetime
 from typing import Annotated, Optional, List
 
 # Input caps: every text field here is sent to a paid AI API, so unbounded input = unbounded cost.
@@ -26,6 +27,14 @@ class FacultyResponse(BaseModel):
     paper_count: Optional[int]
     semantic_scholar_id: Optional[str]
     research_tags: list[str] = []
+    # from the OpenAlex/ORCID check; all None until a row has been checked
+    homepage: Optional[str] = None
+    openalex_id: Optional[str] = None
+    orcid: Optional[str] = None
+    status: Optional[str] = None  # active / unconfirmed / moved / unresolved
+    status_source: Optional[str] = None  # orcid / papers / openalex
+    status_note: Optional[str] = None
+    checked_at: Optional[datetime] = None
 
     @field_validator("affiliation")
     @classmethod
@@ -48,6 +57,7 @@ class SearchRequest(BaseModel):
     limit: int = Field(default=10, ge=1, le=50)
     min_h_index: int = Field(default=0, ge=0, le=1000)
     universities: Optional[List[UniversityName]] = Field(default=None, max_length=60)
+    show_all: bool = False  # include professors who moved to another school
 
 
 class ExplanationRequest(BaseModel):

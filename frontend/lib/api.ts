@@ -18,6 +18,14 @@ export interface Faculty {
   paper_count: number | null;
   semantic_scholar_id: string | null;
   research_tags: string[];
+  // from the OpenAlex/ORCID check; null until a row has been checked
+  homepage: string | null;
+  openalex_id: string | null;
+  orcid: string | null;
+  status: string | null;
+  status_source: string | null;
+  status_note: string | null;
+  checked_at: string | null;
 }
 
 export interface SearchResult {
@@ -47,6 +55,7 @@ export async function searchFaculty(
   limit: number = 10,
   minHIndex: number = 0,
   universities: string[] = [],
+  showAll: boolean = false,
 ): Promise<SearchResult[]> {
   const response = await fetch(`${API_URL}/api/search/`, {
     method: "POST",
@@ -56,6 +65,7 @@ export async function searchFaculty(
       limit,
       min_h_index: minHIndex,
       universities: universities.length > 0 ? universities : null,
+      show_all: showAll,
     }),
   });
 
@@ -96,6 +106,7 @@ export interface CVUploadParams {
   limit?: number;
   minHIndex?: number;
   universities?: string[];
+  showAll?: boolean;
 }
 
 export async function uploadCV(
@@ -111,6 +122,7 @@ export async function uploadCV(
   if (params.universities) {
     params.universities.forEach((u) => queryParams.append("universities", u));
   }
+  if (params.showAll) queryParams.append("show_all", "true");
 
   const url = `${API_URL}/api/upload/cv?${queryParams.toString()}`;
 

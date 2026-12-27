@@ -10,6 +10,44 @@ FULLTEXT_SEARCH_LIMIT = 50
 VECTOR_SEARCH_LIMIT = 50
 MAX_PAPERS_PER_FACULTY = 5
 
+# Columns every result card needs. The status ones come from the OpenAlex/ORCID
+# check (scripts/refresh_faculty.py); rows it hasn't reached yet have them empty.
+FACULTY_COLUMNS = """id, name, affiliation, h_index, paper_count, semantic_scholar_id,
+                research_tags, homepage, openalex_id, orcid, status, status_source,
+                status_note, checked_at"""
+
+# Professors who moved to another school are hidden unless the user asks to see
+# everyone. Not-found ('unresolved') rows stay visible with a label: a spot check of
+# 20 found over half were real faculty whose stored names were garbled.
+HIDDEN_STATUSES_SQL = "(status IS NULL OR status <> 'moved')"
+
+
+def faculty_fields(row) -> dict:
+    """One faculty row from a raw SQL query, shaped for FacultyResponse."""
+    return {
+        "id": row.id,
+        "name": row.name,
+        "affiliation": row.affiliation,
+        "h_index": row.h_index,
+        "paper_count": row.paper_count,
+        "semantic_scholar_id": row.semantic_scholar_id,
+        "research_tags": row.research_tags or [],
+        "homepage": row.homepage,
+        "openalex_id": row.openalex_id,
+        "orcid": row.orcid,
+        "status": row.status,
+        "status_source": row.status_source,
+        "status_note": row.status_note,
+        "checked_at": row.checked_at,
+    }
+
+
+def _base_filters(min_h_index: int, show_all: bool) -> list[str]:
+    where = ["embedding IS NOT NULL", "h_index >= :min_h"]
+    if not show_all:
+        where.append(HIDDEN_STATUSES_SQL)
+    return where
+
 
 def _build_university_filter(universities: list[str], params: dict) -> str:
     """
@@ -41,13 +79,14 @@ def search_faculty_fulltext(
     limit: int = 50,
     min_h_index: int = 0,
     universities: list[str] | None = None,
+    show_all: bool = False,
 ) -> list[tuple[int, float]]:
     """
     Search faculty using PostgreSQL full-text search.
     Returns list of (faculty_id, ts_rank_score) tuples.
     """
     # rows without an embedding have no similarity to show, so skip them here too
-    where_clauses = ["embedding IS NOT NULL", "h_index >= :min_h"]
+    where_clauses = _base_filters(min_h_index, show_all)
     params = {"query": query, "min_h": min_h_index, "limit": limit}
 
     if universities:
@@ -76,12 +115,13 @@ def search_faculty_by_embedding(
     limit: int = 10,
     min_h_index: int = 0,
     universities: list[str] | None = None,
+    show_all: bool = False,
 ) -> list[SearchResult]:
     """
     Search faculty by embedding vector similarity and return results with top papers.
     Optimized to avoid N+1 queries by batch-fetching papers.
     """
-    where_clauses = ["embedding IS NOT NULL", "h_index >= :min_h"]
+    where_clauses = _base_filters(min_h_index, show_all)
     params = {"embedding": str(embedding), "min_h": min_h_index, "limit": limit}
 
     if universities:
@@ -92,8 +132,7 @@ def search_faculty_by_embedding(
     results = db.execute(
         text(f"""
             SELECT
-                id, name, affiliation, h_index, paper_count,
-                semantic_scholar_id, research_tags,
+                {FACULTY_COLUMNS},
                 1 - (embedding <=> :embedding) as similarity
             FROM faculty
             WHERE {where_sql}
@@ -128,15 +167,7 @@ def search_faculty_by_embedding(
 
         search_results.append(
             SearchResult(
-                faculty={
-                    "id": row.id,
-                    "name": row.name,
-                    "affiliation": row.affiliation,
-                    "h_index": row.h_index,
-                    "paper_count": row.paper_count,
-                    "semantic_scholar_id": row.semantic_scholar_id,
-                    "research_tags": row.research_tags or [],
-                },
+                faculty=faculty_fields(row),
                 similarity=float(row.similarity),
                 papers=[
                     {
@@ -161,6 +192,7 @@ def search_faculty_hybrid(
     limit: int = 10,
     min_h_index: int = 0,
     universities: list[str] | None = None,
+    show_all: bool = False,
     k: int = RRF_K_CONSTANT,
 ) -> list[SearchResult]:
     """
@@ -169,7 +201,7 @@ def search_faculty_hybrid(
     RRF (Reciprocal Rank Fusion) formula: score = sum(1 / (k + rank))
     where k=60 is the standard constant for search result fusion.
     """
-    where_clauses = ["embedding IS NOT NULL", "h_index >= :min_h"]
+    where_clauses = _base_filters(min_h_index, show_all)
     params = {
         "embedding": str(embedding),
         "min_h": min_h_index,
@@ -184,8 +216,7 @@ def search_faculty_hybrid(
     vector_results = db.execute(
         text(f"""
             SELECT
-                id, name, affiliation, h_index, paper_count,
-                semantic_scholar_id, research_tags,
+                {FACULTY_COLUMNS},
                 1 - (embedding <=> :embedding) as similarity
             FROM faculty
             WHERE {where_sql}
@@ -201,6 +232,7 @@ def search_faculty_hybrid(
         limit=FULLTEXT_SEARCH_LIMIT,
         min_h_index=min_h_index,
         universities=universities,
+        show_all=show_all,
     )
 
     vector_ranks = {row.id: rank + 1 for rank, row in enumerate(vector_results)}
@@ -229,10 +261,9 @@ def search_faculty_hybrid(
     # RRF decides the order; the score shown to users is cosine similarity (0-1),
     # the same scale CV upload and Explore return. RRF values top out near 0.033.
     faculty_details = db.execute(
-        text("""
+        text(f"""
             SELECT
-                id, name, affiliation, h_index, paper_count,
-                semantic_scholar_id, research_tags,
+                {FACULTY_COLUMNS},
                 1 - (embedding <=> :embedding) as similarity
             FROM faculty
             WHERE id = ANY(:faculty_ids)
@@ -266,15 +297,7 @@ def search_faculty_hybrid(
 
         search_results.append(
             SearchResult(
-                faculty={
-                    "id": row.id,
-                    "name": row.name,
-                    "affiliation": row.affiliation,
-                    "h_index": row.h_index,
-                    "paper_count": row.paper_count,
-                    "semantic_scholar_id": row.semantic_scholar_id,
-                    "research_tags": row.research_tags or [],
-                },
+                faculty=faculty_fields(row),
                 similarity=float(row.similarity or 0.0),
                 papers=[
                     {

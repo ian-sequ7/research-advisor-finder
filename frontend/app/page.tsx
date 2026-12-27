@@ -36,6 +36,7 @@ export default function Home() {
   const [minHIndex, setMinHIndex] = useState(0);
   const [resultCount, setResultCount] = useState(5);
   const [universities, setUniversities] = useState<string[]>([]);
+  const [showAll, setShowAll] = useState(false);
 
   const [searchMode, setSearchMode] = useState<"text" | "cv">("text");
   const [extractedInterests, setExtractedInterests] = useState<string | null>(
@@ -78,6 +79,7 @@ export default function Home() {
         resultCount,
         minHIndex,
         universities,
+        showAll,
       );
       setResults(data);
     } catch (err) {
@@ -113,6 +115,7 @@ export default function Home() {
         limit: resultCount,
         minHIndex: minHIndex,
         universities: universities.length > 0 ? universities : undefined,
+        showAll,
       });
 
       setExtractedInterests(response.extracted_interests);
@@ -198,6 +201,8 @@ export default function Home() {
                   setResultCount={setResultCount}
                   universities={universities}
                   setUniversities={setUniversities}
+                  showAll={showAll}
+                  setShowAll={setShowAll}
                 />
               </div>
             </div>
@@ -253,6 +258,8 @@ export default function Home() {
                   setResultCount={setResultCount}
                   universities={universities}
                   setUniversities={setUniversities}
+                  showAll={showAll}
+                  setShowAll={setShowAll}
                 />
               </div>
 

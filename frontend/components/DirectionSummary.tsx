@@ -4,7 +4,8 @@ import { Card, CardHeader, CardContent } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Separator } from "@/components/ui/separator";
 import { ExploreFinishResponse } from "@/lib/api";
-import { Target, User, FileText, ExternalLink, Info } from "lucide-react";
+import { Target, User, FileText, Info } from "lucide-react";
+import { CheckStatus, FacultyLinks } from "@/components/FacultyCheck";
 
 interface DirectionSummaryProps {
   result: ExploreFinishResponse;
@@ -50,6 +51,7 @@ export function DirectionSummary({ result }: DirectionSummaryProps) {
                     <p className="text-sm text-muted-foreground">
                       {match.faculty.affiliation}
                     </p>
+                    <CheckStatus faculty={match.faculty} />
                     {match.faculty.research_tags &&
                       match.faculty.research_tags.length > 0 && (
                         <div className="flex flex-wrap gap-1 mt-2">
@@ -87,17 +89,8 @@ export function DirectionSummary({ result }: DirectionSummaryProps) {
                       {match.faculty.paper_count ?? "N/A"}
                     </span>
                   </div>
-                  {match.faculty.semantic_scholar_id && (
-                    <a
-                      href={`https://semanticscholar.org/author/${match.faculty.semantic_scholar_id}`}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="text-primary hover:underline flex items-center gap-1"
-                    >
-                      Profile <ExternalLink className="h-3 w-3" />
-                    </a>
-                  )}
                 </div>
+                <FacultyLinks faculty={match.faculty} />
 
                 <Separator />
 

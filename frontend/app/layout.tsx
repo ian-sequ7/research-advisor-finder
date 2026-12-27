@@ -31,6 +31,24 @@ export default function RootLayout({
         <footer className="border-t bg-white py-4 text-center text-xs text-muted-foreground">
           Faculty and paper data from{" "}
           <a
+            href="https://openalex.org"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="underline hover:text-foreground"
+          >
+            OpenAlex
+          </a>
+          ,{" "}
+          <a
+            href="https://orcid.org"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="underline hover:text-foreground"
+          >
+            ORCID
+          </a>{" "}
+          and{" "}
+          <a
             href="https://www.semanticscholar.org"
             target="_blank"
             rel="noopener noreferrer"
@@ -38,7 +56,8 @@ export default function RootLayout({
           >
             Semantic Scholar
           </a>
-          .
+          , checked automatically. It can be out of date, so confirm on the
+          professor&apos;s own page before reaching out.
         </footer>
       </body>
     </html>

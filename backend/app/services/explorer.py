@@ -10,6 +10,8 @@ import anthropic
 from sqlalchemy.orm import Session
 from sqlalchemy import text
 
+from app.services.search import FACULTY_COLUMNS, HIDDEN_STATUSES_SQL, faculty_fields
+
 from app.services.embeddings import get_embedding
 from app.errors import AIResponseError
 from app.services.claude import (
@@ -315,13 +317,12 @@ def match_faculty_to_direction(
     query_embedding = get_embedding(direction_description)
 
     results = db.execute(
-        text("""
+        text(f"""
             WITH matched_faculty AS (
-                SELECT id, name, affiliation, h_index, paper_count,
-                       semantic_scholar_id, research_tags,
+                SELECT {FACULTY_COLUMNS},
                        1 - (embedding <=> :embedding) as similarity
                 FROM faculty
-                WHERE embedding IS NOT NULL
+                WHERE embedding IS NOT NULL AND {HIDDEN_STATUSES_SQL}
                 ORDER BY embedding <=> :embedding
                 LIMIT :limit
             ),
@@ -335,10 +336,7 @@ def match_faculty_to_direction(
                 FROM papers p
                 WHERE p.faculty_id IN (SELECT id FROM matched_faculty)
             )
-            SELECT
-                mf.id, mf.name, mf.affiliation, mf.h_index, mf.paper_count,
-                mf.semantic_scholar_id, mf.research_tags, mf.similarity,
-                tp.title as top_paper_title
+            SELECT mf.*, tp.title as top_paper_title
             FROM matched_faculty mf
             LEFT JOIN top_papers tp ON mf.id = tp.faculty_id AND tp.rn = 1
         """),
@@ -350,12 +348,7 @@ def match_faculty_to_direction(
 
     faculty_data = {
         row.id: {
-            "name": row.name,
-            "affiliation": row.affiliation,
-            "h_index": row.h_index,
-            "paper_count": row.paper_count,
-            "semantic_scholar_id": row.semantic_scholar_id,
-            "research_tags": row.research_tags,
+            **faculty_fields(row),
             "similarity": row.similarity,
             "top_paper_title": row.top_paper_title,
         }
@@ -384,13 +377,9 @@ Top paper: {data["top_paper_title"] if data["top_paper_title"] else "N/A"}"""
         matches.append(
             {
                 "faculty": {
-                    "id": faculty_id,
-                    "name": data["name"],
-                    "affiliation": data["affiliation"],
-                    "h_index": data["h_index"],
-                    "paper_count": data["paper_count"],
-                    "semantic_scholar_id": data["semantic_scholar_id"],
-                    "research_tags": data["research_tags"] or [],
+                    k: v
+                    for k, v in data.items()
+                    if k not in ("similarity", "top_paper_title")
                 },
                 "similarity": float(data["similarity"]),
                 "explanation": explanation,

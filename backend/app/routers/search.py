@@ -34,6 +34,7 @@ def search_faculty(
         limit=body.limit,
         min_h_index=body.min_h_index,
         universities=body.universities,
+        show_all=body.show_all,
     )
 
 

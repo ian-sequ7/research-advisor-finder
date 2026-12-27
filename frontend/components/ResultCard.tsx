@@ -7,20 +7,14 @@ import { Badge } from "@/components/ui/badge";
 import { Separator } from "@/components/ui/separator";
 import { SearchResult, getExplanation, ExplanationBreakdown } from "@/lib/api";
 import { ResearchTags } from "@/components/ResearchTags";
+import { CheckStatus, FacultyLinks } from "@/components/FacultyCheck";
 import {
   getMatchColor,
   getFacultyBadge,
   isLowConfidence,
 } from "@/lib/faculty-utils";
 import { truncate } from "@/lib/utils";
-import {
-  ExternalLink,
-  Loader2,
-  Info,
-  FileText,
-  Plus,
-  Check,
-} from "lucide-react";
+import { Loader2, Info, FileText, Plus, Check } from "lucide-react";
 
 interface ResultCardProps {
   result: SearchResult;
@@ -107,6 +101,7 @@ export function ResultCard({
             <p className="text-sm text-muted-foreground">
               {faculty.affiliation}
             </p>
+            <CheckStatus faculty={faculty} />
             <ResearchTags tags={faculty.research_tags} />
           </div>
           <Badge className={matchColor}>
@@ -125,17 +120,8 @@ export function ResultCard({
             <span className="text-muted-foreground">Papers: </span>
             <span className="font-medium">{faculty.paper_count ?? "N/A"}</span>
           </div>
-          {faculty.semantic_scholar_id && (
-            <a
-              href={`https://semanticscholar.org/author/${faculty.semantic_scholar_id}`}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="text-primary hover:underline flex items-center gap-1"
-            >
-              Semantic Scholar <ExternalLink className="h-3 w-3" />
-            </a>
-          )}
         </div>
+        <FacultyLinks faculty={faculty} />
 
         <Separator />
 
