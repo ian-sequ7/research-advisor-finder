@@ -2,14 +2,11 @@
 
 An AI-powered tool to help PhD applicants discover faculty whose research interests align with theirs.
 
-### Development Notes
-- Currently in progress
-    - MVP finished Jan 3rd
-    - Improved Faculty Numbers Jan 8th
-    - Added Resources Page + Faculty Badges Jan 12th
-    - Added Explore Mode + Compare Feature Jan 15th
-    - Expanded to 12 STEM fields + 1,600+ faculty Jan 19th
-    - Expanded to 15,000+ faculty at 45 universities, Feb 2026
+### Actual Current Dev notes
+- Being revised for accuracy
+- certain bugs in paper identifiers have been found and are being addressed
+- prepping site to be pitched to UCSB for assisting students
+- revising open source api keys used for cross validation
 
 ## Live Demo
 
