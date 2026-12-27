@@ -144,3 +144,33 @@ def test_listed_name_initials_fitting_two_people_is_none():
 
 def test_listed_name_full_name_ignores_school_lists():
     assert rf.listed_name("Jing Wang", [], ["Jing Wang", "Jing Wang Li"]) == "Jing Wang"
+
+
+def _listing(name, label):
+    return SimpleNamespace(name=name, affiliation=label)
+
+
+def test_same_professor_on_two_lists_of_one_school_is_listed_twice():
+    # "L. Kaelbling" (MIT CS) next to the checked "Leslie Kaelbling" (MIT)
+    assert rf.listed_twice(
+        "Leslie Kaelbling", "MIT CS", _listing("Leslie Kaelbling", "MIT")
+    )
+
+
+def test_same_profile_but_different_name_is_not_listed_twice():
+    # the profile was matched to the wrong person: review, don't delete
+    assert not rf.listed_twice(
+        "Paul Smith", "MIT CS", _listing("Leslie Kaelbling", "MIT")
+    )
+
+
+def test_same_name_at_another_school_is_not_listed_twice():
+    assert not rf.listed_twice(
+        "Leslie Kaelbling", "Stanford CS", _listing("Leslie Kaelbling", "MIT")
+    )
+
+
+def test_unknown_school_is_never_listed_twice():
+    assert not rf.listed_twice(
+        "Leslie Kaelbling", None, _listing("Leslie Kaelbling", None)
+    )

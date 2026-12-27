@@ -26,7 +26,9 @@ A row that turns out to be someone already in the database is deleted as a dupli
 profile must share at least one paper title with the papers we already have, or
 be confirmed at the school (then our old papers were someone else's). Otherwise
 the sources disagree about who this is, so the row only gets a review note and
-keeps its data. Good rows are never deleted.
+keeps its data. A good row is deleted only when it is the same professor listed
+twice: same school, same name, and the other row already holds this OpenAlex
+profile (e.g. "L. Kaelbling", MIT CS, next to the checked "Leslie Kaelbling", MIT).
 """
 
 import argparse
@@ -88,6 +90,13 @@ def _one_person(stored: str, pool) -> str | None:
     if hits and all(names_match(hits[0], h) for h in hits[1:]):
         return hits[0]
     return None
+
+
+def listed_twice(name: str, label: str | None, other) -> bool:
+    """Is `other` (a row already holding this OpenAlex profile) the same professor,
+    listed again under another list of the same school?"""
+    same_school = set(institution_ids(label)) & set(institution_ids(other.affiliation))
+    return bool(same_school) and names_match(other.name, name)
 
 
 def listed_name(stored: str, label_names, school_names=()) -> str | None:
@@ -222,7 +231,7 @@ def _write_profile(db, row, info: dict, name: str, embed):
 
 
 def run_rows(db, args, report):
-    """suspects: rows that look broken. good: all the others (never deleted)."""
+    """suspects: rows that look broken. good: all the others (deleted only when listed twice)."""
     from app.models import Faculty, Paper
     from sqlalchemy import func
 
@@ -311,6 +320,12 @@ def run_rows(db, args, report):
                         after=f"{(a.get('summary_stats') or {}).get('h_index')}/{a.get('works_count')}",
                         status=info["status"],
                         source=info["source"],
+                    )
+                elif good_mode and taken and listed_twice(name, row.affiliation, taken):
+                    # one professor on two lists of the school: keep the checked row
+                    entry.update(
+                        action="delete-duplicate",
+                        of=f"{taken.name} ({taken.affiliation}) #{taken.id}",
                     )
                 elif good_mode and taken:
                     entry.update(
