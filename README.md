@@ -7,6 +7,7 @@ An AI-powered tool to help PhD applicants discover faculty whose research intere
 - certain bugs in paper identifiers have been found and are being addressed
 - prepping site to be pitched to UCSB for assisting students
 - revising open source api keys used for cross validation
+- re-checking every faculty member against OpenAlex + ORCID (running now, ~1-2 weeks)
 
 ## Live Demo
 
@@ -19,15 +20,18 @@ An AI-powered tool to help PhD applicants discover faculty whose research intere
 ### Search
 - *Semantic Search:* Describe research interests in plain English
 - *CV Upload:* Drop your CV and let AI extract your research interests
-- *Hybrid Matching:* Combines vector similarity, full-text search, and tag matching
+- *Hybrid Matching:* Combines vector similarity and full-text search
 - *Smart Filters:* Filter by h-index, result count, or specific universities
+- *Moved Faculty Hidden:* Profs who look like they moved schools are hidden unless you tick the box to include them
 
 ### Faculty Profiles
 - *Metrics:* H-index, citation counts, paper counts
 - *Top Papers:* See each faculty's most-cited work
-- *Career Badges:* Junior (h-index < 30), Rising (30-60), Established (> 60)
+- *Career Badges:* Early career (h-index < 30), Mid career (30-59), Senior (60+)
 - *Research Tags:* Quick view of research areas
-- *Semantic Scholar Links:* Jump to full profiles
+- *Check Status:* Shows where we confirmed someone is still at their school and when, e.g. "Confirmed via ORCID · Dec 2026"
+- *Profile Links:* Homepage, ORCID, OpenAlex, Semantic Scholar (whichever exist)
+- *Report Outdated Info:* Link on every card if something looks wrong
 
 ### Compare Mode
 - Select up to 3 faculty for side-by-side comparison
@@ -54,13 +58,26 @@ An AI-powered tool to help PhD applicants discover faculty whose research intere
 
 ## Faculty Coverage
 
-**15,000+ faculty** across **12 STEM fields** at **45 US research universities**. Faculty data comes from the Semantic Scholar academic graph.
+**~11,600 faculty** across **12 STEM fields** at **45 US research universities**. Faculty names come from department pages. Papers and profiles come from OpenAlex, ORCID and Semantic Scholar.
 
 The project started with about 150 faculty from top CS programs and grew from there.
 
 **Fields:** Computer Science, Statistics, Mathematics, Physics, Electrical Engineering, Economics, Biostatistics, Data Science, Computational Biology, Biomedical Engineering, Materials Science, Chemical Engineering
 
 **Universities:** Berkeley, Boston University, Brown, Caltech, CMU, Columbia, Cornell, Delaware, Duke, Georgia Tech, Harvard, Johns Hopkins, Maryland, MIT, Minnesota, Northwestern, NYU, Ohio State, Princeton, Purdue, Rice, Rutgers, SDSU, Stanford, Texas A&M, UC Davis, UC Irvine, UCLA, UC Riverside, UC San Diego, UC Santa Barbara, UC Santa Cruz, UChicago, UIUC, UMass, UMich, UNC, UPenn, USC, UT Austin, Utah, Virginia Tech, UW, Wisconsin, Yale
+
+## Keeping the Data Accurate
+
+Faculty lists go stale fast (people move, retire, or get matched to the wrong paper profile), so nothing on the site is a guarantee. Always double check on the prof's own page before emailing.
+
+A refresh job (`backend/scripts/refresh_faculty.py`) goes through every prof:
+1. Finds them in OpenAlex at their school
+2. Checks ORCID for where they work now
+3. If no ORCID, looks at where their last 3 years of papers were written
+4. Saves a status: confirmed, not confirmed, moved, or not verified
+5. Replaces their papers with the right ones and deletes duplicate listings
+
+It runs on the free OpenAlex tier ($1/day of credit), so a full pass takes about two weeks.
 
 ## Tech Stack
 
@@ -79,7 +96,9 @@ The project started with about 150 faculty from top CS programs and grew from th
 **AI/ML:**
 - OpenAI Embeddings (text-embedding-3-small)
 - Anthropic Claude (explanations + exploration)
-- Semantic Scholar API (faculty data)
+- OpenAlex API (faculty + paper data)
+- ORCID public API (current school)
+- Semantic Scholar API (original faculty data)
 
 **Deployment:**
 - Vercel (frontend)
@@ -91,8 +110,8 @@ The project started with about 150 faculty from top CS programs and grew from th
 1. User describes research interests (or uploads CV)
 2. Query expanded for common abbreviations (LLM → large language models)
 3. Converted to vector embedding using OpenAI
-4. Hybrid search: pgvector similarity + Postgres full-text + tag matching
-5. Results ranked and returned with metrics
+4. Hybrid search: pgvector similarity + Postgres full-text, merged with reciprocal rank fusion
+5. Results returned with metrics and check status (moved profs left out by default)
 6. Claude generates explanations on demand
 
 ### Explore Flow
@@ -107,7 +126,7 @@ The project started with about 150 faculty from top CS programs and grew from th
 
 ### Prerequisites
 - Docker
-- Node.js 18+
+- Node.js 24 (what CI uses)
 - Python 3.11+
 
 ### Backend
@@ -127,6 +146,13 @@ npm install
 npm run dev
 ```
 
+### Tests
+```bash
+cd backend && pytest -q
+cd frontend && node --test "tests/**/*.test.mjs"
+```
+CI runs these plus lint and `npm run build` on every push.
+
 ## Environment Variables
 
 See `.env.example` files in both `backend/` and `frontend/` directories.
@@ -136,6 +162,7 @@ See `.env.example` files in both `backend/` and `frontend/` directories.
 - `OPENAI_API_KEY` - For generating embeddings
 - `ANTHROPIC_API_KEY` - For match explanations and explore mode
 - `SEMANTIC_SCHOLAR_API_KEY` - For fetching faculty data (optional but recommended)
+- `OPENALEX_API_KEY` - For the faculty refresh job (free key from openalex.org)
 
 ### Frontend
 - `NEXT_PUBLIC_API_URL` - Backend API URL
@@ -150,6 +177,8 @@ See `.env.example` files in both `backend/` and `frontend/` directories.
 | Explore Start | 20/min |
 | Explore Respond | 40/min |
 | Explore Finish | 20/min |
+
+AI calls also have a daily cap (1500/day total, 200/day per IP) so the API bill can't run away.
 
 ## License
 
