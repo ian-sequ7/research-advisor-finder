@@ -190,6 +190,10 @@ def lookup(name: str, label: str) -> dict:
     recent = oa.recent_papers_at(author["id"], ids, since)
     jobs = orcid.current_employers(author["orcid"]) if author.get("orcid") else None
     status, source, note = decide_status(jobs, recent, label)
+    if loose and status != "active":
+        # a looser name fit is only trusted when ORCID or their recent papers put
+        # them at this school; otherwise it may be a different person
+        return {"found": False, "why": f"loose match {name} not confirmed at school"}
     return {
         "found": True,
         "name": name,
@@ -299,7 +303,8 @@ def run_rows(db, args, report):
         else:
             info = lookup(name, row.affiliation)
             if not info["found"]:
-                entry.update(action="unresolved", why="not found at school", name=name)
+                why = info.get("why", "not found at school")
+                entry.update(action="unresolved", why=why, name=name)
             else:
                 a = info["author"]
                 name = a["display_name"] if from_initials else info["name"]

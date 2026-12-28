@@ -95,13 +95,17 @@ def names_loosely_match(candidate: str, listed: str) -> bool:
     "S. Nader" fits "Nader Sehatbakhsh" (initial of the surname, then the first name),
     "J. P. Dourish" fits "Paul Dourish" (goes by the middle name),
     "Dan Zhuo" fits "Danyang Zhuo" and "Vineeta Goyal" fits "Vineet Goyal" (one first
-    name starts with the other).
+    name starts with the other, at least 3 letters). A bare initial never fits a full
+    first name here: "S. Chen" could be anyone named Chen at the school.
     """
-    if names_match(candidate, listed):
-        return True
     c, ls = _norm(candidate), _norm(listed)
     if len(c) < 2 or len(ls) < 2:
         return False
+    if len(c[0]) == 1 and len(ls[0]) > 1:
+        # "S. Chen" says too little about "Sally Chen" once we search a whole school
+        return False
+    if names_match(candidate, listed):
+        return True
     if len(ls) == 2 and len(ls[0]) == 1 and len(ls[1]) > 1:
         if c[0] == ls[1] and c[-1].startswith(ls[0]):
             return True
@@ -111,4 +115,4 @@ def names_loosely_match(candidate: str, listed: str) -> bool:
     if all(len(g) == 1 for g in given):
         return cf[0] in given
     short, long = sorted((cf, given[0]), key=len)
-    return len(short) >= 2 and long.startswith(short)
+    return len(short) >= 3 and long.startswith(short)

@@ -255,7 +255,6 @@ def test_loose_match_fits_odd_spellings_from_the_spot_check():
     assert loose("Sean Follmer", "F. Sean")
     assert loose("Paul Dourish", "J. P. Dourish")  # goes by the middle name
     assert loose("Danyang Zhuo", "Dan Zhuo")  # first name shortened
-    assert loose("Bolei Zhou", "Bo Zhou")
     assert loose("Vineet Goyal", "Vineeta Goyal")
     assert loose("Jenny Sharpe", "Jennifer A. Sharpe")  # nickname
     assert loose("Tony Nowatzki", "Anthony Nowatzki")
@@ -268,6 +267,19 @@ def test_loose_match_still_needs_the_same_person():
     assert not loose("Nader Sehatbakhsh", "T. Nader")  # surname initial is wrong
     assert not loose("Paul Smith", "J. P. Dourish")  # different surname
     assert not loose("Danyang Zhuo", "D Zhang")
+
+
+def test_loose_match_rejects_what_the_live_test_got_wrong():
+    from names import names_loosely_match as loose
+
+    # an initial-only name says too little once a whole school is searched
+    assert not loose("S. Chen", "Sally Chen")
+    assert not loose("X. Shi", "Xianxian Shi")
+    assert not loose("J. Sharpe", "Jennifer A. Sharpe")
+    assert not loose("S. M. Wang", "Shuangshuang Wang")
+    # two-letter prefixes are too common (Bo / Bolei / Bowen)
+    assert not loose("Bolei Zhou", "Bo Zhou")
+    assert not loose("Xiaoyu Shi", "Xianxian Shi")
 
 
 def test_strict_match_is_unchanged_by_the_loose_rule():

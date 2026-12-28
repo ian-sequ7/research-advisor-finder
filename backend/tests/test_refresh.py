@@ -191,3 +191,16 @@ def test_unknown_school_is_never_listed_twice():
     assert not rf.listed_twice(
         "Leslie Kaelbling", None, _listing("Leslie Kaelbling", None)
     )
+
+
+def test_loose_match_counts_only_when_confirmed_at_the_school(monkeypatch):
+    monkeypatch.setattr(rf.oa, "find_author", lambda n, ids: None)
+    monkeypatch.setattr(
+        rf.oa,
+        "find_author_loosely",
+        lambda n, ids: {"id": "A1", "orcid": None, "display_name": "Karen A. Matthews"},
+    )
+    monkeypatch.setattr(rf.oa, "recent_papers_at", lambda *a: (0, 1))  # unconfirmed
+    info = rf.lookup("K. Matthews", "UT Austin Neuroscience")
+    assert info["found"] is False
+    assert "not confirmed" in info["why"]
