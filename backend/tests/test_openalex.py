@@ -326,7 +326,7 @@ def test_paper_count_counts_only_real_publications(calls):
     params = seen[0]["params"]
     assert (
         params["filter"]
-        == "author.id:A5012862284,type:article|review|book|book-chapter"
+        == "author.id:A5012862284,type:article|review|conference-paper|book|book-chapter"
     )
     assert params["per-page"] == 1
 

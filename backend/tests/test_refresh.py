@@ -131,7 +131,7 @@ def test_lookup_falls_back_to_loose_search_and_takes_its_spelling(monkeypatch):
     info = rf.lookup("Dan Zhuo", "Duke Computer Science")
     # the reversed retry ("Zhuo Dan") must not leak into the loose search
     assert loose_tried == ["Dan Zhuo"]
-    assert info["found"] and info["name"] == "Danyang Zhuo"
+    assert info["found"] and info["name"] == "Danyang Zhuo" and info["loose"]
 
 
 def test_title_overlap_ignores_case_and_punctuation():

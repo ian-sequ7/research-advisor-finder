@@ -177,12 +177,13 @@ def lookup(name: str, label: str) -> dict:
         author = oa.find_author(name, ids)
         if not author:
             name = " ".join(parts)
+    loose = False
     if not author:
         # odd spellings ("Dan Zhuo" for Danyang, "S. Nader" for Nader Sehatbakhsh):
         # search the school by surname and take the OpenAlex spelling of the name
         author = oa.find_author_loosely(name, ids)
         if author:
-            name = author["display_name"]
+            name, loose = author["display_name"], True
     if not author:
         return {"found": False}
     since = dt.date.today().year - (RECENT_YEARS - 1)
@@ -198,6 +199,7 @@ def lookup(name: str, label: str) -> dict:
         "status": status,
         "source": source,
         "note": note,
+        "loose": loose,  # found by the looser name match: worth a second look
     }
 
 
@@ -301,6 +303,8 @@ def run_rows(db, args, report):
             else:
                 a = info["author"]
                 name = a["display_name"] if from_initials else info["name"]
+                if info["loose"]:
+                    entry["loose"] = True
                 overlap = None
                 if good_mode:
                     stored = [

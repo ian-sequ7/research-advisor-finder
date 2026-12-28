@@ -208,7 +208,7 @@ def top_works(author_id: str, n: int = 20) -> list[dict]:
 
 # What counts as a paper. OpenAlex's own works_count also counts datasets, data
 # components and the like, which pushed some profiles to thousands of "papers".
-PAPER_TYPES = "article|review|book|book-chapter"
+PAPER_TYPES = "article|review|conference-paper|book|book-chapter"
 
 
 def paper_count(author_id: str) -> int | None:
