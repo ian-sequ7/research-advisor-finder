@@ -39,7 +39,6 @@ UCSB_FACULTY = {
         "Daniel Lokshtanov",  # Algorithms and complexity
         "Dahlia Malkhi",  # Distributed systems
         "Murphy Niu",  # Systems
-        "Linda Petzold",  # Computational science
         "James A. Preiss",  # Robotics and control
         "Timothy Sherwood",  # Computer architecture
         "Ambuj K. Singh",  # Database systems and graph mining
@@ -53,6 +52,14 @@ UCSB_FACULTY = {
         "Rich Wolski",  # Cloud computing
         "Xifeng Yan",  # Data mining
         "Tao Yang",  # Information retrieval
+        # on the department page (Dec 2026), missing before
+        "Phillip Conrad",  # Teaching Professor
+        "Yekaterina Kharitonova",  # Associate Teaching Professor
+        "Maryam Majedi",  # Assistant Teaching Professor
+        "Ziad Matni",  # Associate Teaching Professor
+        "Diba Mirza",  # Teaching Professor & Vice Chair
+        "Nabeel Nasir",  # Assistant Teaching Professor
+        "Richert Wang",  # Teaching Professor
     ],
 
     "UCSB Electrical & Computer Engineering": [
@@ -60,7 +67,6 @@ UCSB_FACULTY = {
         "Mahnoosh Alizadeh",  # Cyber-physical systems and optimization
         "Kaustav Banerjee",  # Nanoelectronics and low-dimensional nanomaterials
         "Daniel Blumenthal",  # Optical communications and photonic integration
-        "Forrest Brewer",  # VLSI design and electronic design automation
         "James Buckwalter",  # High-speed mixed-signal and RF circuits
         "Katie Byl",  # Robot locomotion and machine learning
         "Kerem Camsari",  # Nanoelectronics and neuromorphic computing
@@ -84,7 +90,6 @@ UCSB_FACULTY = {
         "Ramtin Pedarsani",  # Machine learning and information theory
         "Yao Qin",  # Machine learning and computer vision
         "Mark Rodwell",  # THz electronics and high-speed ICs
-        "Kenneth Rose",  # Information theory and source coding
         "Loai Salem",  # Power management circuits
         "Clint Schow",  # Optoelectronic integration
         "Jon Schuller",  # Nanophotonics and plasmonics
@@ -96,6 +101,10 @@ UCSB_FACULTY = {
         "Li-C. Wang",  # AI for design and test
         "Qian Yu",  # Information theory
         "Zheng Zhang",  # Design automation and data science
+        # on the department page (Dec 2026), missing before
+        "Ilan Ben-Yaacov",  # Teaching Professor
+        "Yogananda Isukapalli",  # Teaching Professor & Vice Chair of CE Undergraduate Studies
+        "Niels Volkmann",  # Professor
     ],
 
     "UCSB Mechanical Engineering": [
@@ -112,7 +121,6 @@ UCSB_FACULTY = {
         "Ousmane Kodio",  # Combustion and energy
         "Bolin Liao",  # Heat transfer and energy materials
         "Paolo Luzzatto-Fegiz",  # Fluid dynamics
-        "Eric Matthys",  # Heat transfer and thermal systems
         "Robert McMeeking",  # Solid mechanics and materials
         "Eckart Meiburg",  # Fluid mechanics and computational fluid dynamics
         "Carl Meinhart",  # Microfluidics
@@ -126,6 +134,9 @@ UCSB_FACULTY = {
         "Henry T. Yang",  # Structural dynamics and aerospace
         "Enoch Yeung",  # Systems biology and control
         "Yangying Zhu",  # Tribology and surface engineering
+        # on the department page (Dec 2026), missing before
+        "Tyler Susko",  # Senior Teaching Professor
+        "Geoffrey Tsai",  # Associate Teaching Professor
     ],
 
     "UCSB Chemical Engineering": [
@@ -146,6 +157,9 @@ UCSB_FACULTY = {
         "Rachel A. Segalman",  # Polymer science
         "M. Scott Shell",  # Molecular simulation and thermodynamics
         "Todd Squires",  # Fluid mechanics and electrokinetics
+        # on the department page (Dec 2026), missing before
+        "Joseph Chada",  # Associate Teaching Professor
+        "Carolyn Mills",  # Assistant Professor, Biological Engineering and
     ],
 
     "UCSB Materials Science": [
@@ -174,6 +188,8 @@ UCSB_FACULTY = {
         "Claude Weisbuch",  # Semiconductor optoelectronics
         "Stephen Wilson",  # Quantum materials
         "Frank W. Zok",  # Composite materials and ceramics
+        # on the department page (Dec 2026), missing before
+        "Chris Palmstrøm",  # Distinguished Professor, ECE and Materials
     ],
 
     # =============================================================================
@@ -223,6 +239,19 @@ UCSB_FACULTY = {
         "Cenke Xu",  # Topological condensed matter
         "Andrea Young",  # Quantum electronics, 2D systems
         "Anthony Zee",  # Quantum field theory applications
+        # on the department page (Dec 2026), missing before
+        "John Martinis",  # Distinguished Professor
+        "Boris Shraiman",  # Professor
+        "David Weld",  # Professor
+        "David Stuart",  # Professor
+        "Philip Lubin",  # Professor
+        "Everett Lipman",  # Associate Professor
+        "Hugh Lippincott",  # Associate Professor
+        "David Patterson",  # Associate Professor
+        "Sebastian Streichan",  # Associate Professor
+        "Maxwell Millar-Blanchaer",  # Assistant Professor
+        "Tejaswi Venumadhav",  # Assistant Professor
+        "Sagar Vijay",  # Assistant Professor
     ],
 
     "UCSB Chemistry & Biochemistry": [
@@ -255,6 +284,12 @@ UCSB_FACULTY = {
         "Yang Yang",  # Organic chemistry, materials
         "Armen Zakarian",  # Organic synthesis, catalytic methods
         "Liming Zhang",  # Organic chemistry, synthesis
+        # on the department page (Dec 2026), missing before
+        "Darby Feldwinn",  # Professor of Teaching
+        "Kalju Kahn",  # Professor of Teaching
+        "Leroy E. Laverman",  # Senior Professor of Teaching
+        "Morgan Gainer",  # Associate Professor of Teaching
+        "Stephanie Pazos",  # Assistant Professor of Teaching
     ],
 
     "UCSB Mathematics": [
@@ -300,7 +335,6 @@ UCSB_FACULTY = {
         "Mengyang Gu",  # Scalable computation, complex data
         "Dawn Holmes",  # Bayesian networks, data mining
         "Ruimeng Hu",  # Machine learning, stochastic problems
-        "John Hsu",  # Bayesian covariance matrix estimation
         "Tomoyuki Ichiba",  # Stochastic processes, mathematical finance
         "S. Rao Jammalamadaka",  # Nonparametric methods, directional data
         "Michael Ludkovski",  # Mathematical finance, actuarial science
@@ -311,10 +345,14 @@ UCSB_FACULTY = {
         "Uma Ravat",  # Stochastic optimization, game theory
         "Yuedong Wang",  # Smoothing splines, biostatistical modeling
         "Guo Yu",  # High-dimensional statistics, graphical models
+        # on the department page (Dec 2026), missing before
+        "Annie Qu",  # Professor
+        "Alexander Shkolnik",  # Assistant Professor
+        "Tianyu Zhang",  # Assistant Professor
+        "Jack Miller",  # Teaching Professor and Undergraduate Vice Chair
     ],
 
     "UCSB Earth Science": [
-        "Jordan Clark",  # Aqueous geochemistry, surface processes
         "John Cottle",  # Geochronology applied to tectonics
         "Zach Eilon",  # Seismic tomography, anisotropy
         "Tobias Fischer",  # Volcanic volatiles, hydrothermal systems
@@ -346,7 +384,6 @@ UCSB_FACULTY = {
         "Scott Hodges",  # Plant adaptation, speciation
         "Gretchen Hofmann",  # Marine physiology, global change
         "Debora Iglesias-Rodriguez",  # Marine phytoplankton diversity
-        "Armand Kuris",  # Parasite ecology, disease
         "Sally MacIntyre",  # Coastal oceanography, limnology
         "Jesus Martinez-Gomez",  # Plant evolutionary development
         "Susan J. Mazer",  # Evolutionary genetics, pollination
@@ -360,7 +397,6 @@ UCSB_FACULTY = {
         "Joshua Schimel",  # Soil ecology, nutrient cycling
         "Joel Sharbrough",  # Evolutionary genomics, photosynthesis
         "Adrian Stier",  # Ocean biodiversity, sustainability
-        "Samuel Sweet",  # Amphibian and reptile systematics
         "Audrey Thellman",  # Freshwater climate change impacts
         "Andrew Thurber",  # Deep-sea and polar communities
         "Thomas Turner",  # Sponge taxonomy, evolution
@@ -369,13 +405,15 @@ UCSB_FACULTY = {
         "Soojin Yi",  # Evolutionary genomics, regulation
         "Hillary Young",  # Community ecology, conservation
         "Yong Zhou",  # Ecosystem carbon, nutrient response
+        # on the department page (Dec 2026), missing before
+        "Anna James",  # Assistant Teaching Professor
+        "Jackie Shay",  # Assistant Teaching Professor
     ],
 
     "UCSB Molecular, Cellular & Developmental Biology": [
         "Dennis Clegg",  # Human stem cell research
         "Anthony De Tomaso",  # Self/non-self recognition, regeneration
         "Stuart Feinstein",  # Neuronal development, neurodegenerative disease
-        "Ruth Finkelstein",  # Plant molecular genetics, abscisic acid
         "Michael Goard",  # Neocortex sensory information processing
         "Christopher S. Hayes",  # Bacterial contact-dependent growth inhibition
         "Sung Soo Kim",  # Neural circuit dynamics, visual navigation
@@ -393,6 +431,14 @@ UCSB_FACULTY = {
         "Herbert Waite",  # Marine biomolecular materials
         "Thomas Weimbs",  # Polycystic kidney disease
         "Max Wilson",  # Cell perceptual field
+        # on the department page (Dec 2026), missing before
+        "Cristine Donham",  # Assistant Teaching Professor
+        "Brooke Gardner",  # Associate Professor
+        "Eduardo Gonzalez",  # Associate Teaching Professor
+        "Petra Kranzfelder",  # Associate Teaching Professor
+        "Meghan Morrissey",  # Associate Professor
+        "Jean-Marie Volland",  # Assistant Professor
+        "Mike Wilton",  # Associate Teaching Professor
     ],
 
     "UCSB Psychological & Brain Sciences": [
@@ -430,6 +476,10 @@ UCSB_FACULTY = {
         "Annie E. Wertz",  # Developmental, evolutionary psychology
         "Brandon Woo",  # Developmental, evolutionary psychology
         "Hongbo Yu",  # Emotion, morality, neural representations
+        # on the department page (Dec 2026), missing before
+        "Nicole Alea Albada",  # Teaching Professor
+        "Samantha Scudder",  # Assistant Teaching Professor
+        "Vanessa Woods",  # Teaching Professor
     ],
 
     # =============================================================================
@@ -458,10 +508,22 @@ UCSB_FACULTY = {
         "Cheng-Zhong Qin",  # Economic Theory, Industrial Organization
         "Heather Royer",  # Labor Economics, Health Economics
         "Peter Rupert",  # Labor Economics, Macroeconomics
-        "Dick Startz",  # Econometrics, Macroeconomics
         "Douglas Steigerwald",  # Econometrics, Environmental Economics
         "Alisa Tazhitdinova",  # Labor Economics, Public Economics
         "Gonzalo Vazquez-Bare",  # Econometrics
+        # on the department page (Dec 2026), missing before
+        "John Hartman",  # Assistant Teaching Professor
+        "Bree Lang",  # Teaching Professor of Economics
+        "Matthew Lang",  # Teaching Professor of Economics
+        "Shelly Lundberg",  # Distinguished Professor of Economics
+        "Yueyuan Ma",  # Assistant Professor of Economics
+        "Simon Margolin",  # Assistant Professor of Economics
+        "Daniel Martin",  # Associate Professor of Economics
+        "Aashish Mehta",  # Associate Professor of Global & International Studies
+        "Laura Murphy",  # Assistant Professor of Economics
+        "David Silver",  # Assistant Professor
+        "Jason Somerville",  # Assistant Professor of Economics
+        "Jeffrey Yang",  # Assistant Professor of Economics
     ],
 
     "UCSB Political Science": [
@@ -473,7 +535,6 @@ UCSB_FACULTY = {
         "Laurie Freeman",  # Comparative politics, Japan
         "Alfredo Gonzalez",  # Bureaucracy, immigration policy
         "Tae-Yeoun Keum",  # Political theory, ancient Greek thought
-        "Pei-Te Lien",  # Race, ethnicity, Asian American politics
         "Paasha Mahdavi",  # Political methodology, energy politics
         "Cesar Martinez Alvarez",  # Political Science
         "Daniel Masterson",  # Comparative politics, migration
@@ -489,6 +550,8 @@ UCSB_FACULTY = {
         "Satyajit Singh",  # Governance, public policy
         "Leah Stokes",  # Environmental and energy politics
         "Heather Stoll",  # Comparative politics, political parties
+        # on the department page (Dec 2026), missing before
+        "Saori N. Katada",  # Professor
     ],
 
     "UCSB Sociology": [
@@ -511,7 +574,6 @@ UCSB_FACULTY = {
         "Geoffrey Raymond",  # Conversation analysis, ethnomethodology
         "Victor Rios",  # Urban ethnography, juvenile justice
         "William Robinson",  # Globalization, political economy
-        "Denise Segura",  # Chicana and Chicano Studies
         "Phung Su",  # Sociology
         "Catherine Taylor",  # Gender, work, health
         "Sarah Thebaud",  # Gender, families, economic sociology
@@ -520,6 +582,10 @@ UCSB_FACULTY = {
         "Kevin Whitehead",  # Ethnomethodology, conversation analysis
         "Terrell Winder",  # Race & ethnicity, gender & sexuality
         "Hannah Wohl",  # Aesthetic judgment, art, culture
+        # on the department page (Dec 2026), missing before
+        "Elena Skapoulli-Raymond",  # Associate Teaching Professor
+        "Tagart Cain Sobotka",  # Assistant Teaching Professor
+        "Tara Tober",  # Associate Teaching Professor
     ],
 
     "UCSB Communication": [
@@ -530,7 +596,6 @@ UCSB_FACULTY = {
         "Kristy Hamilton",  # Communication
         "Jennifer Kam",  # Communication
         "Young Ji Kim",  # Communication
-        "Daniel Linz",  # Communication
         "Jiaying Liu",  # Communication
         "Guadalupe Madrigal",  # Communication
         "Dana Mastro",  # Communication
@@ -539,7 +604,6 @@ UCSB_FACULTY = {
         "Karen Myers",  # Communication
         "Robin Nabi",  # Communication
         "Prateekshit Pandey",  # Communication
-        "W. James Potter",  # Communication
         "Casey Randazzo",  # Communication
         "Scott Reid",  # Communication
         "Ronald E. Rice",  # Communication
@@ -547,6 +611,11 @@ UCSB_FACULTY = {
         "Shaunak Sastry",  # Communication
         "Joe Walther",  # Communication
         "Rene Weber",  # Communication
+        # on the department page (Dec 2026), missing before
+        "Walid Afifi",  # Professor
+        "Katherine Elder",  # Assistant Teaching Professor
+        "Renee Houston",  # Associate Teaching Professor
+        "Dan Lane",  # Associate Professor
     ],
 
     "UCSB Geography": [
@@ -560,7 +629,6 @@ UCSB_FACULTY = {
         "Qinghua Ding",  # Tropical-extratropical teleconnections
         "Amy Frazier",  # Landscape ecology, remote sensing
         "Vamsi Ganti",  # Landscape evolution mechanics
-        "Konstadinos Goulias",  # Travel behavior, microsimulation
         "Kathryn Grace",  # Climate change impacts
         "Charles Jones",  # Precipitation, extreme events
         "Jennifer King",  # Biogeochemistry, element cycling
@@ -572,11 +640,13 @@ UCSB_FACULTY = {
         "Nick Nidzieko",  # Coastal physical oceanography
         "Zoe Pierrat",  # Remote sensing, plant-environment
         "Dar Roberts",  # Remote sensing, environmental analysis
-        "David Siegel",  # Physical/optical oceanography
         "Stuart Sweeney",  # Poverty, development, demography
         "Anna Trugman",  # Climate, water, ecosystem resilience
         "Ian Walker",  # Coastal geomorphology, aeolian processes
         "Wenfei Xu",  # Housing, urban inequality
+        # on the department page (Dec 2026), missing before
+        "Somayeh Dodge",  # Professor
+        "Peter Kedron",  # Associate Professor
     ],
 
     "UCSB Anthropology": [
@@ -613,12 +683,23 @@ UCSB_FACULTY = {
         "Rebeca Rios",  # Adolescent motivation, academic expectations
         "Laura Romo",  # Adolescent development, informal science
         "Mian Wang",  # Child outcomes, atypical development
+        # on the department page (Dec 2026), missing before
+        "Lucy Arellano",  # Associate Professor
+        "Tim Dewar",  # Teaching Professor
+        "Jason Duque",  # Teaching Professor
+        "Araceli Enriquez Andrade",  # Assistant Teaching Professor
+        "Andrew Fedders",  # Teaching Professor
+        "Karin Lohwasser",  # Associate Teaching Professor
+        "Amber Moran",  # Teaching Professor
+        "Sarah Roberts",  # Associate Professor
+        "Carolyn Sattin-Bajaj",  # Professor
+        "Antar Tichavakunda",  # Associate Professor
+        "Elizabeth Van Es",  # Professor
     ],
 
     "UCSB Environmental Studies": [
         "Peter Alagona",  # Environmental Studies
         "Liz Carlisle",  # Environmental Studies
-        "Jordan Clark",  # Environmental Studies
         "Carla D'Antonio",  # Environmental Studies
         "Ranjit Deshmukh",  # Environmental Studies
         "Joan Dudney",  # Environmental Studies
@@ -633,6 +714,10 @@ UCSB_FACULTY = {
         "Bhavna Shamasunder",  # Environmental Studies
         "Lisa Sideris",  # Environmental Studies
         "Grace Wu",  # Environmental Studies
+        # on the department page (Dec 2026), missing before
+        "An Bui",  # Assistant Teaching Professor
+        "Iris Holzer",  # Assistant Teaching Professor
+        "Jennifer Martin",  # Associate Teaching Professor
     ],
 
     # =============================================================================
@@ -710,6 +795,8 @@ UCSB_FACULTY = {
         "Salim Yaqub",  # Middle Eastern history
         "Xiaowei Zheng",  # Modern China
         "Ya Zuo",  # Chinese history
+        # on the department page (Dec 2026), missing before
+        "Jin-Woo Choi",  # Assistant Professor
     ],
 
     "UCSB Philosophy": [
@@ -726,6 +813,8 @@ UCSB_FACULTY = {
         "Adina L. Roskies",  # Neuroscience, free will
         "Voula Tsouna",  # Ancient philosophy
         "Aaron Zimmerman",  # Ethics, metaethics
+        # on the department page (Dec 2026), missing before
+        "Sebastian Liu",  # Assistant Professor
     ],
 
     "UCSB Linguistics": [
@@ -741,20 +830,30 @@ UCSB_FACULTY = {
         "Matthew Gordon",  # Phonology, phonetics
         "Simon Todd",  # Phonetics, phonology
         "Stefan Th. Gries",  # Corpus linguistics, statistics
+        # on the department page (Dec 2026), missing before
+        "Karyn E. Kessler",  # Associate Professor of Teaching
+        "Tracy Conner",  # Assistant Teaching Professor
     ],
 
     "UCSB Religious Studies": [
-        "Juan E. Campo",  # Islam, Middle East
         "Fabio Rambelli",  # Japanese religions
-        "Barbara Holdrege",  # Hinduism, Judaism
         "Thomas Carlson",  # Christian thought, philosophy
         "Elizabeth Perez",  # Afro-Caribbean religions
-        "David Gordon White",  # South Asian religions
         "Joseph Blankholm",  # Religion and culture
         "Rudy Busto",  # American religions
-        "George Elison",  # Japanese religions
-        "Frank Reynolds",  # Buddhist studies
-        "Janet Walker",  # Religion and culture
+        # on the department page (Dec 2026), missing before
+        "Janet Afary",  # Distinguished Professor of Religious Studies and History
+        "Vesna A. Wallace",  # Distinguished University Professor
+        "Ahmad Atif Ahmad",  # Professor
+        "Greg Johnson",  # Professor
+        "Christine Thomas",  # Professor
+        "Mayfair Yang",  # Professor
+        "Racha El Omari",  # Associate Professor
+        "William Elison",  # Associate Professor
+        "Dominic Steavu-Balint",  # Associate Professor
+        "David Walker",  # Associate Professor
+        "Anil Mundra",  # Assistant Professor
+        "Cori Tucker-Price",  # Assistant Professor
     ],
 
     "UCSB Classics": [
@@ -805,6 +904,10 @@ UCSB_FACULTY = {
         "Althea Wasow",  # Silent cinema, Black studies
         "Jason Ludwig",  # Film and media studies
         "Mona Damluji",  # Energy humanities, Middle East
+        # on the department page (Dec 2026), missing before
+        "James McNamara",  # Associate Teaching Professor, Head of Production
+        "Jordan Schonig",  # Assistant Teaching Professor
+        "Dana Driskel",  # Studio Professor
     ],
 
     "UCSB Music": [
@@ -826,6 +929,8 @@ UCSB_FACULTY = {
         "Martha Sprigge",  # Musicology
         "Stefanie Tcharos",  # Musicology
         "Jessica Guideri",  # Violin
+        # on the department page (Dec 2026), missing before
+        "Tatiana Olivieri Catanzaro",  # Assistant Teaching Professor of Composition
     ],
 }
 
