@@ -5,6 +5,7 @@ Prints what it would change. Nothing is written without --apply.
     python scripts/refresh_faculty.py suspects --limit 50 --sample   # preview 50 random rows
     python scripts/refresh_faculty.py suspects --apply --limit 20     # fix 20 rows
     python scripts/refresh_faculty.py harvard --apply                 # add missing Harvard faculty
+    python scripts/refresh_faculty.py missing --apply                 # add missing faculty, all schools
     python scripts/refresh_faculty.py pennstate --apply               # remove Penn State
     python scripts/refresh_faculty.py good --limit 100 --sample       # preview the other rows
     python scripts/refresh_faculty.py counts --apply                  # recount papers of checked rows
@@ -415,16 +416,44 @@ def run_rows(db, args, report):
         report(entry)
 
 
-def run_harvard(db, args, report):
+def _already_reported(path: str) -> set[tuple[str, str]]:
+    """(label, listed name) pairs an earlier run already logged, so a run that
+    restarts after the daily budget runs out doesn't look them up again."""
+    done = set()
+    if path and os.path.exists(path):
+        for line in open(path):
+            try:
+                e = json.loads(line)
+            except ValueError:
+                continue
+            if "listed" in e:
+                done.add((e.get("label"), e["listed"]))
+    return done
+
+
+def run_missing(db, args, report):
+    """Add listed faculty who never made it into the app (the first build used
+    Semantic Scholar, which couldn't find about 15% of the names on our lists)."""
     from app.models import Faculty
 
     lists = _lists()
-    labels = [lab for lab in lists if lab.lower().startswith("harvard")]
+    labels = [
+        lab
+        for lab in lists
+        if args.what == "missing" or lab.lower().startswith("harvard")
+    ]
+    tried = _already_reported(args.report)
+    by_school: dict[str, list[str]] = {}  # OpenAlex school id -> names in the app
+    for f in db.query(Faculty.name, Faculty.affiliation):
+        for i in institution_ids(f.affiliation):
+            by_school.setdefault(i, []).append(f.name)
     embed = _embedder() if args.apply else None
     done = 0
     for label in labels:
-        existing = db.query(Faculty).filter(Faculty.affiliation == label).all()
+        in_app = [n for i in institution_ids(label) for n in by_school.get(i, [])]
         for name in lists[label]:
+            if (label, name) in tried:
+                continue
             if args.limit and done >= args.limit:
                 return
             if oa.spent_usd >= args.budget:
@@ -432,13 +461,19 @@ def run_harvard(db, args, report):
                     f"Stopping: spent ${oa.spent_usd:.3f} of the ${args.budget} budget"
                 )
                 return
-            if any(names_match(f.name, name) for f in existing):
-                continue  # already in the app under this label
+            if any(names_match(n, name) for n in in_app):
+                continue  # already in the app at this school (under any list)
             done += 1
             entry = {"label": label, "listed": name}
             info = lookup(name, label)
             if not info["found"]:
-                report({**entry, "action": "skip", "why": "not found at Harvard"})
+                report(
+                    {
+                        **entry,
+                        "action": "skip",
+                        "why": info.get("why", "not found at school"),
+                    }
+                )
                 continue
             a = info["author"]
             taken = (
@@ -462,6 +497,7 @@ def run_harvard(db, args, report):
                 {
                     **entry,
                     "action": "add",
+                    "name": info["name"],
                     "after": f"{(a.get('summary_stats') or {}).get('h_index')}/{a.get('works_count')}",
                     "status": info["status"],
                     "source": info["source"],
@@ -469,11 +505,13 @@ def run_harvard(db, args, report):
                 }
             )
             if args.apply:
-                row = Faculty(name=name, affiliation=label)
+                row = Faculty(name=info["name"], affiliation=label)
                 db.add(row)
                 db.flush()
-                _write_profile(db, row, info, name, embed)
+                _write_profile(db, row, info, info["name"], embed)
                 db.commit()
+                for i in institution_ids(label):
+                    by_school.setdefault(i, []).append(row.name)
 
 
 def run_counts(db, args, report):
@@ -537,7 +575,8 @@ def main():
         description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter
     )
     parser.add_argument(
-        "what", choices=["suspects", "good", "harvard", "counts", "pennstate"]
+        "what",
+        choices=["suspects", "good", "harvard", "missing", "counts", "pennstate"],
     )
     parser.add_argument(
         "--apply", action="store_true", help="write changes (default: just show them)"
@@ -580,7 +619,8 @@ def main():
         {
             "suspects": run_rows,
             "good": run_rows,
-            "harvard": run_harvard,
+            "harvard": run_missing,
+            "missing": run_missing,
             "counts": run_counts,
             "pennstate": run_pennstate,
         }[args.what](db, args, report)

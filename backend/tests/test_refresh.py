@@ -204,3 +204,15 @@ def test_loose_match_counts_only_when_confirmed_at_the_school(monkeypatch):
     info = rf.lookup("K. Matthews", "UT Austin Neuroscience")
     assert info["found"] is False
     assert "not confirmed" in info["why"]
+
+
+def test_missing_step_skips_names_an_earlier_run_logged(tmp_path):
+    log = tmp_path / "missing.jsonl"
+    log.write_text(
+        '{"label": "MIT CS", "listed": "Ada Lovelace", "action": "skip"}\n'
+        "not json\n"
+        '{"id": 5, "stored": "B. Row", "action": "update"}\n'
+    )
+    assert rf._already_reported(str(log)) == {("MIT CS", "Ada Lovelace")}
+    assert rf._already_reported(str(tmp_path / "none.jsonl")) == set()
+    assert rf._already_reported("") == set()
