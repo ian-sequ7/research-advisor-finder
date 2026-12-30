@@ -139,6 +139,40 @@ def test_dominant_profile_wins_over_a_fragment(calls):
     assert oa.find_author("Sangeeta Bhatia", [MIT])["id"].endswith("A7")
 
 
+def test_years_at_the_school_beat_paper_count(calls):
+    # live case: a Shanghai Peng Ding with more papers was picked over Berkeley's
+    queue, _ = calls
+    berkeley = "I95457486"
+    other = _author("A8", "Peng Ding", 326)
+    other["affiliations"] = [{"institution": {"id": berkeley}, "years": [2016, 2018]}]
+    real = _author("A9", "Peng Ding", 156)
+    real["affiliations"] = [
+        {
+            "institution": {"id": f"https://openalex.org/{berkeley}"},
+            "years": list(range(2015, 2027)),
+        }
+    ]
+    queue.append(FakeResp(body={"results": [other, real]}))
+    got = oa.find_author("Peng Ding", [berkeley])
+    assert got["id"].endswith("A9") and got["namesakes"] == 1
+
+
+def test_namesakes_with_close_years_are_ambiguous(calls):
+    queue, _ = calls
+    a, b = _author("A1", "Xiangyu Zhang", 997), _author("A2", "Xiangyu Zhang", 300)
+    a["affiliations"] = [{"institution": {"id": MIT}, "years": list(range(2010, 2022))}]
+    b["affiliations"] = [{"institution": {"id": MIT}, "years": list(range(2005, 2025))}]
+    queue.append(FakeResp(body={"results": [a, b]}))
+    assert oa.find_author("Xiangyu Zhang", [MIT]) is None
+
+
+def test_school_listed_last(calls):
+    author = {"last_known_institutions": [{"id": f"https://openalex.org/{HARVARD}"}]}
+    assert oa.at_school_last(author, [HARVARD])
+    assert not oa.at_school_last(author, [MIT])
+    assert not oa.at_school_last({}, [MIT])
+
+
 def test_no_school_means_no_lookup(calls):
     _, seen = calls
     assert oa.find_author("Anyone", []) is None

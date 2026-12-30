@@ -242,3 +242,27 @@ def test_missing_step_sees_people_stored_surname_first():
     assert rf._in_app(in_app, "Nathaniel Hendren")
     assert not rf._in_app(in_app, "Kaiming Zhang")
     assert not rf._in_app(in_app, "Grace Hopper")
+
+
+def _moved_lookup(monkeypatch, author):
+    monkeypatch.setattr(rf.oa, "find_author", lambda n, ids: author)
+    monkeypatch.setattr(rf.oa, "recent_papers_at", lambda *a: (0, 8))
+    monkeypatch.setattr(rf.orcid, "current_employers", lambda o: ["Oakland University"])
+    return rf.lookup("Amartya Sen", "Harvard Economics")
+
+
+def test_clear_move_still_hides(monkeypatch):
+    info = _moved_lookup(monkeypatch, {"id": "A1", "orcid": "x", "namesakes": 0})
+    assert info["status"] == "moved"
+
+
+def test_shared_name_is_never_called_moved(monkeypatch):
+    info = _moved_lookup(monkeypatch, {"id": "A1", "orcid": "x", "namesakes": 2})
+    assert info["status"] == "unconfirmed"
+
+
+def test_openalex_still_at_school_is_never_called_moved(monkeypatch):
+    # live case: Amartya Sen's profile carries another person's ORCID
+    harvard = {"id": "https://openalex.org/I136199984"}
+    author = {"id": "A1", "orcid": "x", "last_known_institutions": [harvard]}
+    assert _moved_lookup(monkeypatch, author)["status"] == "unconfirmed"

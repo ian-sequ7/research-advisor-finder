@@ -21,14 +21,12 @@ RETRIES = 3  # for network errors and 5xx: waits 2s, 4s, 8s
 MAX_WAIT = 600  # longest Retry-After we will sleep through (new keys are paced)
 AUTHOR_FIELDS = (
     "id,display_name,display_name_alternatives,orcid,works_count,cited_by_count,"
-    "summary_stats"
+    "summary_stats,affiliations,last_known_institutions"
 )
 WORK_FIELDS = (
     "id,title,publication_year,cited_by_count,abstract_inverted_index,primary_location"
 )
-DOMINANCE = (
-    2  # with several same-name authors at a school, the biggest must be 2x the next
-)
+DOMINANCE = 2  # with several same-name authors, the top one must have 2x the next
 
 spent_usd = 0.0
 
@@ -119,18 +117,54 @@ def find_author(name: str, institution_ids: list[str]) -> dict | None:
             for n in [a["display_name"], *(a.get("display_name_alternatives") or [])]
         )
     ]
-    return _pick(matches)
+    return _pick(matches, institution_ids)
 
 
-def _pick(matches: list[dict]) -> dict | None:
-    """One clear person, or None when two same-name profiles are too close to tell apart."""
+def years_at(author: dict, institution_ids: list[str]) -> int:
+    """How many years OpenAlex has this author at the school."""
+    return len(
+        {
+            year
+            for aff in author.get("affiliations") or []
+            if short_id((aff.get("institution") or {}).get("id") or "")
+            in institution_ids
+            for year in aff.get("years") or []
+        }
+    )
+
+
+def at_school_last(author: dict, institution_ids: list[str]) -> bool:
+    """Does OpenAlex still list the school as where they are now?"""
+    return any(
+        short_id(i.get("id") or "") in institution_ids
+        for i in author.get("last_known_institutions") or []
+    )
+
+
+def _pick(matches: list[dict], institution_ids: list[str]) -> dict | None:
+    """One clear person, or None when two same-name profiles are too close to tell apart.
+
+    The one with the most years at the school wins, not the one with the most papers:
+    the Berkeley statistician Peng Ding has 156 papers and 12 Berkeley years, a
+    Shanghai Peng Ding has 326 papers and 4. Paper counts only decide when OpenAlex
+    gives no years. The pick remembers how many namesakes it beat ("namesakes").
+    """
     if not matches:
         return None
-    matches.sort(key=lambda a: a.get("works_count") or 0, reverse=True)
-    if len(matches) == 1:
-        return matches[0]
-    best, second = (m.get("works_count") or 0 for m in matches[:2])
-    return matches[0] if best >= DOMINANCE * max(second, 1) else None
+
+    by_years = any(years_at(a, institution_ids) for a in matches)
+
+    def score(a):
+        if by_years:
+            return years_at(a, institution_ids)
+        return a.get("works_count") or 0
+
+    matches.sort(key=lambda a: (score(a), a.get("works_count") or 0), reverse=True)
+    best = matches[0]
+    if len(matches) > 1 and score(best) < DOMINANCE * max(score(matches[1]), 1):
+        return None
+    best["namesakes"] = len(matches) - 1
+    return best
 
 
 def find_author_loosely(name: str, institution_ids: list[str]) -> dict | None:
@@ -164,7 +198,7 @@ def find_author_loosely(name: str, institution_ids: list[str]) -> dict | None:
             )
         ]
         if matches:
-            return _pick(matches)
+            return _pick(matches, institution_ids)
     return None
 
 

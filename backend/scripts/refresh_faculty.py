@@ -191,6 +191,12 @@ def lookup(name: str, label: str) -> dict:
     recent = oa.recent_papers_at(author["id"], ids, since)
     jobs = orcid.current_employers(author["orcid"]) if author.get("orcid") else None
     status, source, note = decide_status(jobs, recent, label)
+    if status == "moved" and (
+        author.get("namesakes") or oa.at_school_last(author, ids)
+    ):
+        # a shared name may be the wrong person, and OpenAlex sometimes merges two
+        # people into one profile: only hide someone when we're sure they left
+        status = "unconfirmed"
     if loose and status != "active":
         # a looser name fit is only trusted when ORCID or their recent papers put
         # them at this school; otherwise it may be a different person
