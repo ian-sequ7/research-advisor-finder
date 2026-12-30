@@ -77,12 +77,14 @@ test("links from stored data must be http(s)", () => {
   assert.deepEqual(links, []);
 });
 
-test("report link opens a prefilled GitHub issue", () => {
-  const url = reportUrl(base);
-  assert.ok(
-    url.startsWith(
-      "https://github.com/ian-sequ7/research-advisor-finder/issues/new?title=",
-    ),
-  );
-  assert.ok(decodeURIComponent(url).includes("Listing #7 (Ada Lovelace)"));
+test("report link opens the Google Form with name and school filled in", () => {
+  const url = new URL(reportUrl({ ...base, affiliation: "UCSB Physics" }));
+  assert.equal(url.hostname, "docs.google.com");
+  assert.equal(url.searchParams.get("entry.1316899801"), "Ada Lovelace");
+  assert.equal(url.searchParams.get("entry.829236886"), "UCSB Physics (listing #7)");
+  assert.equal(url.searchParams.get("usp"), "pp_url");
+  // odd characters stay intact
+  const odd = new URL(reportUrl({ id: 1, name: "José O'Brien & Co", affiliation: null }));
+  assert.equal(odd.searchParams.get("entry.1316899801"), "José O'Brien & Co");
+  assert.equal(odd.searchParams.get("entry.829236886"), "Unknown school (listing #1)");
 });

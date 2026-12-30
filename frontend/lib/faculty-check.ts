@@ -5,6 +5,7 @@
 export interface CheckedFaculty {
   id: number;
   name: string;
+  affiliation?: string | null;
   homepage?: string | null;
   openalex_id?: string | null;
   orcid?: string | null;
@@ -23,8 +24,9 @@ export interface CheckLabel {
   hint: string;
 }
 
-const REPO_ISSUES =
-  "https://github.com/ian-sequ7/research-advisor-finder/issues/new";
+// Google Form for reports; the two entry ids are its "professor" and "school" questions
+const REPORT_FORM =
+  "https://docs.google.com/forms/d/e/1FAIpQLSd_B4OvTSlaE3rqfeCoNgm0vrdwhxKpgnuhaQEz0fG2RRKkjQ/viewform";
 
 // "2026-12-22T03:33:11" (stored in UTC, no zone) -> "Dec 2026"
 export function checkedMonth(checkedAt?: string | null): string | null {
@@ -120,7 +122,12 @@ export function profileLinks(
 }
 
 export function reportUrl(f: CheckedFaculty): string {
-  const title = `Outdated info: ${f.name}`;
-  const body = `Listing #${f.id} (${f.name})\n\nWhat's wrong or out of date:\n\n`;
-  return `${REPO_ISSUES}?title=${encodeURIComponent(title)}&body=${encodeURIComponent(body)}`;
+  // the listing number lets us find the exact row
+  const school = `${f.affiliation || "Unknown school"} (listing #${f.id})`;
+  const params = new URLSearchParams({
+    usp: "pp_url",
+    "entry.1316899801": f.name,
+    "entry.829236886": school,
+  });
+  return `${REPORT_FORM}?${params}`;
 }
