@@ -216,3 +216,29 @@ def test_missing_step_skips_names_an_earlier_run_logged(tmp_path):
     assert rf._already_reported(str(log)) == {("MIT CS", "Ada Lovelace")}
     assert rf._already_reported(str(tmp_path / "none.jsonl")) == set()
     assert rf._already_reported("") == set()
+
+
+def test_missing_step_keeps_the_listed_name_order():
+    # the swapped-order retry found "Lubin Philip"; the list already had it right
+    assert (
+        rf._listed_or_found("Philip Lubin", {"name": "Lubin Philip", "loose": False})
+        == "Philip Lubin"
+    )
+    assert (
+        rf._listed_or_found("Philip Lubin (UCSB)", {"name": "x", "loose": False})
+        == "Philip Lubin"
+    )
+    # an odd spelling on the list takes the OpenAlex one
+    assert (
+        rf._listed_or_found("S. Nader", {"name": "Nader Sehatbakhsh", "loose": True})
+        == "Nader Sehatbakhsh"
+    )
+
+
+def test_missing_step_sees_people_stored_surname_first():
+    in_app = ["He Kai-ming", "Shang Jing-bo", "Nathaniel Hendren", "Ada Lovelace"]
+    assert rf._in_app(in_app, "Kaiming He")
+    assert rf._in_app(in_app, "Jingbo Shang")
+    assert rf._in_app(in_app, "Nathaniel Hendren")
+    assert not rf._in_app(in_app, "Kaiming Zhang")
+    assert not rf._in_app(in_app, "Grace Hopper")

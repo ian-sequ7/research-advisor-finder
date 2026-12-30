@@ -431,6 +431,23 @@ def _already_reported(path: str) -> set[tuple[str, str]]:
     return done
 
 
+def _in_app(in_app: list[str], name: str) -> bool:
+    """Is this person already in the app at the school? Old rows are often
+    stored surname-first ("He Kai-ming" for Kaiming He), so try both orders."""
+    for n in in_app:
+        parts = n.split()
+        flipped = f"{parts[1]} {parts[0]}" if len(parts) == 2 else n
+        if names_match(n, name) or names_match(flipped, name):
+            return True
+    return False
+
+
+def _listed_or_found(listed: str, info: dict) -> str:
+    """Department lists have names in the right order ("Philip Lubin"); keep them.
+    Only a loose match (an odd spelling on the list) takes the OpenAlex spelling."""
+    return info["name"] if info.get("loose") else clean_name(listed)
+
+
 def run_missing(db, args, report):
     """Add listed faculty who never made it into the app (the first build used
     Semantic Scholar, which couldn't find about 15% of the names on our lists)."""
@@ -461,7 +478,7 @@ def run_missing(db, args, report):
                     f"Stopping: spent ${oa.spent_usd:.3f} of the ${args.budget} budget"
                 )
                 return
-            if any(names_match(n, name) for n in in_app):
+            if _in_app(in_app, name):
                 continue  # already in the app at this school (under any list)
             done += 1
             entry = {"label": label, "listed": name}
@@ -476,6 +493,11 @@ def run_missing(db, args, report):
                 )
                 continue
             a = info["author"]
+            if _in_app(in_app, a["display_name"]):
+                # "Nathan Hendren" on the list, "Nathaniel Hendren" in the app
+                why = f"already in app as {a['display_name']} (not checked yet)"
+                report({**entry, "action": "skip", "why": why})
+                continue
             taken = (
                 db.query(Faculty)
                 .filter(Faculty.openalex_id == oa.short_id(a["id"]))
@@ -497,7 +519,7 @@ def run_missing(db, args, report):
                 {
                     **entry,
                     "action": "add",
-                    "name": info["name"],
+                    "name": _listed_or_found(name, info),
                     "after": f"{(a.get('summary_stats') or {}).get('h_index')}/{a.get('works_count')}",
                     "status": info["status"],
                     "source": info["source"],
@@ -505,10 +527,10 @@ def run_missing(db, args, report):
                 }
             )
             if args.apply:
-                row = Faculty(name=info["name"], affiliation=label)
+                row = Faculty(name=_listed_or_found(name, info), affiliation=label)
                 db.add(row)
                 db.flush()
-                _write_profile(db, row, info, info["name"], embed)
+                _write_profile(db, row, info, row.name, embed)
                 db.commit()
                 for i in institution_ids(label):
                     by_school.setdefault(i, []).append(row.name)
