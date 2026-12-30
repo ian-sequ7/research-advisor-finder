@@ -7,7 +7,7 @@ An AI-powered tool to help PhD applicants discover faculty whose research intere
 - certain bugs in paper identifiers have been found and are being addressed
 - prepping site to be pitched to UCSB for assisting students
 - revising open source api keys used for cross validation
-- re-checking every faculty member against OpenAlex + ORCID (running now, ~1-2 weeks)
+- re-checking every faculty member against OpenAlex + ORCID and adding profs who were missing from the department lists (running now, done around Jan 20)
 
 ## Live Demo
 
@@ -58,7 +58,7 @@ An AI-powered tool to help PhD applicants discover faculty whose research intere
 
 ## Faculty Coverage
 
-**~11,600 faculty** across **12 STEM fields** at **45 US research universities**. Faculty names come from department pages. Papers and profiles come from OpenAlex, ORCID and Semantic Scholar.
+**12,400+ faculty** across **12 STEM fields** at **45 US research universities**, plus every department at UCSB. Faculty names come from department pages. Papers and profiles come from OpenAlex, ORCID and Semantic Scholar.
 
 The project started with about 150 faculty from top CS programs and grew from there.
 
@@ -78,6 +78,8 @@ A refresh job (`backend/scripts/refresh_faculty.py`) goes through every prof:
 5. Replaces their papers with the right ones and deletes duplicate listings
 
 It runs on the free OpenAlex tier ($1/day of credit), so a full pass takes about two weeks.
+
+If something looks wrong, hit "Report outdated info" on the prof's card and I'll fix it.
 
 ## Tech Stack
 
