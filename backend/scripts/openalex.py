@@ -99,25 +99,51 @@ def find_author(name: str, institution_ids: list[str]) -> dict | None:
     if not institution_ids:
         return None
     listed = clean_name(name)
-    data = oa_get(
-        "authors",
-        {
-            "search": listed,
-            # "|" means OR. Never "+": requests sends it as %2B and the filter breaks.
-            "filter": "affiliations.institution.lineage:" + "|".join(institution_ids),
-            "per-page": 25,
-            "select": AUTHOR_FIELDS,
-        },
-    )
-    matches = [
+    # "|" means OR. Never "+": requests sends it as %2B and the filter breaks.
+    at_school = "affiliations.institution.lineage:" + "|".join(institution_ids)
+    matches = _named(_autocomplete(listed, at_school), listed)
+    if not matches:
+        data = oa_get(
+            "authors",
+            {
+                "search": listed,
+                "filter": at_school,
+                "per-page": 25,
+                "select": AUTHOR_FIELDS,
+            },
+        )
+        matches = _named((data or {}).get("results") or [], listed)
+    return _pick(matches, institution_ids)
+
+
+def _named(authors: list[dict], listed: str) -> list[dict]:
+    return [
         a
-        for a in (data or {}).get("results") or []
+        for a in authors
         if any(
             names_match(n, listed)
             for n in [a["display_name"], *(a.get("display_name_alternatives") or [])]
         )
     ]
-    return _pick(matches, institution_ids)
+
+
+def _autocomplete(listed: str, at_school: str) -> list[dict]:
+    """Same-name people at the school, for $0.0001 instead of a $0.001 search.
+
+    Autocomplete is free but returns at most 10 people with few fields, so we fetch
+    their full records in one list call. With more than 10 namesakes, or nobody,
+    find_author falls back to the normal search.
+    """
+    found = oa_get("autocomplete/authors", {"q": listed, "filter": at_school})
+    hits = (found or {}).get("results") or []
+    if not hits or len(hits) < ((found or {}).get("meta") or {}).get("count", 0):
+        return []
+    ids = "|".join(short_id(h["id"]) for h in hits)
+    data = oa_get(
+        "authors",
+        {"filter": f"ids.openalex:{ids}", "per-page": 25, "select": AUTHOR_FIELDS},
+    )
+    return (data or {}).get("results") or []
 
 
 def years_at(author: dict, institution_ids: list[str]) -> int:

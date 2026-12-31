@@ -38,6 +38,9 @@ def calls(monkeypatch):
     return queue, seen
 
 
+NO_AUTOCOMPLETE = FakeResp(body={"meta": {"count": 0}, "results": []})
+
+
 def _author(aid, name, works, alts=(), orcid_url=None):
     return {
         "id": f"https://openalex.org/{aid}",
@@ -83,16 +86,19 @@ def test_404_is_not_retried(calls):
 
 def test_find_author_filters_by_school_with_or_never_plus(calls):
     queue, seen = calls
+    queue.append(NO_AUTOCOMPLETE)
     queue.append(FakeResp(body={"results": [_author("A1", "John F Quackenbush", 670)]}))
     got = oa.find_author("John Quackenbush", [HARVARD, MIT])
     assert got["id"].endswith("A1")
-    flt = seen[0]["params"]["filter"]
+    flt = seen[1]["params"]["filter"]
+    assert seen[0]["params"]["filter"] == flt
     assert flt == f"affiliations.institution.lineage:{HARVARD}|{MIT}"
     assert "+" not in flt
 
 
 def test_find_author_uses_alternative_names_and_nicknames(calls):
     queue, _ = calls
+    queue.append(NO_AUTOCOMPLETE)
     queue.append(
         FakeResp(
             body={"results": [_author("A2", "W. H. Dow", 235, ["William H. Dow"])]}
@@ -103,6 +109,7 @@ def test_find_author_uses_alternative_names_and_nicknames(calls):
 
 def test_find_author_rejects_other_names(calls):
     queue, _ = calls
+    queue.append(NO_AUTOCOMPLETE)
     queue.append(
         FakeResp(body={"results": [_author("A3", "Ana G. Hernandez-Reynoso", 48)]})
     )
@@ -111,6 +118,7 @@ def test_find_author_rejects_other_names(calls):
 
 def test_two_close_namesakes_at_one_school_are_ambiguous(calls):
     queue, _ = calls
+    queue.append(NO_AUTOCOMPLETE)
     queue.append(
         FakeResp(
             body={
@@ -126,6 +134,7 @@ def test_two_close_namesakes_at_one_school_are_ambiguous(calls):
 
 def test_dominant_profile_wins_over_a_fragment(calls):
     queue, _ = calls
+    queue.append(NO_AUTOCOMPLETE)
     queue.append(
         FakeResp(
             body={
@@ -142,6 +151,7 @@ def test_dominant_profile_wins_over_a_fragment(calls):
 def test_years_at_the_school_beat_paper_count(calls):
     # live case: a Shanghai Peng Ding with more papers was picked over Berkeley's
     queue, _ = calls
+    queue.append(NO_AUTOCOMPLETE)
     berkeley = "I95457486"
     other = _author("A8", "Peng Ding", 326)
     other["affiliations"] = [{"institution": {"id": berkeley}, "years": [2016, 2018]}]
@@ -159,6 +169,7 @@ def test_years_at_the_school_beat_paper_count(calls):
 
 def test_namesakes_with_close_years_are_ambiguous(calls):
     queue, _ = calls
+    queue.append(NO_AUTOCOMPLETE)
     a, b = _author("A1", "Xiangyu Zhang", 997), _author("A2", "Xiangyu Zhang", 300)
     a["affiliations"] = [{"institution": {"id": MIT}, "years": list(range(2010, 2022))}]
     b["affiliations"] = [{"institution": {"id": MIT}, "years": list(range(2005, 2025))}]
@@ -381,3 +392,32 @@ def test_paper_count_is_none_when_openalex_has_nothing(calls):
     queue, _ = calls
     queue.append(FakeResp(status=404))
     assert oa.paper_count("A1") is None
+
+
+def test_autocomplete_finds_namesakes_without_a_paid_search(calls):
+    queue, seen = calls
+    hits = [{"id": "https://openalex.org/A1"}, {"id": "https://openalex.org/A2"}]
+    queue.append(FakeResp(body={"meta": {"count": 2}, "results": hits}))
+    queue.append(
+        FakeResp(
+            body={
+                "results": [
+                    _author("A1", "William H. Dow", 270),
+                    _author("A2", "Ann Dow", 5),
+                ]
+            }
+        )
+    )
+    assert oa.find_author("Will Dow", [HARVARD])["id"].endswith("A1")
+    assert seen[0]["url"].endswith("/autocomplete/authors")
+    assert seen[1]["params"]["filter"] == "ids.openalex:A1|A2"
+    assert "search" not in seen[1]["params"]
+
+
+def test_more_than_ten_namesakes_falls_back_to_search(calls):
+    queue, seen = calls
+    hits = [{"id": f"https://openalex.org/A{i}"} for i in range(10)]
+    queue.append(FakeResp(body={"meta": {"count": 24}, "results": hits}))
+    queue.append(FakeResp(body={"results": [_author("A99", "Sanjay Kumar", 215)]}))
+    assert oa.find_author("Sanjay Kumar", [HARVARD])["id"].endswith("A99")
+    assert seen[1]["params"]["search"] == "Sanjay Kumar"
