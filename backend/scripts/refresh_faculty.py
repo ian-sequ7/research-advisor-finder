@@ -270,7 +270,15 @@ def run_rows(db, args, report):
         q = q.filter(Faculty.id.in_([int(i) for i in args.ids.split(",")]))
     q = q.order_by(func.random() if args.sample else Faculty.id)
     rows = q.limit(args.limit).all() if args.limit else q.all()
-    good = [] if good_mode else db.query(Faculty).filter(~is_suspect).all()
+    # plain (id, name, affiliation) rows, not live objects: another copy of the job
+    # may delete one of them while this pass runs, and a live object would crash
+    good = (
+        []
+        if good_mode
+        else db.query(Faculty.id, Faculty.name, Faculty.affiliation)
+        .filter(~is_suspect)
+        .all()
+    )
     by_school: dict[str, list[str]] = {}  # OpenAlex school id -> names in all its lists
     for label, names in lists.items():
         for i in institution_ids(label):
