@@ -107,12 +107,8 @@ ECONOMICS_FACULTY = {
         "Bryan Graham",  # Econometrics, networks, causal inference
         "Christopher Walters",  # Labor, education, empirical Bayes
         "Yuriy Gorodnichenko",  # Macroeconometrics (on leave Fall 2025)
-        "David Card",  # Labor economics, natural experiments (Nobel 2021)
         "Stefano DellaVigna",  # Behavioral economics
         "Ulrike Malmendier",  # Behavioral finance
-        "Joshua Blumenstock",  # Development, computational methods
-        "Ziad Obermeyer",  # Health economics, ML
-        "James Powell",  # Econometric theory
     ],
 
     "Northwestern Economics": [
@@ -184,12 +180,10 @@ ECONOMICS_FACULTY = {
         "Adriana Lleras-Muney",  # Health economics, development
         "Andrew Atkeson",  # Macroeconomics, computational
         "Lee Ohanian",  # Macroeconomics, quantitative
-        "Edward Leamer",  # Econometrics, international
         "Hugo Hopenhayn",  # Macro, firm dynamics
         "Pierre-Olivier Weill",  # Asset pricing, market microstructure
         "Rosa Matzkin",  # Econometric theory, nonparametric
         "Michela Giorcelli",  # Economic history, development
-        "Pascaline Dupas",  # Development, experiments
     ],
 
     "UMich Economics": [

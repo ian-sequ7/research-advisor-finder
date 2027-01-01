@@ -86,12 +86,21 @@ BIOSTAT_FACULTY = {
 
     "UCLA_Biostatistics": [
         "Marc Suchard",  # Computational medicine, Bayesian methods
-        "Kenneth Lange",  # Computational statistics, optimization
         "Sudipto Banerjee",  # Spatial statistics, Bayesian methods, dept chair
-        "Jingyi Jessica Li",  # Statistical genomics (moved to Fred Hutch 2025)
-        "Janet Sinsheimer",  # Statistical genetics
         "Hua Zhou",  # Computational statistics, optimization
         "Jin Zhou",  # Biomedical imaging, spatial statistics
+        "Falco J. Bargagli Stoffi",  # on the department page (Jan 2027)
+        "Thomas R. Belin",  # on the department page (Jan 2027)
+        "Ronald Brookmeyer",  # on the department page (Jan 2027)
+        "Michele Guindani",  # on the department page (Jan 2027)
+        "Andrew Holbrook",  # on the department page (Jan 2027)
+        "Gang Li",  # on the department page (Jan 2027)
+        "Sijia Li",  # on the department page (Jan 2027)
+        "Christina Ramirez",  # on the department page (Jan 2027)
+        "Damla Senturk",  # on the department page (Jan 2027)
+        "Donatello Telesca",  # on the department page (Jan 2027)
+        "Weng Kee Wong",  # on the department page (Jan 2027)
+        "Jason Xu",  # on the department page (Jan 2027)
     ],
 
     "Duke_Biostatistics": [

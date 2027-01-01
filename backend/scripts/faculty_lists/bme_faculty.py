@@ -85,13 +85,11 @@ BME_FACULTY = {
 
     "UC Berkeley Bioengineering": [
         "Amy Herr",  # Microfluidics, single-cell proteomics
-        "Luke Lee",  # Microfluidics, lab-on-a-chip
         "David Schaffer",  # Gene therapy, stem cell engineering
         "Sanjay Kumar",  # Cancer mechanobiology, brain cancer
         "Kevin Healy",  # Stem cells, cardiac tissue engineering
         "Aaron Streets",  # Single-cell genomics, microfluidics
         "Niren Murthy",  # Drug delivery, biomaterials
-        "Michel Maharbiz",  # Neural dust, bioelectronics
     ],
 
     "University of Michigan BME": [

@@ -32,11 +32,8 @@ COMPBIO_FACULTY = {
     ],
 
     "Berkeley Computational Biology": [
-        "Jennifer Doudna",  # CRISPR, structural biology, RNA biology (Nobel Laureate)
         "Liana Lareau",  # RNA biology, computational methods, gene regulation
-        "Nir Yosef",  # Single-cell genomics, systems immunology, machine learning
         "Yun Song",  # Statistical genetics, population genomics, algorithms
-        "Lior Pachter",  # RNA sequencing, computational genomics, algorithms
         "Adam Arkin",  # Systems biology, synthetic biology, microbial genomics
         "Jennifer Listgarten",  # Machine learning, CRISPR, statistical genomics
         "Nilah Ioannidis",  # Statistical genetics, variant interpretation
@@ -163,8 +160,6 @@ COMPBIO_FACULTY = {
     "UCLA Bioinformatics": [
         "Eleazar Eskin",  # Statistical genetics, population genetics, privacy
         "Sriram Sankararaman",  # Statistical genetics, population genetics, ancient DNA
-        "Eran Halperin",  # Algorithms, privacy, statistical genetics
         "Jason Ernst",  # Epigenomics, chromatin states, regulatory genomics
-        "Steve Horvath",  # Epigenetic aging, DNA methylation
     ],
 }

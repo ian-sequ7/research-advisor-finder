@@ -28,12 +28,10 @@ UCLA_FACULTY = {
         "Quanquan Gu",  # machine learning, optimization
         "Cho-Jui Hsieh",  # machine learning, optimization
         "Baharan Mirzasoleiman",  # machine learning
-        "Judea Pearl",  # causality, probabilistic reasoning
         "Guy Van den Broeck",  # probabilistic reasoning, machine learning
         "Omid Abari",  # wireless systems, IoT
-        "Junghoo Cho",  # databases, web search
         "Jason Cong",  # computer architecture, FPGAs, CAD
-        "Anthony Nowatzki",  # computer architecture
+        "Tony Nowatzki",  # computer architecture
         "Miodrag Potkonjak",  # embedded systems, security
         "Glenn Reinman",  # computer architecture
         "Majid Sarrafzadeh",  # embedded systems, wearable computing
@@ -42,7 +40,7 @@ UCLA_FACULTY = {
         "Blaise-Pascal Tine",  # computer architecture
         "George Varghese",  # networking
         "Lixia Zhang",  # networking
-        "Xiang Chen",  # human-computer interaction
+        "Xiang Anthony Chen",  # human-computer interaction
         "Eunice Jun",  # human-computer interaction, visualization
         "Achuta Kadambi",  # computational imaging, computer vision
         "Stefano Soatto",  # computer vision, machine learning
@@ -67,12 +65,13 @@ UCLA_FACULTY = {
         "Wei Wang",  # data mining, bioinformatics
         "Stanley Osher",  # applied mathematics, imaging
         "Songwu Lu",  # wireless networks, mobile systems
-        "Violet Peng",  # natural language processing
+        "Nanyun (Violet) Peng",  # natural language processing
+        "Yangruibo (Robin) Ding",  # on the department page (Jan 2027)
+        "J.D. Zamfirescu-Pereira",  # on the department page (Jan 2027)
     ],
 
     "UCLA Electrical & Computer Engineering": [
         "Asad A. Abidi",  # analog circuits, RF design
-        "Elaheh Ahmadi",  # power electronics, wide-bandgap semiconductors
         "Aydin Babakhani",  # RF/mm-wave circuits
         "Robert N. Candler",  # MEMS, sensors
         "M.-C. Frank Chang",  # RF/microwave circuits
@@ -81,7 +80,6 @@ UCLA_FACULTY = {
         "Sudhakar Pamarti",  # analog/mixed-signal circuits
         "Behzad Razavi",  # analog circuits, RF design
         "Henry Samueli",  # signal processing, communications
-        "Jason C.S. Woo",  # semiconductor devices
         "C.-K. Ken Yang",  # circuit design, chip interfaces
         "Abeer A.H. Alwan",  # speech processing
         "Danijela Cabric",  # wireless communications, cognitive radio
@@ -102,7 +100,6 @@ UCLA_FACULTY = {
         "Yuanxun Ethan Wang",  # electromagnetics, antennas
         "Corey W. Arnold",  # medical imaging, AI
         "Puneet Gupta",  # VLSI design, design automation
-        "Lei He",  # VLSI, power optimization
         "Wentai Liu",  # biomedical devices, neural interfaces
         "Jason L. Speyer",  # optimal control, estimation
         "Paulo Tabuada",  # cyber-physical systems, control
@@ -115,11 +112,19 @@ UCLA_FACULTY = {
         "Ankur M. Mehta",  # robotics, manufacturing
         "Prineha Narang",  # quantum materials, photonics
         "Sergio Carbajo",  # ultrafast optics, quantum systems
-        "Di Luo",  # quantum computing, AI
         "Ian P. Roberts",  # wireless communications
         "Nader Sehatbakhsh",  # hardware security
         "Lin F. Yang",  # machine learning, optimization
         "Yang Zhang",  # security, privacy
+        "Mani Srivastava",  # on the department page (Jan 2027)
+        "Xiang Anthony Chen",  # on the department page (Jan 2027)
+        "Jason Jangho Choi",  # on the department page (Jan 2027)
+        "Rongming Chu",  # on the department page (Jan 2027)
+        "Xiaofan Cui",  # on the department page (Jan 2027)
+        "Liz Izhikevich",  # on the department page (Jan 2027)
+        "Achuta Kadambi",  # on the department page (Jan 2027)
+        "Yuan Tian",  # on the department page (Jan 2027)
+        "Leo Zhou",  # on the department page (Jan 2027)
     ],
 
     "UCLA Mechanical & Aerospace Engineering": [
@@ -128,7 +133,7 @@ UCLA_FACULTY = {
         "Anya R. Jones",  # experimental aerodynamics
         "Ann R. Karagozian",  # combustion, fluid mechanics
         "H. Pirouz Kavehpour",  # interfacial phenomena, microfluidics
-        "Raymond M. Spearrin",  # combustion diagnostics, laser spectroscopy
+        "Mitchell Spearrin",  # combustion diagnostics, laser spectroscopy
         "Kunihiko Sam Taira",  # computational fluid dynamics, flow control
         "Xiaolin Zhong",  # hypersonic aerodynamics, CFD
         "Dennis W. Hong",  # robotics, vehicle design
@@ -157,6 +162,14 @@ UCLA_FACULTY = {
         "Artur R. Davoyan",  # photonics, metamaterials
         "Tyler R. Clites",  # biomechanics, prosthetics
         "Brett T. Lopez",  # autonomous systems
+        "Anushri Dixit",  # on the department page (Jan 2027)
+        "Vatsa Gandhi",  # on the department page (Jan 2027)
+        "Neil Lin",  # on the department page (Jan 2027)
+        "Yue Liu",  # on the department page (Jan 2027)
+        "Shahriar Talebi",  # on the department page (Jan 2027)
+        "Luca Vialetto",  # on the department page (Jan 2027)
+        "Tiwei Wei",  # on the department page (Jan 2027)
+        "Kyle Yoshida",  # on the department page (Jan 2027)
     ],
 
     "UCLA Chemical & Biomolecular Engineering": [
@@ -178,12 +191,17 @@ UCLA_FACULTY = {
         "James F. Davis",  # process systems engineering
         "Vasilios I. Manousiouthakis",  # process synthesis, optimization
         "Samanvaya Srivastava",  # soft materials, polymers
+        "Panagiotis Christofides",  # on the department page (Jan 2027)
+        "Steven Anthony Chavez",  # on the department page (Jan 2027)
+        "Pedro de Souza",  # on the department page (Jan 2027)
+        "Allen Jiang",  # on the department page (Jan 2027)
+        "Aditya Nandy",  # on the department page (Jan 2027)
+        "Fang-Yi 'Ida' Su",  # on the department page (Jan 2027)
     ],
 
     "UCLA Civil & Environmental Engineering": [
         "Scott J. Brandenberg",  # geotechnical earthquake engineering
         "Henry V. Burton",  # structural engineering, earthquake resilience
-        "Jiann-Wen Woody Ju",  # computational mechanics, materials
         "Jonathan P. Stewart",  # geotechnical engineering, earthquakes
         "Ertugrul Taciroglu",  # computational mechanics, structural dynamics
         "John W. Wallace",  # reinforced concrete, seismic design
@@ -198,10 +216,19 @@ UCLA_FACULTY = {
         "Shaily Mahendra",  # environmental biotechnology
         "Michael K. Stenstrom",  # wastewater treatment
         "Sanjay K. Mohanty",  # environmental engineering, water
-        "Mathieu Bauchy",  # materials modeling, glass, cement
         "Gaurav N. Sant",  # sustainable materials, concrete
         "Enrique A. Lopez-Droguett",  # risk analysis, reliability
         "Jiaqi Ma",  # transportation systems, connected vehicles
+        "Sriram Narasimhan",  # on the department page (Jan 2027)
+        "Jian Zhang",  # on the department page (Jan 2027)
+        "Idil Akin",  # on the department page (Jan 2027)
+        "Isabella Arzeno-Soltero",  # on the department page (Jan 2027)
+        "Tierra Bills",  # on the department page (Jan 2027)
+        "Alberto Casillas-Trasviña",  # on the department page (Jan 2027)
+        "Youngseo Kim",  # on the department page (Jan 2027)
+        "Regan Patterson",  # on the department page (Jan 2027)
+        "Fabian Rosner",  # on the department page (Jan 2027)
+        "Chen Tang",  # on the department page (Jan 2027)
     ],
 
     "UCLA Bioengineering": [
@@ -226,6 +253,13 @@ UCLA_FACULTY = {
         "Mireille Kamariza",  # chemical biology, infectious disease
         "Jaimie M. Stewart",  # biomaterials
         "Jennifer L. Wilson",  # immunoengineering
+        "Dino Di Carlo",  # on the department page (Jan 2027)
+        "Mohamad Abedi",  # on the department page (Jan 2027)
+        "Jun Chen",  # on the department page (Jan 2027)
+        "Wentai Liu",  # on the department page (Jan 2027)
+        "Yosuke Tanigawa",  # on the department page (Jan 2027)
+        "Sean Yamada-Hunter",  # on the department page (Jan 2027)
+        "Jason Zhang",  # on the department page (Jan 2027)
     ],
 
     "UCLA Materials Science & Engineering": [
@@ -234,7 +268,6 @@ UCLA_FACULTY = {
         "Yu Huang",  # nanomaterials, biosensors, nanodevices
         "Yinmin Morris Wang",  # nanostructured materials, mechanical behavior
         "Paul S. Weiss",  # nanoscience, scanning probe microscopy
-        "Qibing Pei",  # soft materials, flexible electronics
         "Bruce S. Dunn",  # batteries, energy storage, electrochemistry
         "Aaswath P. Raman",  # photonics, radiative cooling, energy
         "Yang Yang",  # organic solar cells, flexible electronics
@@ -243,9 +276,14 @@ UCLA_FACULTY = {
         "Sarah H. Tolbert",  # inorganic chemistry, nanomaterials
         "Jaime Marian",  # computational materials, nuclear materials
         "Jenn-Ming Yang",  # composites, aerospace materials
-        "Ioanna Kakoulli",  # archaeological materials, cultural heritage
         "Ximin He",  # bioinspired materials, surfaces
         "Amartya S. Banerjee",  # computational materials
+        "Piush Behera",  # on the department page (Jan 2027)
+        "Md Shafayat Hossain",  # on the department page (Jan 2027)
+        "Ali Mosleh",  # on the department page (Jan 2027)
+        "Tara Peña",  # on the department page (Jan 2027)
+        "Daniel Schwalbe-Koda",  # on the department page (Jan 2027)
+        "Nathan Szymanski",  # on the department page (Jan 2027)
     ],
 
     # ==========================================================================
@@ -253,34 +291,23 @@ UCLA_FACULTY = {
     # ==========================================================================
 
     "UCLA Mathematics": [
-        "Chris Anderson",  # computational mathematics
         "Paul Balmer",  # algebraic geometry, K-theory
         "Jacob Bedrossian",  # analysis, PDEs
         "Anton Bernshteyn",  # combinatorics
         "Marek Biskup",  # probability theory
         "Don Blasius",  # number theory
         "Mario Bonk",  # complex analysis, geometry
-        "Lincoln Chayes",  # mathematical physics
         "Tom Chou",  # mathematical biology
         "Gurbir Dhillon",  # representation theory
-        "William Duke",  # number theory
-        "Gregory Eskin",  # PDEs
         "Alyson Fletcher",  # statistical signal processing
         "Pavel Galashin",  # combinatorics, algebra
         "Wilfrid Gangbo",  # analysis, optimal transport
         "Ziyang Gao",  # number theory, algebraic geometry
-        "John Garnett",  # harmonic analysis
-        "David Gieseker",  # algebraic geometry
-        "Mark Green",  # algebraic geometry
-        "Haruzo Hida",  # number theory
         "Michael Hitrik",  # analysis, PDEs
         "Ko Honda",  # topology
         "Chenfanfu Jiang",  # computational mathematics
         "Chandrashekhar Khare",  # number theory
-        "Rowan Killip",  # analysis
         "Inwon Kim",  # analysis, PDEs
-        "Gang Liu",  # algebra
-        "Kefeng Liu",  # geometry
         "Dominique Maldague",  # harmonic analysis
         "Georg Menz",  # probability
         "Alexander Merkurjev",  # algebra
@@ -289,7 +316,6 @@ UCLA_FACULTY = {
         "Deanna Needell",  # data science, applied mathematics
         "Itay Neeman",  # logic, set theory
         "Igor Pak",  # combinatorics
-        "Peter Petersen",  # differential geometry
         "Sorin Popa",  # operator algebras
         "Mason Porter",  # applied mathematics, networks
         "Marcus Roper",  # mathematical biology
@@ -302,9 +328,12 @@ UCLA_FACULTY = {
         "Terence Tao",  # analysis, combinatorics
         "Burt Totaro",  # algebraic geometry
         "Luminita Vese",  # applied mathematics, imaging
-        "Monica Visan",  # analysis
         "Zhouli Xu",  # topology
         "Jun Yin",  # probability, random matrices
+        "Andrea Bertozzi",  # on the department page (Jan 2027)
+        "Yifan Chen",  # on the department page (Jan 2027)
+        "Mihai Cucuringu",  # on the department page (Jan 2027)
+        "Robert Greene",  # on the department page (Jan 2027)
     ],
 
     "UCLA Statistics & Data Science": [
@@ -313,20 +342,21 @@ UCLA_FACULTY = {
         "Guang Cheng",  # machine learning, statistics
         "Mark Handcock",  # network statistics
         "Chad Hazlett",  # causal inference
-        "Jingyi Jessica Li",  # biostatistics, genomics
         "George Michailidis",  # high-dimensional statistics
         "Frederic Paik Schoenberg",  # point processes
         "Catherine Sugar",  # biostatistics
         "Yingnian Wu",  # machine learning, computer vision
         "Hongquan Xu",  # design of experiments
         "Qing Zhou",  # computational biology
-        "Richard Berk",  # statistical learning, criminology
-        "Song-Chun Zhu",  # computer vision
         "Arash Amini",  # high-dimensional statistics
         "Tao Gao",  # computational perception
         "Karen McKinnon",  # climate statistics
         "Oscar Madrid Padilla",  # nonparametric statistics
-        "Robert Gould",  # statistics education
+        "Xiaowu Dai",  # on the department page (Jan 2027)
+        "Ker-Chau Li",  # on the department page (Jan 2027)
+        "Guido Montufar",  # on the department page (Jan 2027)
+        "Drago Plecko",  # on the department page (Jan 2027)
+        "Yuhua Zhu",  # on the department page (Jan 2027)
     ],
 
     "UCLA Physics & Astronomy": [
@@ -334,15 +364,12 @@ UCLA_FACULTY = {
         "Dolores Bozovic",  # biophysics
         "Stuart Brown",  # condensed matter physics
         "Wesley Campbell",  # atomic physics, quantum information
-        "Troy Carter",  # plasma physics
-        "Sudip Chakravarty",  # condensed matter theory
         "Michael Fitzgerald",  # infrared astronomy
         "Steven Furlanetto",  # theoretical astrophysics, cosmology
         "Graciela Gelmini",  # particle astrophysics
         "Andrea Ghez",  # galactic center, black holes
         "Michael Gutperle",  # string theory
         "Bradley Hansen",  # stellar astrophysics
-        "Jay Hauser",  # particle physics
         "Karoly Holczer",  # particle physics
         "Huan Huang",  # nuclear physics
         "Eric Hudson",  # atomic physics, quantum control
@@ -360,7 +387,7 @@ UCLA_FACULTY = {
         "Christoph Niemann",  # plasma physics
         "Rene Ong",  # particle astrophysics
         "Seth Putterman",  # nonlinear physics
-        "Brian Regan",  # atomic physics
+        "B.C. Regan",  # atomic physics
         "James Rosenzweig",  # accelerator physics
         "Rahul Roy",  # condensed matter physics
         "David Saltzberg",  # particle physics
@@ -375,6 +402,21 @@ UCLA_FACULTY = {
         "Zhongbo Kang",  # theoretical nuclear physics
         "Erik Petigura",  # exoplanets
         "Anshul Kogar",  # condensed matter physics
+        "Paulo Alves",  # on the department page (Jan 2027)
+        "Katsushi Arisaka",  # on the department page (Jan 2027)
+        "Michalis Bachtis",  # on the department page (Jan 2027)
+        "Richard Buttery",  # on the department page (Jan 2027)
+        "Pradip Gatkine",  # on the department page (Jan 2027)
+        "Christopher Gutiérrez",  # on the department page (Jan 2027)
+        "Alvine Kamaha",  # on the department page (Jan 2027)
+        "David Leibrandt",  # on the department page (Jan 2027)
+        "Jason Petta",  # on the department page (Jan 2027)
+        "Derek Schaeffer",  # on the department page (Jan 2027)
+        "Qianhui Shi",  # on the department page (Jan 2027)
+        "Mikhail Solon",  # on the department page (Jan 2027)
+        "Ryan Thorngren",  # on the department page (Jan 2027)
+        "Shenshen Wang",  # on the department page (Jan 2027)
+        "Young Dae Yoon",  # on the department page (Jan 2027)
     ],
 
     "UCLA Chemistry & Biochemistry": [
@@ -394,7 +436,6 @@ UCLA_FACULTY = {
         "William Gelbart",  # physical chemistry
         "Osvaldo Gutierrez",  # computational chemistry
         "Patrick Harran",  # organic synthesis
-        "Wayne Hubbell",  # biophysics
         "Michael Jung",  # organic chemistry
         "Abby Kavner",  # geochemistry
         "Carla Koehler",  # biochemistry
@@ -416,6 +457,21 @@ UCLA_FACULTY = {
         "Justin Caram",  # physical chemistry
         "Jose Rodriguez",  # structural biology
         "Matthew Nava",  # inorganic chemistry
+        "Anastassia N. Alexandrova",  # on the department page (Jan 2027)
+        "Soumitra Athavale",  # on the department page (Jan 2027)
+        "Victoria Barber",  # on the department page (Jan 2027)
+        "David Bensimon",  # on the department page (Jan 2027)
+        "Stuart J. Conway",  # on the department page (Jan 2027)
+        "Thomas Fay",  # on the department page (Jan 2027)
+        "Richard B. Kaner",  # on the department page (Jan 2027)
+        "Kalli Kappel",  # on the department page (Jan 2027)
+        "Michael Lawson",  # on the department page (Jan 2027)
+        "Steffen Lindert",  # on the department page (Jan 2027)
+        "Chong Liu",  # on the department page (Jan 2027)
+        "Prineha Narang",  # on the department page (Jan 2027)
+        "Stefan Petrovic",  # on the department page (Jan 2027)
+        "Danielle L. Schmitt",  # on the department page (Jan 2027)
+        "Paul S. Weiss",  # on the department page (Jan 2027)
     ],
 
     "UCLA Ecology & Evolutionary Biology": [
@@ -443,29 +499,41 @@ UCLA_FACULTY = {
         "Nandita Garud",  # evolutionary genomics
         "Pamela Yeh",  # evolutionary biology, microbiology
         "Felipe Zapata",  # plant systematics, evolution
+        "Stepfanie Aguillon",  # on the department page (Jan 2027)
+        "Jessica Blois",  # on the department page (Jan 2027)
+        "Nancy Chen",  # on the department page (Jan 2027)
+        "Robert Eagle",  # on the department page (Jan 2027)
+        "Mónica Medina",  # on the department page (Jan 2027)
+        "Elsa Ordway",  # on the department page (Jan 2027)
+        "Benjamin Peter",  # on the department page (Jan 2027)
+        "Chuliang Song",  # on the department page (Jan 2027)
     ],
 
     "UCLA Molecular, Cell & Developmental Biology": [
-        "Utpal Banerjee",  # developmental biology, stem cells
         "Jau-Nian Chen",  # cardiovascular development
         "Amander Clark",  # stem cells, reproductive biology
         "Hilary Coller",  # cell cycle, quiescence
         "Arjun Deb",  # cardiac regeneration
-        "Robert Goldberg",  # plant molecular biology
         "Volker Hartenstein",  # developmental neurobiology
-        "Ann Hirsch",  # plant-microbe interactions
         "Steven Jacobsen",  # epigenetics, chromatin
         "Tracy Johnson",  # RNA splicing
         "Jeffrey Long",  # plant development
         "William Lowry",  # stem cells, skin biology
         "Hanna Mikkola",  # hematopoiesis, stem cells
-        "Atsushi Nakano",  # cardiac development
+        "Austin Nakano",  # cardiac development
         "Matteo Pellegrini",  # computational biology, epigenomics
         "Alvaro Sagasti",  # neural development
         "Siobhan Braybrook",  # plant cell biology
         "Andrew Goldstein",  # tissue engineering
         "Jaimie Van Norman",  # plant development
         "Jesse Zamudio",  # developmental biology
+        "Amjad Askary",  # on the department page (Jan 2027)
+        "D'Juan Farmer",  # on the department page (Jan 2027)
+        "Chen Yuan Kam",  # on the department page (Jan 2027)
+        "Thomas Rando",  # on the department page (Jan 2027)
+        "Pavak Shah",  # on the department page (Jan 2027)
+        "Rachel Shahan",  # on the department page (Jan 2027)
+        "Daria Siekhaus",  # on the department page (Jan 2027)
     ],
 
     "UCLA Microbiology, Immunology & Molecular Genetics": [
@@ -497,6 +565,9 @@ UCLA_FACULTY = {
         "Robert Modlin",  # infectious diseases
         "Hung Ton-That",  # bacterial pathogenesis
         "Otto Yang",  # HIV immunology
+        "Hector Aguilar-Carreno",  # on the department page (Jan 2027)
+        "Yvonne Y. Chen",  # on the department page (Jan 2027)
+        "Z. Hong Zhou",  # on the department page (Jan 2027)
     ],
 
     "UCLA Earth, Planetary & Space Sciences": [
@@ -509,18 +580,23 @@ UCLA_FACULTY = {
         "David Jewitt",  # comets, asteroids
         "Carolina Lithgow-Bertelloni",  # geodynamics
         "Amy Mainzer",  # planetary science, asteroids
-        "Craig Manning",  # metamorphic petrology
         "Lingsen Meng",  # seismology
         "Jonathan Mitchell",  # planetary atmospheres
         "Seulgi Moon",  # geomorphology
         "David Paige",  # planetary climate
-        "Gilles Peltzer",  # geodesy
         "Edwin Schauble",  # isotope geochemistry
         "Hilke Schlichting",  # planetary formation
         "Lars Stixrude",  # mineral physics
         "Aradhna Tripati",  # paleoclimatology
         "Marco Velli",  # solar physics
         "Edward Young",  # cosmochemistry
+        "Hao Cao",  # on the department page (Jan 2027)
+        "John He",  # on the department page (Jan 2027)
+        "Stacy Larochelle",  # on the department page (Jan 2027)
+        "Jean-Luc Margot",  # on the department page (Jan 2027)
+        "William Newman",  # on the department page (Jan 2027)
+        "Peng Ni",  # on the department page (Jan 2027)
+        "Tina Treude",  # on the department page (Jan 2027)
     ],
 
     "UCLA Atmospheric & Oceanic Sciences": [
@@ -541,6 +617,11 @@ UCLA_FACULTY = {
         "A. Park Williams",  # climate, drought
         "Daniele Bianchi",  # marine biogeochemistry
         "Robert Eagle",  # paleoclimate
+        "Yue Dong",  # on the department page (Jan 2027)
+        "Karen McKinnon",  # on the department page (Jan 2027)
+        "Jonathan Mitchell",  # on the department page (Jan 2027)
+        "Pablo Saide",  # on the department page (Jan 2027)
+        "Roger Varney",  # on the department page (Jan 2027)
     ],
 
     # ==========================================================================
@@ -562,7 +643,6 @@ UCLA_FACULTY = {
         "Michela Giorcelli",  # economic history, development
         "Martin Hackmann",  # health economics, public economics
         "Jinyong Hahn",  # econometrics
-        "Gary Hansen",  # macroeconomics
         "Hugo Hopenhayn",  # macroeconomics, economic theory
         "Zhipeng Liao",  # econometrics
         "Adriana Lleras-Muney",  # health economics, economic history
@@ -583,6 +663,15 @@ UCLA_FACULTY = {
         "Jonathan Vogel",  # international trade
         "Till Von Wachter",  # labor economics, public policy
         "Pierre-Olivier Weill",  # macroeconomics, finance
+        "Alexander Bloedel",  # on the department page (Jan 2027)
+        "Daniel Clark",  # on the department page (Jan 2027)
+        "Levi Crews",  # on the department page (Jan 2027)
+        "Felipe Goncalves",  # on the department page (Jan 2027)
+        "Joao Guerreiro",  # on the department page (Jan 2027)
+        "Daniel Haanwinckel",  # on the department page (Jan 2027)
+        "Patrick Kennedy",  # on the department page (Jan 2027)
+        "Filip Obradovic",  # on the department page (Jan 2027)
+        "Will Rafey",  # on the department page (Jan 2027)
     ],
 
     "UCLA Political Science": [
@@ -602,12 +691,28 @@ UCLA_FACULTY = {
         "Margaret Peters",  # international political economy, migration
         "Daniel Posner",  # comparative institutional analysis, African politics
         "Giulia Sissa",  # ancient political philosophy
-        "Arthur Stein",  # conflict and cooperation, international relations
         "Chris Tausanovitch",  # legislative behavior, public opinion
         "Michael Thies",  # Asian politics, Japanese politics
         "Daniel Treisman",  # Russian and post-Soviet politics
         "Lynn Vavreck",  # campaigns, public opinion, elections
         "Dov Waxman",  # Middle East politics
+        "Chad Hazlett",  # on the department page (Jan 2027)
+        "Jonathan Homola",  # on the department page (Jan 2027)
+        "Connor Huff",  # on the department page (Jan 2027)
+        "Scott C. James",  # on the department page (Jan 2027)
+        "Susanne Lohmann",  # on the department page (Jan 2027)
+        "Natalie Masuoka",  # on the department page (Jan 2027)
+        "Eric Min",  # on the department page (Jan 2027)
+        "Salma Mousa",  # on the department page (Jan 2027)
+        "Tejas Parasher",  # on the department page (Jan 2027)
+        "Julia Payson",  # on the department page (Jan 2027)
+        "Efrén Pérez",  # on the department page (Jan 2027)
+        "Natasha Piano",  # on the department page (Jan 2027)
+        "Michael Ross",  # on the department page (Jan 2027)
+        "Daniel Thompson",  # on the department page (Jan 2027)
+        "Michelle Torres",  # on the department page (Jan 2027)
+        "Cesar Vargas Nunez",  # on the department page (Jan 2027)
+        "Luwei Ying",  # on the department page (Jan 2027)
     ],
 
     "UCLA Psychology": [
@@ -624,7 +729,6 @@ UCLA_FACULTY = {
         "Ladan Shams",  # multisensory perception
         "Kate Wassum",  # motivation, reward, addiction
         "Carrie Bearden",  # developmental psychopathology, psychosis
-        "Jan Blacher",  # developmental disabilities, autism
         "Julienne Bower",  # psychoneuroimmunology, cancer survivorship
         "Thomas Bradbury",  # marriage and family, close relationships
         "Michelle Craske",  # anxiety disorders, depression, fear
@@ -633,9 +737,6 @@ UCLA_FACULTY = {
         "David Miklowitz",  # bipolar disorder, family interventions
         "Keith Nuechterlein",  # schizophrenia, psychosis
         "Lara Ray",  # alcohol use disorder, addiction
-        "Annette Stanton",  # health psychology, cancer, coping
-        "Elizabeth Bjork",  # human learning and memory
-        "Robert Bjork",  # human learning and memory
         "Alan Castel",  # memory, aging, metacognition
         "Patricia Cheng",  # causal reasoning, learning
         "Craig Fox",  # judgment and decision making
@@ -644,18 +745,12 @@ UCLA_FACULTY = {
         "Hongjing Lu",  # vision, learning, computational modeling
         "Martin Monti",  # consciousness, reasoning, neuroimaging
         "Adriana Galvan",  # adolescent brain development
-        "Scott Johnson",  # infant perceptual development
-        "Jaana Juvonen",  # peer relationships, bullying
         "Jennifer Silvers",  # emotion regulation, adolescence
         "Catherine Sandhofer",  # cognitive development, language
         "Michael Irwin",  # psychoneuroimmunology, sleep
-        "Christine Dunkel Schetter",  # stress, pregnancy, health
-        "Shelley Taylor",  # health psychology, stress and coping
         "Janet Tomiyama",  # eating, weight stigma, stress
-        "Peter Bentler",  # structural equation modeling
         "Li Cai",  # psychometrics, item response theory
         "Craig Enders",  # missing data, multilevel modeling
-        "Steven Reise",  # psychometrics, measurement
         "Andrew Fuligni",  # adolescent development, family
         "Matthew Lieberman",  # social cognitive neuroscience
         "Naomi Eisenberger",  # social pain, rejection
@@ -664,6 +759,39 @@ UCLA_FACULTY = {
         "Hal Hershfield",  # future self, decision making
         "Kerri Johnson",  # social perception, body perception
         "Benjamin Karney",  # marriage, close relationships
+        "Howard S. Adelman",  # on the department page (Jan 2027)
+        "Amanda Kay Montoya",  # on the department page (Jan 2027)
+        "Ajay Satpute",  # on the department page (Jan 2027)
+        "Alicia Izquierdo",  # on the department page (Jan 2027)
+        "Bridget Callaghan",  # on the department page (Jan 2027)
+        "Denise A. Chavira",  # on the department page (Jan 2027)
+        "Bruce Chorpita",  # on the department page (Jan 2027)
+        "David Clewett",  # on the department page (Jan 2027)
+        "Carolyn Parkinson",  # on the department page (Jan 2027)
+        "Falk Lieder",  # on the department page (Jan 2027)
+        "Han Du",  # on the department page (Jan 2027)
+        "Yuen J. Huo",  # on the department page (Jan 2027)
+        "Idan Blank",  # on the department page (Jan 2027)
+        "Jaime Castrellon",  # on the department page (Jan 2027)
+        "Jennifer Sumner",  # on the department page (Jan 2027)
+        "Jaimie Arona Krems",  # on the department page (Jan 2027)
+        "Jin Wang",  # on the department page (Jan 2027)
+        "Katherine H. Karlsgodt",  # on the department page (Jan 2027)
+        "Ian Krajbich",  # on the department page (Jan 2027)
+        "Lauren C. Ng",  # on the department page (Jan 2027)
+        "Vickie M. Mays",  # on the department page (Jan 2027)
+        "Maureen Ritchey",  # on the department page (Jan 2027)
+        "Theodore Robles",  # on the department page (Jan 2027)
+        "Shulamite Green",  # on the department page (Jan 2027)
+        "Patricia M. Greenfield",  # on the department page (Jan 2027)
+        "Steve Stroessner",  # on the department page (Jan 2027)
+        "Tiffany Ho",  # on the department page (Jan 2027)
+        "Anne Warlaumont",  # on the department page (Jan 2027)
+        "Andrew Wikenheiser",  # on the department page (Jan 2027)
+        "Yi Feng",  # on the department page (Jan 2027)
+        "Cindy Yee-Bradbury",  # on the department page (Jan 2027)
+        "Zili Liu",  # on the department page (Jan 2027)
+        "Patrick Wilson",  # on the department page (Jan 2027)
     ],
 
     "UCLA Sociology": [
@@ -697,6 +825,13 @@ UCLA_FACULTY = {
         "Roger Waldinger",  # international migration, race/ethnicity
         "Edward Walker",  # political sociology, social movements
         "Min Zhou",  # migration, race/ethnicity, Asian America
+        "César J. Ayala",  # on the department page (Jan 2027)
+        "Jessica L. Collett",  # on the department page (Jan 2027)
+        "Faith M. Deckard",  # on the department page (Jan 2027)
+        "Ian Lundberg",  # on the department page (Jan 2027)
+        "Giovanni Rossi",  # on the department page (Jan 2027)
+        "Andrés Villarreal",  # on the department page (Jan 2027)
+        "Wei-hsin Yu",  # on the department page (Jan 2027)
     ],
 
     "UCLA Anthropology": [
@@ -713,7 +848,6 @@ UCLA_FACULTY = {
         "Daniel Fessler",  # biological anthropology, evolutionary psychology
         "Alan Fiske",  # psychological anthropology, social relationships
         "Molly Fox",  # biological anthropology, reproductive health
-        "Linda Garro",  # medical anthropology, healthcare
         "Akhil Gupta",  # sociocultural anthropology, development
         "Douglas Hollan",  # psychological anthropology, ethnopsychology
         "Paul Kroskrity",  # linguistic anthropology, language and culture
@@ -733,6 +867,14 @@ UCLA_FACULTY = {
         "Yunxiang Yan",  # sociocultural anthropology, social change
         "Philippe Bourgois",  # medical anthropology, violence
         "Christopher Kelty",  # science and technology studies
+        "S. Can Açıksöz",  # on the department page (Jan 2027)
+        "Justin P. Dunnavant",  # on the department page (Jan 2027)
+        "Laurie Kain Hart",  # on the department page (Jan 2027)
+        "Koji Lau-Ozawa",  # on the department page (Jan 2027)
+        "Zion Ariana Mengesha",  # on the department page (Jan 2027)
+        "Caitlin R. O'Grady",  # on the department page (Jan 2027)
+        "Sean Prall",  # on the department page (Jan 2027)
+        "Karl Swinehart",  # on the department page (Jan 2027)
     ],
 
     "UCLA Geography": [
@@ -747,7 +889,19 @@ UCLA_FACULTY = {
         "Michael Shin",  # historical geography, Korea
         "Michael Storper",  # economic geography, cities
         "Kelly Turner",  # urban geography, sustainability
-        "Jared Diamond",  # biogeography, human evolution
+        "Gawain Antell",  # on the department page (Jan 2027)
+        "Stephen Bell",  # on the department page (Jan 2027)
+        "Lieba Faier",  # on the department page (Jan 2027)
+        "Jamie Goodwin-White",  # on the department page (Jan 2027)
+        "Kaily Heitz",  # on the department page (Jan 2027)
+        "Juan Herrera",  # on the department page (Jan 2027)
+        "Kelly Kay",  # on the department page (Jan 2027)
+        "Yue Li",  # on the department page (Jan 2027)
+        "Yanlan Liu",  # on the department page (Jan 2027)
+        "Glen MacDonald",  # on the department page (Jan 2027)
+        "Adam Moore",  # on the department page (Jan 2027)
+        "Shaina Potts",  # on the department page (Jan 2027)
+        "Park Williams",  # on the department page (Jan 2027)
     ],
 
     "UCLA Linguistics": [
@@ -768,6 +922,8 @@ UCLA_FACULTY = {
         "Harold Torrence",  # syntax, African and Native American languages
         "Michelle Yuan",  # syntax, morphosyntax
         "Kie Zuraw",  # phonology, Austronesian languages
+        "Jack Duff",  # on the department page (Jan 2027)
+        "Benjamin Eischens",  # on the department page (Jan 2027)
     ],
 
     "UCLA Communication": [
@@ -776,6 +932,15 @@ UCLA_FACULTY = {
         "Stuart Soroka",  # political communication
         "PJ Lamberson",  # social networks, mathematical modeling
         "Homa Hosseinmardi",  # computational communication, social media
+        "Rick Dale",  # on the department page (Jan 2027)
+        "Rachit Dubey",  # on the department page (Jan 2027)
+        "Tao Gao",  # on the department page (Jan 2027)
+        "Martie Haselton",  # on the department page (Jan 2027)
+        "Kerri Johnson",  # on the department page (Jan 2027)
+        "Georgia Kernell",  # on the department page (Jan 2027)
+        "Elisa Kreiss",  # on the department page (Jan 2027)
+        "Steve Stroessner",  # on the department page (Jan 2027)
+        "Anne Warlaumont",  # on the department page (Jan 2027)
     ],
 
     # ==========================================================================
@@ -787,7 +952,6 @@ UCLA_FACULTY = {
         "Tyler Burge",  # Language and Logic, Mind, Epistemology
         "Adam Crager",  # Ancient Greek Philosophy, Metaphysics
         "Sam Cumming",  # Philosophy of Language, Semantics
-        "Daniela Dover",  # Ethics, Social and Political Philosophy
         "Gabriel Greenberg",  # Language, Mind, Depiction
         "Mark Greenberg",  # Mind, Language, Law, Meta-Ethics
         "Barbara Herman",  # Moral Philosophy, Kant's Ethics
@@ -802,6 +966,8 @@ UCLA_FACULTY = {
         "Seana Shiffrin",  # Moral, Political, Law
         "Sean Walsh",  # Philosophy of logic, Mathematics
         "Vida Yao",  # Ethics and moral psychology
+        "David Blank",  # on the department page (Jan 2027)
+        "Paul Taylor",  # on the department page (Jan 2027)
     ],
 
     "UCLA History": [
@@ -831,6 +997,31 @@ UCLA_FACULTY = {
         "Brenda Stevenson",  # U.S., African American history
         "Sanjay Subrahmanyam",  # South Asian, European, world history
         "Kevin Terraciano",  # Colonial Latin America, Mesoamerica
+        "Stella Ghervas",  # on the department page (Jan 2027)
+        "William Marotti",  # on the department page (Jan 2027)
+        "Valerie J. Matsumoto",  # on the department page (Jan 2027)
+        "Kyle T. Mays",  # on the department page (Jan 2027)
+        "H. Glenn Penny",  # on the department page (Jan 2027)
+        "David D. Phillips",  # on the department page (Jan 2027)
+        "Alexandra Minna Stern",  # on the department page (Jan 2027)
+        "William R. Summerhill",  # on the department page (Jan 2027)
+        "Stefania Tutino",  # on the department page (Jan 2027)
+        "Scot D. Brown",  # on the department page (Jan 2027)
+        "Peter J. Hudson",  # on the department page (Jan 2027)
+        "Choon Hwee Koh",  # on the department page (Jan 2027)
+        "Muriel C. McClendon",  # on the department page (Jan 2027)
+        "Minayo A. Nasiali",  # on the department page (Jan 2027)
+        "Elizabeth O'Brien",  # on the department page (Jan 2027)
+        "Fernando Pérez-Montesinos",  # on the department page (Jan 2027)
+        "Peter J. Stacey",  # on the department page (Jan 2027)
+        "Sharon J. Traweek",  # on the department page (Jan 2027)
+        "Bharat J. Venkat",  # on the department page (Jan 2027)
+        "Craig B. Yirush",  # on the department page (Jan 2027)
+        "Meng Zhang",  # on the department page (Jan 2027)
+        "Miloš Jovanović",  # on the department page (Jan 2027)
+        "Kevin Y. Kim",  # on the department page (Jan 2027)
+        "Vivien Tejada",  # on the department page (Jan 2027)
+        "Hollian Wint",  # on the department page (Jan 2027)
     ],
 
     "UCLA English": [
@@ -845,7 +1036,6 @@ UCLA_FACULTY = {
         "Barbara Fuchs",  # Early Modern Literature
         "Yogita Goyal",  # African Literature, Postcolonial Studies
         "Jonathan H. Grossman",  # Victorian Literature
-        "N. Katherine Hayles",  # Literature and Science
         "Ursula K. Heise",  # Environmental humanities
         "Mitchum Huehls",  # Contemporary Literature
         "Eric Jager",  # Medieval Literature
@@ -854,28 +1044,61 @@ UCLA_FACULTY = {
         "Christopher Looby",  # American Literature
         "Saree Makdisi",  # Romantic Literature, Postcolonial Studies
         "Claire McEachern",  # Renaissance Literature
-        "Anne K. Mellor",  # Romantic Literature
         "Harryette R. Mullen",  # Poetry, African American Literature
         "Anahid Nersessian",  # Romantic Literature
         "Rafael Perez-Torres",  # Chicano Literature
         "Michael Rothberg",  # Holocaust Studies, Memory Studies
-        "Mark I. Seltzer",  # American Literature, Critical Theory
         "Mona Simpson",  # Creative Writing, Fiction
         "Justin Torres",  # Creative Writing, Fiction
         "Robert N. Watson",  # Shakespeare, Renaissance Literature
+        "Blake Allmendinger",  # on the department page (Jan 2027)
+        "Michael J. Colacurcio",  # on the department page (Jan 2027)
+        "Arthur L. Little, Jr.",  # on the department page (Jan 2027)
+        "Marissa K. López",  # on the department page (Jan 2027)
+        "Uri G. McMillan",  # on the department page (Jan 2027)
+        "Brian K. Stefans",  # on the department page (Jan 2027)
+        "Alexandra Minna Stern",  # on the department page (Jan 2027)
+        "Michael C. Cohen",  # on the department page (Jan 2027)
+        "Louise E. Hornby",  # on the department page (Jan 2027)
+        "Carrie L. Hyde",  # on the department page (Jan 2027)
+        "Sarah T. Kareem",  # on the department page (Jan 2027)
+        "David J. Russell",  # on the department page (Jan 2027)
+        "Cristobal S. Silva",  # on the department page (Jan 2027)
+        "Daniel S. Snelson",  # on the department page (Jan 2027)
+        "Caroline A. Streeter",  # on the department page (Jan 2027)
+        "Arvind Thomas",  # on the department page (Jan 2027)
+        "Erica M. Weaver",  # on the department page (Jan 2027)
+        "Aditya M. Bahl",  # on the department page (Jan 2027)
+        "Rebecca E. Foote",  # on the department page (Jan 2027)
+        "Summer Kim Lee",  # on the department page (Jan 2027)
+        "Alexander M. Mazzaferro",  # on the department page (Jan 2027)
+        "Ho'esta Mo'e'hahne",  # on the department page (Jan 2027)
+        "Aliya Ram",  # on the department page (Jan 2027)
+        "Cass Turner",  # on the department page (Jan 2027)
+        "Xuan Juliana Wang",  # on the department page (Jan 2027)
     ],
 
     "UCLA Comparative Literature": [
-        "Massimo Ciavolella",  # Italian Renaissance Studies
         "Nouri Gana",  # Comparative Literature
-        "Efrain Kristal",  # Comparative Literature, Spanish
         "David W. MacFadyen",  # Comparative Literature, Slavic Studies
         "Anjali Prabhu",  # Comparative Literature, French
         "Todd S. Presner",  # Yiddish Studies, Digital Humanities
         "David C. Schaberg",  # Chinese Literature
-        "Jennifer A. Sharpe",  # Comparative Literature, Postcolonial
         "Shu-mei Shih",  # Comparative Literature, Asian Studies
         "Zrinka Stahuljak",  # Medieval Literature, French
+        "Whitney Arnold",  # on the department page (Jan 2027)
+        "Ali Behdad",  # on the department page (Jan 2027)
+        "Stephanie Bosch Santana",  # on the department page (Jan 2027)
+        "Lilya Kaganovsky",  # on the department page (Jan 2027)
+        "Allison Kanner-Botan",  # on the department page (Jan 2027)
+        "Eleanor Kaufman",  # on the department page (Jan 2027)
+        "Kathleen L. Komar",  # on the department page (Jan 2027)
+        "Tamara Levitz",  # on the department page (Jan 2027)
+        "Saree Makdisi",  # on the department page (Jan 2027)
+        "Nancy Alicia Martinez",  # on the department page (Jan 2027)
+        "Michael Rothberg",  # on the department page (Jan 2027)
+        "Ana Ugarte Fernández",  # on the department page (Jan 2027)
+        "Yasemin Yildiz",  # on the department page (Jan 2027)
     ],
 
     "UCLA Art History": [
@@ -890,6 +1113,12 @@ UCLA_FACULTY = {
         "Stella Nair",  # Indigenous Arts of the Americas
         "Lothar von Falkenhausen",  # Chinese Art and Archaeology
         "Bronwen Wilson",  # Renaissance and Early Modern Art
+        "Kency Cornejo",  # on the department page (Jan 2027)
+        "Zirwat Chowdhury",  # on the department page (Jan 2027)
+        "Seunghye Lee",  # on the department page (Jan 2027)
+        "Thiago Sevilhano Puglieri",  # on the department page (Jan 2027)
+        "David H. Schneller",  # on the department page (Jan 2027)
+        "Glenn Wharton",  # on the department page (Jan 2027)
     ],
 
     "UCLA Musicology": [
@@ -900,6 +1129,14 @@ UCLA_FACULTY = {
         "Raymond L. Knapp",  # Musicology, American Musical Theater
         "Tamara J.M. Levitz",  # Musicology, 20th-century Music
         "Timothy D. Taylor",  # Ethnomusicology, Popular Music
+        "Michael B. Beckerman",  # on the department page (Jan 2027)
+        "Cesar Favila",  # on the department page (Jan 2027)
+        "Thomas Hodgson",  # on the department page (Jan 2027)
+        "Jenny Olivia Johnson",  # on the department page (Jan 2027)
+        "David MacFadyen",  # on the department page (Jan 2027)
+        "Catherine Provenzano",  # on the department page (Jan 2027)
+        "Jessica Schwartz",  # on the department page (Jan 2027)
+        "Elizabeth Randell Upton",  # on the department page (Jan 2027)
     ],
 
     "UCLA Information Studies": [
@@ -911,6 +1148,15 @@ UCLA_FACULTY = {
         "Sarah T. Roberts",  # Content Moderation, Digital Labor
         "Ramesh Srinivasan",  # Digital Cultures, Indigenous Knowledge
         "Miriam Posner",  # Digital Humanities
+        "Louis M. Gomez",  # on the department page (Jan 2027)
+        "Gregory H. Leazer",  # on the department page (Jan 2027)
+        "Robert D. Montoya",  # on the department page (Jan 2027)
+        "Tonia N. Sutherland",  # on the department page (Jan 2027)
+        "Shawn G. VanCour",  # on the department page (Jan 2027)
+        "Melissa Villa Nicholas",  # on the department page (Jan 2027)
+        "Cindy Anh Nguyen",  # on the department page (Jan 2027)
+        "Noopur A. Raval",  # on the department page (Jan 2027)
+        "Thuy Vo Dang",  # on the department page (Jan 2027)
     ],
 
     "UCLA Public Policy (Luskin)": [
@@ -936,6 +1182,864 @@ UCLA_FACULTY = {
         "Brian D. Taylor",  # Urban Planning, Transportation Studies
         "Arturo Vargas Bustamante",  # Health Policy and Management
         "Wesley Yin",  # Management
+        "Jasmine D. Hill",  # on the department page (Jan 2027)
+        "Carlo Medici",  # on the department page (Jan 2027)
+        "Isaac M. Opper",  # on the department page (Jan 2027)
+        "Emily K. Weisburst",  # on the department page (Jan 2027)
+        "Zachary C. Steinert-Threlkeld",  # on the department page (Jan 2027)
+        "J. Christopher Zepeda-Millán",  # on the department page (Jan 2027)
+        "Meredith Phillips",  # on the department page (Jan 2027)
+    ],
+
+    # =============================================================================
+    # MORE DEPARTMENTS (Jan 2027, from department pages and the UC catalogs)
+    # =============================================================================
+
+    "UCLA African American Studies": [
+        "Shamara Alhassan",
+        "Walter Allen",
+        "Bryonn Bain",
+        "Adam Bradley",
+        "Scot Brown",
+        "Justin Dunnavant",
+        "Ugo Edu",
+        "Lorrie Frasure",
+        "Yogita Goyal",
+        "Cheryl I. Harris",
+        "Kelly Lytle Hernández",
+        "Tyrone C. Howard",
+        "Darnell Hunt",
+        "Marcus Anthony Hunter",
+        "Ralina Joseph",
+        "Terence Keel",
+        "Cheryl L. Keyes",
+        "Kyle T. Mays",
+        "Uri McMillan",
+        "Alesia Montgomery",
+        "Safiya Umoja Noble",
+        "Sobukwe Odinga",
+        "Keston Perry",
+        "Brenda E. Stevenson",
+        "Caroline Streeter",
+        "Dominic Taylor",
+        "Sherod Thaxton",
+        "Courtney Thomas Tobin",
+    ],
+
+    "UCLA American Indian Studies": [
+        "Theresa Ambo",
+        "Nikki Barry",
+        "Tria Blu Wakpa",
+        "Jessica Cattelino",
+        "Erin Debenport",
+        "Vicente Diaz",
+        "Ray Huaute",
+        "Paul Kroskrity",
+        "Benjamin Madley",
+        "Ananda Marin",
+        "Teresa McCarty",
+        "Nancy Marie Mithlo",
+        "Angela R. Riley",
+        "Desi Small-Rodriguez",
+        "Shannon Speed",
+        "Christine Taitano Delisle",
+        "Lauren Van Schilfgaarde",
+    ],
+
+    "UCLA Anderson School of Management": [
+        "Reza H. Ahmadi",
+        "John W. Asker",
+        "Corinne B. Bendersky",
+        "Daniel J. Benjamin",
+        "Antonio E. Bernardo",
+        "Felipe Caro",
+        "Eugene M. Caruso",
+        "M. Keith Chen",
+        "Mikhail Chernov",
+        "Charles J. Corbett",
+        "Dana Cuff",
+        "Magali A. Delmas",
+        "Sanford E. DeVoe",
+        "Aimee L. Drolet Rossi",
+        "Sebastian Edwards",
+        "Andrea L. Eisfeldt",
+        "Craig R. Fox",
+        "Henry L. Friedman",
+        "Stuart A. Gabriel",
+        "Mark J. Garmaise",
+        "Paola Giuliano",
+        "Noah J. Goldstein",
+        "Carla Hayn",
+        "Hal E. Hershfield",
+        "Catherine M. Holmes",
+        "Gareth James",
+        "Lars A. Lochstoer",
+        "Elisa F. Long",
+        "Francis A. Longstaff",
+        "Tyler S. Muir",
+        "Stavros Panageas",
+        "Ricardo N. Perez Truglia",
+        "Kumar Rajaram",
+        "Mariko Sakakibara",
+        "Rakesh K. Sarin",
+        "Margaret J. Shih",
+        "Sanjay Sood",
+        "Olav J. Sorenson",
+        "Stephen A. Spiller",
+        "Avanidhar Subrahmanyam",
+        "Siew Hong Teoh",
+        "Miguel M. Unzueta",
+        "John D. Villasenor",
+        "Nico Voigtländer",
+        "Romain T. Wacziarg",
+        "Ivo I. Welch",
+        "Wesley E. Yin",
+        "Robert Zeithammer",
+        "Anand V. Bodapati",
+        "Fernanda Bravo",
+        "Hengchen Dai",
+        "Jana Gallus",
+        "Valentin P. Haddad",
+        "Kareem F. Haggag",
+        "Barney P. Hartman-Glaser",
+        "Bernard Herskovic",
+        "Brett W. Hollenbeck",
+        "Elisabeth Honka",
+        "Ian I. Larkin",
+        "Beatrice Michaeli",
+        "Velibor V. Mišic",
+        "Auyon A. Siddiq",
+        "Melanie S. Wasserman",
+        "Jennifer A. Whitson",
+        "Shi Zhang",
+        "Francisco J. Castro",
+        "Hanne K. Collins",
+        "Johannes Eichstaedt",
+        "Ashvin D. Gandhi",
+        "Joyce C. He",
+        "Erica Xuewei Jiang",
+        "Harriet Jeon",
+        "Jennifer L. Kao",
+        "Mark P. Kim",
+        "Shohini Kundu",
+        "H. Tai Lam",
+        "Alicea Lieberman",
+        "M. Kathleen Ngangoué",
+        "Christopher W. Poliquin",
+        "Scott R. Rodilitz",
+        "Gregor Schubert",
+        "Franklin P. Shaddy",
+        "Terrence Shi",
+        "Clémence Tricaud",
+        "Brian N. Wheaton",
+        "Jane Y. Wu",
+        "Sherry Jueyu Wu",
+        "Yihao Yuan",
+        "Jinyuan Zhang",
+    ],
+
+    "UCLA Architecture and Urban Design": [
+        "Hitoshi Abe",
+        "Dana Cuff",
+        "Neil M. Denari",
+        "Georgina Huljich",
+        "Greg S. Lynn",
+        "Heather L. Roberge",
+        "A. Kutan Ayata",
+        "Salmaan Craig",
+        "Mariana Ibañez",
+        "Ayala Levin",
+        "Michael Osman",
+        "Jason K. Payne",
+        "Cristóbal Amunátegui",
+        "Miroslava Brooks",
+        "Samaa Elimam",
+    ],
+
+    "UCLA Art": [
+        "Andrea Fraser",
+        "Rodney T. McMillian",
+        "Rebecca J. Morris",
+        "Hirsch Perlman",
+        "Anna M. Sew Hoy",
+        "Cauleen Smith",
+        "Vishal Jugdeo",
+        "Tarrah Krajnak",
+        "Candice C. Lin",
+        "Rodrigo A. Valenzuela",
+        "Cosmo D. Whyte",
+        "Molly Zuckerman-Hartung",
+        "Gelare Khoshgozaran",
+        "Troy Michie",
+    ],
+
+    "UCLA Asian American Studies": [
+        "Victor Bascara",
+        "Lucy Mae San Pablo Burns",
+        "Keith L. Camacho",
+        "Jolie Chea",
+        "Jennifer Chun",
+        "Evyn Lê Espiritu Gandhi",
+        "Grace Kyungwon Hong",
+        "Nour Joudah",
+        "Purnima Mankekar",
+        "Natalie Masuoka",
+        "Valerie Matsumoto",
+        "Sean Metzger",
+        "Kyeyoung Park",
+        "Loubna Qutami",
+        "Cindy Sangalang",
+        "Renee Tajima-Peña",
+        "Karen Umemoto",
+        "Lisa Uperesa",
+        "Lee Ann S. Wang",
+        "David K. Yoo",
+        "Min Zhou",
+    ],
+
+    "UCLA Asian Languages & Cultures": [
+        "Michael S. Berry",
+        "Torquil Duthie",
+        "George E. Dutton",
+        "Michael D. Emmerich",
+        "Christopher P. Hanscom",
+        "Stephanie W. Jamison",
+        "Suk-Young Kim",
+        "Namhee Lee",
+        "Seiji M. Lippit",
+        "David C. Schaberg",
+        "Shu-mei Shih",
+        "Hongyin Tao",
+        "Stephanie Balkwill",
+        "Michiko Kaneyasu",
+        "Min Li",
+        "Sung-Deuk Oak",
+        "Oona Paredes",
+        "Satoko Shimazaki",
+        "Sixiang Wang",
+        "Yinghui Wu",
+        "Huijun Mai",
+        "Thu-Huong Nguyen-Vo",
+    ],
+
+    "UCLA Chicana/o and Central American Studies": [
+        "Leisy J. Abrego",
+        "Karina Alma",
+        "Eric Avila",
+        "Matt A. Barreto",
+        "Maylei Blackwell",
+        "Floridalma Boj Lopez",
+        "Héctor Calderón",
+        "Genevieve Carpio",
+        "Laura Chávez-Moreno",
+        "Kency Cornejo",
+        "Jason De León",
+        "Yessica Garcia Hernandez",
+        "Alicia Gaspar de Alba",
+        "Raúl Hinojosa-Ojeda",
+        "Robert Chao Romero",
+        "Veronica Terriquez",
+        "Abel Valenzuela Jr.",
+        "Chris Zepeda-Millán",
+    ],
+
+    "UCLA Classics": [
+        "David L. Blank",
+        "Francesca K. Martelli",
+        "Kathryn A. Morgan",
+        "John K. Papadopoulos",
+        "Alex C. Purves",
+        "Giulia Sissa",
+        "Hannah Čulík-Baird",
+        "Dieter Gunkel",
+        "Chris J. Johanson",
+        "N. Bryant Kirkland",
+        "Sarah E. Beckmann",
+        "Ella H. Haselswerdt",
+        "Kelly Nguyen",
+        "Lydia M. Spielberg",
+        "Adriana M. Vazquez",
+    ],
+
+    "UCLA Community Health Sciences": [
+        "Hiram Beltrán-Sánchez",
+        "Kayla De La Haye",
+        "Gilbert C. Gee",
+        "Jessica D. Gipson",
+        "Alma D. Guerrero",
+        "Randall S. Kuhn",
+        "James A. Macinko",
+        "May Sudhinaraset",
+        "Ondine S. von Ehrenstein",
+        "Lindsay F. Wiley",
+        "Dana R. Garfin",
+        "Bo-Kyung E. Kim",
+        "Philip M. Massey",
+        "Whitney N. Pirtle",
+        "Courtney S. Thomas Tobin",
+        "Jennifer A. Wagman",
+    ],
+
+    "UCLA Design Media Arts": [
+        "Steven F. Anderson",
+        "Erkki I. Huhtamo",
+        "Peter B. Lunenfeld",
+        "Lauren L. McCarthy",
+        "Rebeca Méndez",
+        "Casey E.B. Reas",
+        "Ramesh Srinivasan",
+        "Eddo I. Stern",
+        "Victoria Vesna",
+        "Chandler B. McWilliams",
+        "Mindy Seu",
+        "Jenna B. Caravello",
+        "Romi Morrison",
+        "Daniel S. Snelson",
+    ],
+
+    "UCLA Education": [
+        "H. Samy Alim",
+        "Walter R. Allen",
+        "Ron Avi Astor",
+        "Alison L. Bailey",
+        "Li Cai",
+        "Mitchell J. Chang",
+        "Christina A. Christie",
+        "Eddie R. Cole",
+        "Robert Cooper",
+        "Richard Desjardins",
+        "Nicole Else-Quest",
+        "Megan L. Franke",
+        "Inmaculada M. García-Sánchez",
+        "Louis M. Gomez",
+        "Tyrone C. Howard",
+        "Sylvia Hurtado",
+        "Minjeong Jeon",
+        "Connie L. Kasari",
+        "José-Felipe Martinez",
+        "Teresa L. McCarty",
+        "Rashmita S. Mistry",
+        "Safiya U. Noble",
+        "Edith S. Mukudi Omwami",
+        "Lori D. Patton Davis",
+        "Cecilia Rios-Aguilar",
+        "John S. Rogers",
+        "Lucrecia Santibañez",
+        "Linda J. Sax",
+        "Daniel G. Solórzano Jr.",
+        "Ramesh Srinivasan",
+        "Robert T. Teranishi",
+        "Carlos A. Torres",
+        "Jeffrey J. Wood",
+        "Laura Wray-Lake",
+        "Theresa J. Ambo",
+        "M. Kevin Eagan Jr.",
+        "David G. García",
+        "Jennie K. Grammer",
+        "Jessica C. Harris",
+        "Ozan Jaquette",
+        "Ananda M. Marin",
+        "Anna J. Markowitz",
+        "Nicole Mirra",
+        "Mike Hoa Nguyen",
+        "Erin Sanders O’Leary",
+        "Federica Raia",
+        "Cinthya Salazar",
+        "Nicole B. Barry",
+        "Susan Bush-Mecenas",
+        "Laura C. Chávez-Moreno",
+        "Christopher C. Jadallah",
+        "Julissa O. Muñiz",
+        "Jordan Rickles",
+        "Jin Wang",
+    ],
+
+    "UCLA Environmental Health Sciences": [
+        "Patrick Allard",
+        "Jesus A. Araujo",
+        "Alan I. Barreca",
+        "Michael L. Jerrett",
+        "Rachael M. Jones",
+        "Jian Li",
+        "Timothy Malloy",
+        "Shane S. Que Hee",
+        "Beate R. Ritz",
+        "Wendie A. Robbins",
+        "Irwin H. Suffet",
+        "Yifang Zhu",
+        "Lara J. Cushing",
+        "Miriam E. Marlier",
+        "Kirsten Schwarz",
+        "Candace Su-Jung Tsai",
+        "Feng Gao",
+        "Yoshira O. Van Horne",
+    ],
+
+    "UCLA Epidemiology": [
+        "Onyebuchi A. Arah",
+        "Timothy F. Brewer",
+        "Liwei Chen",
+        "Susan D. Cochran",
+        "Anne L. Coleman",
+        "Pamina M. Gorbach",
+        "Nina T. Harawa",
+        "Mia Hashibe",
+        "S. Jody Heymann",
+        "Jian Li",
+        "Matthew J. Mimiaga",
+        "Jian Yu Rao",
+        "Anne W. Rimoin",
+        "Beate R. Ritz",
+        "Teresa E. Seeman",
+        "Ondine S. von Ehrenstein",
+        "Zuo-Feng Zhang",
+        "Alison Gemmill",
+        "Su Yon Jung",
+        "Elizabeth Rose Mayeda",
+        "Roch A. Nianogo",
+        "Akihiro Nishi",
+        "Marissa J. Seamans",
+    ],
+
+    "UCLA Ethnomusicology": [
+        "Cheryl L. Keyes",
+        "Mark L. Kligman",
+        "Steven J. Loza",
+        "Anna F. Morcom",
+        "Helen M. Rees",
+        "Timothy D. Taylor",
+        "Münir Beken",
+        "Dexter Story",
+    ],
+
+    "UCLA European Languages & Transcultural Studies": [
+        "Lia N. Brozgal",
+        "Maria T. de Zubiaurre",
+        "Thomas J. Harrison",
+        "Eleanor K. Kaufman",
+        "David D. Kim",
+        "Alain M. Mabanckou",
+        "Roberta Morosini",
+        "Laure Murat",
+        "Todd S. Presner",
+        "Robert A. Rushing",
+        "Zrinka Stahuljak",
+        "Dominic R. Thomas",
+        "Vetri Nathan",
+        "Yasemin Yildiz",
+        "Raphaëlle J. Burns",
+        "Kalani B. Michell",
+    ],
+
+    "UCLA Film, Television and Digital Media": [
+        "Steven F. Anderson",
+        "Michael S. Berry",
+        "Juan Pablo González",
+        "Kristy M. Guevara-Flanagan",
+        "Lianne Halfon",
+        "George J. Huang",
+        "Erkki I. Huhtamo",
+        "Lilya Kaganovsky",
+        "Gina Kim",
+        "Deborah Nadoolman Landis",
+        "Purnima Mankekar",
+        "Denise R. Mann",
+        "William C. McDonald",
+        "Sean A. Metzger",
+        "Phyllis A. Nagy",
+        "Chon A. Noriega",
+        "Kriss S. Ravetto-Biagioli",
+        "Robert A. Rushing",
+        "Teri E. Schwartz",
+        "Charles E. Sheetz",
+        "Celine P. Shimizu",
+        "Amy Villarejo",
+        "C. Fabian Wagmister",
+        "Shelleen M. Greene",
+        "Rory M. Kelly",
+        "Ellen C. Scott",
+        "Jasmine N. Trice",
+        "Shawn G. VanCour",
+    ],
+
+    "UCLA Gender Studies": [
+        "Juliann Anesi",
+        "Heather Berg",
+        "Alisa Bierria",
+        "Dan Bustillo",
+        "Giancarlo Cornejo",
+        "Joshua Javier Guzmán",
+        "Mashinka Firunts Hakopian",
+        "Ju Hui Judy Han",
+        "Grace Hong",
+        "Zeynep K. Korkman",
+        "Rachel C. Lee",
+        "Uri McMillan",
+        "Nancy Marie Mithlo",
+        "Safiya Umoja Noble",
+        "Sherene H. Razack",
+        "Sarah T. Roberts",
+        "Shannon Speed",
+        "Christine Taitano Delisle",
+        "Sharon Traweek",
+        "Juliet A. Williams",
+    ],
+
+    "UCLA Health Policy and Management": [
+        "Roshan Bastani",
+        "Arturo Vargas Bustamante",
+        "Daniel Eisenberg",
+        "Joann G. Elmore",
+        "Jose J. Escarce",
+        "Susan L. Ettner",
+        "Julio Frenk",
+        "Patricia A. Ganz",
+        "Lillian Gelberg",
+        "Jessica D. Gipson",
+        "Beth A. Glenn",
+        "David E. Hayes-Bautista",
+        "S. Jody Heymann",
+        "Felicia S. Hodge",
+        "Moira Inkelas",
+        "Clifford Y. Ko",
+        "Mark S. Litwin",
+        "James A. Macinko Jr.",
+        "Carol M. Mangione",
+        "Vickie M. Mays",
+        "Mark A. Peterson",
+        "Ninez A. Ponce",
+        "Ya-Chen Tina Shih",
+        "Karen Woo",
+        "Elizabeth M. Yano",
+        "Xi Zhu",
+        "Frederick J. Zimmerman",
+        "Kristen R. Choi",
+        "Jennifer A. Wagman",
+        "Erika L. Crable",
+        "Vilsa E. Curto",
+        "Olivia S. Jung",
+        "Kathryn M. Leifheit",
+        "Kekoa Taparra",
+        "Naomi B. Zewde",
+    ],
+
+    "UCLA Institute of the Environment and Sustainability": [
+        "Alan Barreca",
+        "William Boyd",
+        "Magali (Maggie) Delmas",
+        "Elizabeth DeLoughrey",
+        "Robert Eagle",
+        "Alex Hall",
+        "Ursula K. Heise",
+        "Liz Koslov",
+        "Karen Aline McKinnon",
+        "Alesia Montgomery",
+        "Deepak Rajagopal",
+        "Marilyn Raphael",
+        "Pablo Saide",
+        "H. Bradley Shaffer",
+        "Monica L. Smith",
+        "Aradhna Tripati",
+    ],
+
+    "UCLA Integrative Biology & Physiology": [
+        "Gene D. Block",
+        "Stephanie M. Correa",
+        "Rachelle H. Crosbie",
+        "Eric J. Deeds",
+        "Mark A. Frye",
+        "David L. Glanzman",
+        "Elaine Y. Hsiao",
+        "Ketema N. Paul",
+        "Patricia E. Phelps",
+        "Gina R. Poe",
+        "Amy C. Rowat",
+        "Barnett A. Schlinger",
+        "Claudio J. Villanueva",
+        "David W. Walker",
+        "Stephanie A. White",
+        "Roy Wollman",
+        "Xinshu Grace Xiao",
+        "Xia Yang",
+        "Beau Alward",
+        "Kacie D. Deters",
+        "Stephanie Leal",
+        "Duncan B. Leitch",
+        "Pearl J. Quijada",
+        "Valerie Tornini",
+    ],
+
+    "UCLA Labor Studies": [
+        "Heather Berg",
+        "Jennifer Jihye Chun",
+        "Tobias Higbie",
+        "Noah D. Zatz",
+        "Chris Zepeda-Millan",
+    ],
+
+    "UCLA Law": [
+        "Bryonn R. Bain",
+        "Stephen M. Bainbridge",
+        "LaToya J. Baldwin Clark",
+        "Steven A. Bank",
+        "Stuart A. Banner",
+        "William C. Boyd",
+        "Taimie L. Bryant",
+        "Daniel J. Bussel",
+        "Alejandro E. Camacho",
+        "Ann E. Carlson",
+        "Kimberly A. Clausing",
+        "Beth A. Colgan",
+        "Kimberle W. Crenshaw",
+        "Scott L. Cummings",
+        "Sharon Dolovich",
+        "Ingrid V. Eagly",
+        "Blake E.B. Emerson",
+        "Joseph R. Fishkin",
+        "Cary C. Franklin",
+        "Stephen A. Gardbaum",
+        "Mark D. Greenberg",
+        "Ariela J. Gross",
+        "Cheryl I. Harris",
+        "Richard L. Hasen",
+        "Barbara Herman",
+        "Jerry Kang",
+        "Sung Hui Kim",
+        "Russell Korobkin",
+        "Máximo Langer",
+        "Douglas G. Lichtman",
+        "David W. Marcus",
+        "Mark P. McKenna",
+        "Jon D. Michaels",
+        "Jamelia Morgan",
+        "Hiroshi Motomura",
+        "Neil W. Netanel",
+        "Jason S. Oh",
+        "James J. Park",
+        "K-Sue Park",
+        "Edward A. Parson",
+        "Sunita Patel",
+        "Laura G. Pedraza Fariña",
+        "Mark A. Peterson",
+        "Kal Raustiala",
+        "Fernán Restrepo",
+        "Angela R. Riley",
+        "Richard H. Sander",
+        "Joanna C. Schwartz",
+        "Andrew D. Selbst",
+        "Seana Shiffrin",
+        "Anna K. Spain Bradley",
+        "Kirk J. Stark",
+        "Richard H. Steinberg",
+        "Rebecca Stone",
+        "Xiyin Tang",
+        "Sherod Thaxton",
+        "Andrew Verstein",
+        "John D. Villasenor",
+        "Alex L. Wang",
+        "Michael E. Waterstone",
+        "Lindsay F. Wiley",
+        "Adam D. Winkler",
+        "Jonathan M. Zasloff",
+        "Noah D. Zatz",
+        "Yutian An",
+        "Alexander L. Arnold",
+        "Shirin S. Bakhshay",
+        "Fanna Gamal",
+        "Brian D. Highsmith",
+        "Leslie N. Johns",
+        "Aaron M. Littman",
+        "Lauren V. van Schilfgaarde",
+    ],
+
+    "UCLA Music": [
+        "James K. Bass",
+        "Jan N. Berry Baker",
+        "Regina D. Carter-Garnett",
+        "Che-Yen B. Chen",
+        "Lily Chen-Hafteck",
+        "Vladimir Chernov",
+        "Travis J. Cross",
+        "Richard D. Danielpour",
+        "James E. Darrah",
+        "Michael E. Dean",
+        "Inna Faliks",
+        "Juliana K. Gondek",
+        "Ben Hong",
+        "William A. Kinderman",
+        "Ian Krouse",
+        "David S. Lefkowitz",
+        "Jens H. Lindemann",
+        "Neal H. Stulberg",
+        "Michael Salim Washington",
+        "David J. Kaplan",
+        "Kay K. Rhie",
+        "Melissa Bilal",
+        "Johanna S. Gamboa-Kroesen",
+        "Mike C. Lee",
+        "Justin C. McManus",
+    ],
+
+    "UCLA Near Eastern Languages & Cultures": [
+        "Khaled M. Abou El Fadl",
+        "Carol A. Bakhos",
+        "Aaron A. Burke",
+        "Kathlyn Kara M. Cooney",
+        "Michael D. Cooperson",
+        "S. Peter Cowe",
+        "Nouri Gana",
+        "William M. Schniedewind",
+        "M. Rahim Shayegan",
+        "Susan E. Slyomovics",
+        "Domenico Ingenito",
+        "Gina V. Konstantopoulos",
+        "Asma Sayeed",
+        "Luke B. Yarbrough",
+        "Solange Ashby",
+        "Catherine E. Bonesho",
+        "Lara L. Fabian",
+        "Anthony D. Yates",
+        "Aomar Boum",
+        "Nile Green",
+    ],
+
+    "UCLA Slavic, East European & Eurasian Languages & Cultures": [
+        "Lilya Kaganovsky",
+        "Roman Koropeckyj",
+        "Gail D. Lenhoff",
+        "Igor Pilshchikov",
+        "Ronald W. Vroon",
+        "Tanya Ivanova-Sullivan",
+        "Vadim Shneyder",
+    ],
+
+    "UCLA Social Welfare": [
+        "Ron Avi Astor",
+        "David Cohen",
+        "Ian W. Holloway",
+        "Poco D. Kernsmith",
+        "Ananya Roy",
+        "Laura Wray-Lake",
+        "Leyla Karimli",
+        "Lené F. Levy-Storms",
+        "Amy E. Ritterbusch",
+        "Carlos E. Santos",
+        "Latoya A. Small",
+        "Bianca D.M. Wilson",
+        "Tatiana Londoño",
+        "Judith L. Perrigo",
+        "Cindy C. Sangalang",
+        "Sicong Summer Sun",
+        "David C. Turner III",
+    ],
+
+    "UCLA Society and Genetics": [
+        "Patrick Allard",
+        "Danielle Carr",
+        "Soraya de Chadarevian",
+        "Nanibaa’ Garrison",
+        "Wayne Grody",
+        "Terence Keel",
+        "Christopher Kelty",
+        "Hannah Landecker",
+        "Jenny Chen Lu",
+        "Jessica Lynch",
+        "Megan McEvoy",
+        "Aaron Panofsky",
+        "Nicholas Shapiro",
+        "Valerie Tornini",
+        "Bharat Venkat",
+    ],
+
+    "UCLA Spanish & Portuguese": [
+        "Adriana J. Bergero",
+        "Verónica Cortínez",
+        "John C. Dagenais",
+        "Maria Maite T. de Zubiaurre",
+        "Barbara Fuchs",
+        "José Luiz Passos",
+        "Maarten H. van Delden",
+        "Patricia Arroyo Calderón",
+        "Ji Young Kim",
+        "Patrícia S. Lino",
+        "Jorge Marturano",
+        "Victoria E. Mateu",
+        "Javier Patiño Loira",
+        "Nohora A. Arrieta Fernández",
+        "Alejandro Castro",
+        "Rodrigo Ranero",
+    ],
+
+    "UCLA Theater": [
+        "J. Ed Araiza",
+        "Bryonn R. Bain",
+        "Jeffrey A. Burke",
+        "Jennifer M. Chang",
+        "Myung Hee A. Cho",
+        "Lap Chi Chu",
+        "Chrisi Karvonides-Dushenko",
+        "Suk-Young Kim",
+        "Brian E. Kite",
+        "Deborah Nadoolman Landis",
+        "Sean A. Metzger",
+        "Judith E. Moreland",
+        "Sylvan M. Oswald",
+        "Marike A. Splint",
+        "Dominic A. Taylor",
+        "Michelle Liu Carriger",
+        "Adam Rigg",
+        "Felipe Cervera",
+        "Malika O. Oyetimein",
+        "Angela L. Robinson",
+    ],
+
+    "UCLA Urban Planning": [
+        "Eric R. Avila",
+        "Evelyn A. Blumenberg",
+        "Dana Cuff",
+        "Susanna B. Hecht",
+        "Michael C. Lens",
+        "Anastasia Loukaitou-Sideris",
+        "Michael K. Manville",
+        "Adam S. Millard-Ball",
+        "Paavo Monkkonen",
+        "Vinit Mukhija",
+        "Deepak Rajagopal",
+        "Ananya Roy",
+        "Michael A. Stoll",
+        "Michael C. Storper",
+        "Veronica Terriquez",
+        "V. Kelly Turner",
+        "Karen N. Umemoto",
+        "Abel Valenzuela Jr.",
+        "Amada Armenta",
+        "Kian Goh",
+        "Veronica Herrera",
+        "José C. Loya",
+        "Kirsten Schwarz",
+        "Minjee Kim",
+        "Elizabeth C. Koslov",
+        "Marques A. Vestal",
+    ],
+
+    "UCLA World Arts and Cultures/Dance": [
+        "Bryonn R. Bain",
+        "David H. Gere",
+        "Rebekah J. Kowal",
+        "Victoria E. Marks",
+        "Janet M. O’Shea",
+        "Lionel A. Popkin",
+        "Peter M. Sellars",
+        "Aparna Sharma",
+        "David Delgado Shorter",
+        "Anurima Banerji",
+        "Alexander J. Flynn",
+        "Miguel Gutierrez",
+        "Will J. Rawls",
+        "Tria Blu Wakpa",
+        "Ayasha C. Guerin",
+        "Kate Ladenheim",
+        "Wendy Sung",
     ],
 }
 

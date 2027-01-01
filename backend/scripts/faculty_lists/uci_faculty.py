@@ -33,7 +33,6 @@ UCI_FACULTY = {
         "Padhraic Smyth",  # machine learning, statistics
         "Ardalan Amiri Sani",  # operating systems, mobile systems
         "Elaheh Bozorgzadeh",  # embedded systems
-        "Michael Carey",  # databases
         "Brian Demsky",  # software engineering, programming languages
         "Michael Dillencourt",  # algorithms
         "Nikil Dutt",  # embedded systems, computer architecture
@@ -67,7 +66,10 @@ UCI_FACULTY = {
         "Unnat Jain",  # machine learning
         "Sang-Woo Jun",  # computer architecture
         "Ioannis Panageas",  # algorithms
-        "Thomas Yeh",  # systems
+        "Judy Hoffman",  # on the department page (Jan 2027)
+        "Sandy Irani",  # on the department page (Jan 2027)
+        "Sven Koenig",  # on the department page (Jan 2027)
+        "Paul Pearce",  # on the department page (Jan 2027)
     ],
 
     "UCI Electrical Engineering & Computer Science": [
@@ -83,11 +85,9 @@ UCI_FACULTY = {
         "Ozdal Boyraz",  # photonics
         "Peter Burke",  # electronics
         "Filippo Capolino",  # electromagnetics
-        "Zhongping Chen",  # biophotonics
         "Rainer Doemer",  # system design
         "Franco De Flaviis",  # antennas
         "Glenn Healey",  # image processing
-        "Stuart Kleinfelder",  # sensors
         "Michael Green",  # circuits
         "Hung Cao",  # bioelectronics
         "Aparna Chandramowlishwaran",  # high-performance computing
@@ -97,15 +97,25 @@ UCI_FACULTY = {
         "Mohammad Al Faruque",  # embedded systems, CPS
         "Rahim Esfandyar-Pour",  # biosensors
         "Sitao Huang",  # FPGA
+        "A. Lee Swindlehurst",  # on the department page (Jan 2027)
+        "Athina Markopoulou",  # on the department page (Jan 2027)
+        "Fabio Pasqualetti",  # on the department page (Jan 2027)
+        "Terry Sanger",  # on the department page (Jan 2027)
+        "Maxim Shcherbakov",  # on the department page (Jan 2027)
+        "Yanning Shen",  # on the department page (Jan 2027)
+        "Chen-Yu (Phillip) Sheu",  # on the department page (Jan 2027)
+        "Yasser Shoukry",  # on the department page (Jan 2027)
+        "Keyue Smedley",  # on the department page (Jan 2027)
+        "Boris Vaisband",  # on the department page (Jan 2027)
+        "Zhiying Wang",  # on the department page (Jan 2027)
+        "Fei Xia",  # on the department page (Jan 2027)
     ],
 
     "UCI Mechanical & Aerospace Engineering": [
         "Tryphon Georgiou",  # control theory
-        "J. Michael McCarthy",  # robotics, mechanisms
         "Dimitri Papamoschou",  # aeroacoustics
         "William Sirignano",  # combustion
         "Jack Brouwer",  # fuel cells, energy
-        "Donald Dabdub",  # atmospheric modeling
         "Manuel Gamero-Castano",  # propulsion
         "Faryar Jabbari",  # control systems
         "Solmaz Kia",  # control, robotics
@@ -118,13 +128,18 @@ UCI_FACULTY = {
         "Kelly Stephani",  # plasma physics
         "Haithem Taha",  # flight dynamics
         "Ramin Bostanabad",  # design optimization
-        "Penghui Cao",  # materials
         "Jaeho Lee",  # thermal transport
         "Jacqueline Huynh",  # biomechanics
         "Perry Johnson",  # turbomachinery
         "Bihter Padak",  # combustion
         "Xian Shi",  # propulsion
         "Yuri Shimane",  # astrodynamics
+        "Andrei Shkel",  # on the department page (Jan 2027)
+        "Camilo Velez Cuervo",  # on the department page (Jan 2027)
+        "Alexandra Voloshina",  # on the department page (Jan 2027)
+        "Xizheng Wang",  # on the department page (Jan 2027)
+        "Yun Wang",  # on the department page (Jan 2027)
+        "Yoonjin Won",  # on the department page (Jan 2027)
     ],
 
     "UCI Civil & Environmental Engineering": [
@@ -150,6 +165,10 @@ UCI_FACULTY = {
         "Matthew Dean",  # geotechnical
         "Shakira Hobbs",  # environmental engineering
         "Christopher Olivares Martinez",  # hydrology
+        "Yu Otsuki",  # on the department page (Jan 2027)
+        "Diego Rosso",  # on the department page (Jan 2027)
+        "Brett Sanders",  # on the department page (Jan 2027)
+        "Jean-Daniel Saphores",  # on the department page (Jan 2027)
     ],
 
     "UCI Biomedical Engineering": [
@@ -166,6 +185,19 @@ UCI_FACULTY = {
         "Jered Haun",  # nanomedicine
         "Elliot Hui",  # microdevices
         "Fangyuan Ding",  # neural engineering
+        "Arash Kheradvar",  # on the department page (Jan 2027)
+        "Michelle Khine",  # on the department page (Jan 2027)
+        "Abraham Lee",  # on the department page (Jan 2027)
+        "Chang Liu",  # on the department page (Jan 2027)
+        "Wendy Liu",  # on the department page (Jan 2027)
+        "Beth Lopour",  # on the department page (Jan 2027)
+        "Joshua Mauney",  # on the department page (Jan 2027)
+        "Zoran Nenadic",  # on the department page (Jan 2027)
+        "Ronke Olabisi",  # on the department page (Jan 2027)
+        "Pim Oomen",  # on the department page (Jan 2027)
+        "Daryl Preece",  # on the department page (Jan 2027)
+        "Gurneet Sangha",  # on the department page (Jan 2027)
+        "Liangzhong (Shawn) Xiang",  # on the department page (Jan 2027)
     ],
 
     "UCI Chemical & Biomolecular Engineering": [
@@ -181,6 +213,9 @@ UCI_FACULTY = {
         "Erdem Sasmaz",  # catalysis
         "Herdeline Ann Ardona",  # biomaterials
         "Quinton Smith",  # stem cells
+        "Nancy Da Silva",  # on the department page (Jan 2027)
+        "Ryan Hayes",  # on the department page (Jan 2027)
+        "Ali Mohraz",  # on the department page (Jan 2027)
     ],
 
     "UCI Materials Science & Engineering": [
@@ -243,28 +278,25 @@ UCI_FACULTY = {
         "Martin Zeman",  # set theory
         "Xiangwen Zhang",  # PDEs
         "Yifeng Yu",  # PDEs
+        "Jun Allard",  # on the department page (Jan 2027)
     ],
 
     "UCI Statistics": [
-        "Scott Bartell",  # biostatistics
-        "Sam Behseta",  # Bayesian statistics
         "Veronica Berrocal",  # spatial statistics
-        "Carter Butts",  # social networks
         "Hengrui Cai",  # causal inference
         "Daniel Gillen",  # biostatistics
-        "Matthew Harding",  # econometrics
-        "Ivan Jeliazkov",  # Bayesian econometrics
         "Ana Maria Kenney",  # biostatistics
-        "Stephan Mandt",  # machine learning
         "Volodymyr Minin",  # computational biology
         "Bin Nan",  # biostatistics
         "Tianchen Qian",  # causal inference
         "Arka Saha",  # machine learning
         "Babak Shahbaba",  # Bayesian methods
         "Weining Shen",  # Bayesian statistics
-        "Padhraic Smyth",  # machine learning
         "Hal Stern",  # Bayesian methods
-        "Erik Sudderth",  # machine learning
+        "Sebastien Haneuse",  # on the department page (Jan 2027)
+        "Zhaoxia Yu",  # on the department page (Jan 2027)
+        "Wenzhuo Zhou",  # on the department page (Jan 2027)
+        "Wanrong Zhu",  # on the department page (Jan 2027)
     ],
 
     "UCI Physics & Astronomy": [
@@ -272,12 +304,9 @@ UCI_FACULTY = {
         "Aaron J. Barth",  # galaxies
         "Christopher P. J. Barty",  # ultrafast lasers
         "Steven W. Barwick",  # particle astrophysics
-        "James S. Bullock",  # cosmology
         "David A. Buote",  # X-ray astronomy
         "David W. Casper",  # particle physics
         "Mu-chun Chen",  # particle theory
-        "Zachary Fisk",  # condensed matter
-        "Herbert Hamber",  # quantum gravity
         "William W. Heidbrink",  # plasma physics
         "Wilson Ho",  # surface physics
         "Manoj Kaplinghat",  # dark matter
@@ -285,8 +314,6 @@ UCI_FACULTY = {
         "Ilya N. Krivorotov",  # spintronics
         "Andrew J. Lankford",  # particle physics
         "Zhihong Lin",  # plasma physics
-        "Roger D. McWilliams",  # plasma physics
-        "William R. Molzon",  # particle physics
         "Simona Murgia",  # particle astrophysics
         "Xiaoqing Pan",  # condensed matter
         "Arvind Rajaraman",  # particle theory
@@ -297,20 +324,33 @@ UCI_FACULTY = {
         "Yuri Shirman",  # particle theory
         "Albert Siryaporn",  # biophysics
         "Zuzanna S. Siwy",  # nanopores
-        "Tammy Ann Smecker-Hane",  # stellar populations
-        "Henry W. Sobel",  # neutrino physics
         "Javier D. Sanchez-Yamagishi",  # 2D materials
-        "Agnes C. Taffard",  # particle physics
+        "Anyes C. Taffard",  # particle physics
         "Timothy Tait",  # particle theory
         "Toshiki Tajima",  # plasma physics
-        "Virginia L. Trimble",  # astrophysics
         "Steven R. White",  # computational physics
         "Daniel O. Whiteson",  # particle physics
         "Ruqian Wu",  # condensed matter
         "Jing Xia",  # condensed matter
-        "Houlin Xin",  # electron microscopy
-        "Gaurang Yodh",  # cosmic rays
+        "Huolin Xin",  # electron microscopy
         "Clare C. Yu",  # condensed matter
+        "Jun Allard",  # on the department page (Jan 2027)
+        "Jianming Bian",  # on the department page (Jan 2027)
+        "Alexander L. Chernyshev",  # on the department page (Jan 2027)
+        "Michael Cooper",  # on the department page (Jan 2027)
+        "Asantha R. Cooray",  # on the department page (Jan 2027)
+        "Michael B. Dennin",  # on the department page (Jan 2027)
+        "Franklin Dollar",  # on the department page (Jan 2027)
+        "Jonathan L. Feng",  # on the department page (Jan 2027)
+        "Andre Frankenthal",  # on the department page (Jan 2027)
+        "Luis A. Jauregui",  # on the department page (Jan 2027)
+        "Howard Lee",  # on the department page (Jan 2027)
+        "Shirley Li",  # on the department page (Jan 2027)
+        "Judit Romhanyi",  # on the department page (Jan 2027)
+        "Thomas Scaffidi",  # on the department page (Jan 2027)
+        "Aomawa Shields",  # on the department page (Jan 2027)
+        "Peter Taborek",  # on the department page (Jan 2027)
+        "Jin Yu",  # on the department page (Jan 2027)
     ],
 
     "UCI Chemistry": [
@@ -346,26 +386,24 @@ UCI_FACULTY = {
         "Eric Potma",  # microscopy
         "Jennifer Prescher",  # chemical biology
         "Sergey Pronin",  # organic chemistry
-        "Athan Shaka",  # NMR
         "Matt Sheldon",  # physical chemistry
         "Manabu Shiraiwa",  # atmospheric chemistry
         "Seunghyun Sim",  # materials chemistry
         "James Smith",  # atmospheric chemistry
         "David Van Vranken",  # organic chemistry
         "Christopher Vanderwal",  # organic chemistry
-        "Gregory Weiss",  # chemical biology
         "Jenny Yang",  # inorganic chemistry
+        "Seth Cohen",  # on the department page (Jan 2027)
+        "Zhihao Cui",  # on the department page (Jan 2027)
     ],
 
     "UCI Earth System Science": [
         "Jane Wilson Baldwin",  # climate dynamics
-        "Elizabeth Derse Crook",  # marine chemistry
         "Claudia I. Czimczik",  # biogeochemistry
         "Henri Drake",  # ocean modeling
         "Ellen Druffel",  # radiocarbon
         "Benis Egoh",  # ecosystem services
         "Mark England",  # climate modeling
-        "Julie Elizabeth Ferguson",  # biogeochemistry
         "Lyssa Freese",  # remote sensing
         "Michael L. Goulden",  # ecosystem ecology
         "Alex B. Guenther",  # atmospheric chemistry
@@ -395,19 +433,15 @@ UCI_FACULTY = {
         "Matthew Bracken",  # marine ecology
         "Adriana Briscoe",  # evolutionary genetics
         "Nancy T. Burley",  # behavioral ecology
-        "Diane Campbell",  # plant evolution
         "Kwasi Connor",  # ecophysiology
         "Monica Daley",  # locomotion
-        "J.J. Emerson",  # genomics
         "Celia Faiola",  # atmospheric biology
         "Steven Frank",  # evolutionary biology
         "Brandon Gaut",  # plant genomics
         "Donovan German",  # physiology
         "Tobin J. Hammer",  # microbiome
         "Travis Huxman",  # plant ecology
-        "Joleah Lamb",  # disease ecology
         "Grace Lee",  # evolution
-        "Anthony Long",  # evolutionary genetics
         "Deborah Lutterschmidt",  # physiology
         "Christopher Martinez",  # physiology
         "Adam Martiny",  # marine microbiology
@@ -417,11 +451,10 @@ UCI_FACULTY = {
         "Jose Ranz",  # genomics
         "Maria Rebolleda-Gomez",  # microbial evolution
         "Alejandra Rodriguez Verdugo",  # experimental evolution
-        "Michael Rose",  # evolutionary biology
         "Cascade Sorte",  # marine ecology
         "Celia Symons",  # ecology
-        "Kevin Thornton",  # population genetics
         "Kathleen Treseder",  # ecosystem ecology
+        "Katherine Xue",  # on the department page (Jan 2027)
     ],
 
     "UCI Molecular Biology & Biochemistry": [
@@ -437,7 +470,6 @@ UCI_FACULTY = {
         "Yilin Hu",  # nitrogen fixation
         "Christopher C.W. Hughes",  # vascular biology
         "Matthew Inlay",  # stem cells
-        "Anthony A. James",  # mosquito genetics
         "Mei Kong",  # cancer metabolism
         "Melissa Lodoen",  # immunology
         "Ray Luo",  # computational biology
@@ -453,13 +485,13 @@ UCI_FACULTY = {
         "Katrine Whiteson",  # microbiome
         "Travis Wiles",  # host-microbe
         "Katherine Xue",  # virology
+        "Matthew Evans",  # on the department page (Jan 2027)
+        "Chenghan Li",  # on the department page (Jan 2027)
     ],
 
     "UCI Neurobiology & Behavior": [
         "Mathew Blurton-Jones",  # stem cells
-        "Lawrence Cahill",  # memory
         "Elizabeth Chrastil",  # spatial navigation
-        "Susana Cohen-Cory",  # neural development
         "Karina Cramer",  # auditory development
         "Norbert Fortin",  # memory
         "Christie Fowler",  # addiction
@@ -473,15 +505,15 @@ UCI_FACULTY = {
         "Bruce McNaughton",  # memory
         "Raju Metherate",  # auditory cortex
         "Diego Pizzagalli",  # depression
-        "Eitan Schechtman-Drayman",  # sleep
+        "Eitan Schechtman",  # sleep
         "Craig Stark",  # memory
         "Georg Striedter",  # brain evolution
-        "Katumi Sumikawa",  # synaptic plasticity
         "Vivek Swarup",  # neurogenomics
         "Leslie Thompson",  # Huntington's
         "Marcelo Wood",  # epigenetics
         "Huixin Xu",  # Alzheimer's
         "Michael Yassa",  # memory
+        "Sean Piantadosi",  # on the department page (Jan 2027)
     ],
 
     # ==========================================================================
@@ -529,7 +561,6 @@ UCI_FACULTY = {
         "Barbara Dosher",  # perception
         "Emily Grossman",  # visual perception
         "Gregory Hickok",  # language
-        "Jeffrey Krichmar",  # computational neuroscience
         "Michael Lee",  # computational cognitive science
         "Anna Leshinskaya",  # semantic memory
         "Mimi Liljeholm",  # decision-making
@@ -543,6 +574,7 @@ UCI_FACULTY = {
         "Ramesh Srinivasan",  # cognitive neuroscience
         "Mark Steyvers",  # computational cognition
         "Joachim Vandekerckhove",  # computational modeling
+        "Lakshmi Govindarajan",  # on the department page (Jan 2027)
     ],
 
     "UCI Psychological Science": [
@@ -567,13 +599,17 @@ UCI_FACULTY = {
         "Angela Lukowski",  # memory development
         "Paul K. Piff",  # social psychology
         "Alyson Zalta",  # trauma
+        "Pia Dietze",  # on the department page (Jan 2027)
+        "Peter H. Ditto",  # on the department page (Jan 2027)
+        "Tao Jiang",  # on the department page (Jan 2027)
+        "Oliver Sng",  # on the department page (Jan 2027)
+        "Denise Werchan",  # on the department page (Jan 2027)
+        "DeWayne Williams",  # on the department page (Jan 2027)
     ],
 
     "UCI Informatics": [
         "Elena Agapie",  # HCI, health
         "Iftekhar Ahmed",  # software engineering
-        "Rebecca Black",  # digital literacy
-        "Matthew Bietz",  # CSCW
         "Stacy Branham",  # accessibility
         "Yunan Chen",  # health informatics
         "Roderic Crooks",  # critical data studies
@@ -581,9 +617,7 @@ UCI_FACULTY = {
         "Daniel Epstein",  # personal informatics
         "Joshua Garcia",  # software engineering
         "Gillian Hayes",  # HCI, accessibility
-        "Mizuko Ito",  # digital media
         "James A. Jones",  # software engineering
-        "Cristina Lopes",  # software engineering
         "Sam Malek",  # software engineering
         "Melissa Mazmanian",  # CSCW
         "Mohammad Moshirpour",  # software engineering
@@ -600,7 +634,6 @@ UCI_FACULTY = {
         "Sean Young",  # health informatics
         "Thomas Zimmermann",  # software engineering
         "Kai Zheng",  # health informatics
-        "Hadar Ziv",  # software engineering
     ],
 
     "UCI Political Science": [
@@ -624,7 +657,6 @@ UCI_FACULTY = {
         "Kevin Olson",  # political theory
         "Davin Phoenix",  # political behavior
         "Crystal Robertson",  # race and politics
-        "Shawn Rosenberg",  # political psychology
         "Kamal Sadiq",  # comparative politics
         "Charles Smith",  # African politics
         "Etel Solingen",  # international relations
@@ -641,36 +673,28 @@ UCI_FACULTY = {
         "Stanley R. Bailey",  # race and ethnicity
         "Nina Bandelj",  # economic sociology
         "Asia Bento",  # race and ethnicity
-        "Patrick Bergemann",  # organizations
         "Carter Butts",  # social networks
-        "Tony Cheng",  # criminology
-        "Laura Enriquez",  # immigration
         "Sherelle Ferguson",  # race and ethnicity
-        "Glenda M. Flores",  # Latina/o sociology
         "Kelley Fong",  # family
         "David John Frank",  # global sociology
         "Rachel Goldberg",  # demography
         "Paul Hanselman",  # education
         "Ann Hironaka",  # global sociology
         "Matt Huffman",  # organizations
-        "Nicole Iturriaga",  # criminology
-        "Valerie Jenness",  # criminology
         "Julia C. Lerch",  # global sociology
         "Mirian Martinez-Aranda",  # immigration
         "David S. Meyer",  # social movements
         "Andrew Penner",  # stratification
         "Francesca Polletta",  # social movements
-        "Maria Rendon",  # urban sociology
         "Rocio Rosales",  # immigration
         "David Schaefer",  # social networks
         "Evan Schofer",  # comparative sociology
-        "Christopher Seeds",  # criminology
         "David A. Smith",  # global sociology
         "Edward E. Telles",  # race and ethnicity
         "Kristin Turney",  # family
-        "Carolina Valdivia Ordorica",  # immigration
         "Irene Vega",  # immigration
         "Feng Wang",  # demography
+        "Yang Su",  # on the department page (Jan 2027)
     ],
 
     "UCI Population Health & Disease Prevention": [
@@ -695,5 +719,634 @@ UCI_FACULTY = {
         "Baolin Wu",  # biostatistics
         "Dabao Zhang",  # statistical genetics
         "Min Zhang",  # biostatistics
+        "Brittany Lauren Morgan Bustamante",  # on the department page (Jan 2027)
+    ],
+
+    # =============================================================================
+    # MORE DEPARTMENTS (Jan 2027, from department pages and the UC catalogs)
+    # =============================================================================
+
+    "UCI Art": [
+        "Rhea Anastas",
+        "Kevin Appel",
+        "Jennifer Bornstein",
+        "Juli Carson",
+        "Coleman Collins",
+        "Miles Coolidge",
+        "Liz Glynn",
+        "Jibade-Khalil Huffman",
+        "Jesse Colin Jackson",
+        "Simon Leung",
+        "Joseph S. Lewis III",
+        "Monica Majoli",
+        "Na Mira",
+        "Jennifer Pastor",
+        "Simon Penny",
+        "Amanda Ross-Ho",
+        "David Trend",
+    ],
+
+    "UCI Dance": [
+        "John Crawford",
+        "Jennifer Fisher",
+        "Lindsay Gilmour",
+        "Charlotte Griffin",
+        "Chad Michael Hall",
+        "Ariyan Johnson",
+        "Lar Lubovitch",
+        "Vitor Luiz",
+        "Molly Lynch",
+        "Lisa Naugle",
+        "Cyrian Reed",
+        "Alan Terricciano",
+        "Tong Wang",
+        "S. Ama Wray",
+    ],
+
+    "UCI Drama": [
+        "Lonnie Alcaraz",
+        "Andrew Borba",
+        "Richard Brestoff",
+        "Juliette Carrillo",
+        "Efren Delgadillo Jr.",
+        "Holly Poe Durbin",
+        "Michael Hooker",
+        "Daphne Lei",
+        "Tiffany Ana López",
+        "Annie Loui",
+        "Ian Munro",
+        "Yee Eun Nam",
+        "Vincent Olivieri",
+        "Andrew Palermo",
+        "Zachary Price",
+        "Bryan Reynolds",
+        "Tara Rodman",
+        "Eli Simon",
+        "Jaymi Lee Smith",
+        "Philip Thompson",
+    ],
+
+    "UCI Music": [
+        "Amy Bauer",
+        "David Brodbeck",
+        "Michael Dessen",
+        "Stephan Hammel",
+        "Dennis Kim",
+        "Irene Messoloras",
+        "Rajna Swaminathan",
+        "Darryl Taylor",
+        "Kojiro Umezaki",
+    ],
+
+    "UCI African American Studies": [
+        "Nahum Dimitri Chandler",
+        "Bridget R. Cooks",
+        "Sandra Harvey",
+        "Victoria E. Johnson",
+        "Jessica Millward",
+        "John Murillo III",
+        "Zachary Price",
+        "R. Radhakrishnan",
+        "Darryl Taylor",
+        "Frank B. Wilderson",
+    ],
+
+    "UCI Art History": [
+        "Camille Reiko Acosta",
+        "Roland Betancourt",
+        "Matthew Canepa",
+        "Bridget R. Cooks",
+        "Seungyeon Gabrielle Jung",
+        "Lyle Massey",
+        "Tyrus Miller",
+        "James Nisbet",
+        "Luiza Osorio G. Silva",
+        "Bert Winther-Tamaki",
+        "Roberta Wue",
+    ],
+
+    "UCI Asian American Studies": [
+        "Dorothy Fujita-Rony",
+        "Claire Jean Kim",
+        "James Kyung-Jin Lee",
+        "Julia H. Lee",
+        "Isabela Quintana",
+        "Judy Wu",
+    ],
+
+    "UCI Classics": [
+        "Carlo G. Cereti",
+        "Zina Giannopoulou",
+        "Andromache Karanika",
+        "Maria Pantelia",
+        "Andrew Zissos",
+    ],
+
+    "UCI Comparative Literature": [
+        "Eyal Amiran",
+        "Alicia Carroll",
+        "David H. Colmenares",
+        "Herschel Farbman",
+        "Margaux Fitoussi",
+        "John Blair Gamber",
+        "Martin Harries",
+        "Adriana Johnson",
+        "Catherine Malabou",
+        "Liron Mor",
+        "Nasrin Rahimieh",
+    ],
+
+    "UCI East Asian Studies": [
+        "Chungmoo Choi",
+        "Martin Weizong Huang",
+        "Kyung Hyun Kim",
+        "Margherita Long",
+        "Jon L Pitt",
+        "Xiao Rao",
+        "Bert Scruggs",
+        "Serk-Bae Suh",
+        "Hu Ying",
+    ],
+
+    "UCI English": [
+        "Jonathan Alexander",
+        "Elizabeth Allen",
+        "Jami Bartlett",
+        "Srimayee Basu",
+        "Nahum Dimitri Chandler",
+        "Miles Corwin",
+        "Rebecca Davis",
+        "Christopher Fan",
+        "Kyle Grady",
+        "Daniel M. Gross",
+        "Erika Hayasaki",
+        "Rebeca Helfer",
+        "Andrea Henderson",
+        "Oren Izenberg",
+        "Virginia Jackson",
+        "Joseph Jeon",
+        "Michelle Latiolais",
+        "Jerry Won Lee",
+        "Jayne Lewis",
+        "Theodore Martin",
+        "Annie McClanahan",
+        "Tyrus Miller",
+        "Valentina Montero Roman",
+        "Cole Morgan",
+        "R. Radhakrishnan",
+        "Natalie Shapero",
+        "Barry Siegel",
+        "James Steintrager",
+        "Michael Szalay",
+        "Hector Tobar",
+        "Mercedes Trigos",
+        "Irene Tucker",
+        "Georges Van Den Abbeele",
+        "Alex Walton",
+        "Claire Vaye Watkins",
+        "Monica Youn",
+    ],
+
+    "UCI European Languages & Studies": [
+        "Maxime Bey-Rozet",
+        "Anke Biendarra",
+        "Kai Evers",
+        "Christophe Litwin",
+        "Horacio Legrás",
+        "Catherine Malabou",
+        "David Pan",
+        "Georges Van Den Abbeele",
+    ],
+
+    "UCI Film & Media Studies": [
+        "Catherine Benamou",
+        "Desha Dauchan",
+        "Sohail Daulatzai",
+        "Arcelia Gutiérrez",
+        "Bambi Haggins",
+        "Kristen Hatch",
+        "Lucas Hilderbrand",
+        "Victoria E. Johnson",
+        "Prashanth Kamalakanthan",
+        "Meryem Kamil",
+        "Peter Krapp",
+        "Keiji Kunigami",
+        "Catherine Liu",
+        "Glen Mimura",
+        "Philana Payton",
+        "Allison Perlman",
+        "Bo Ruberg",
+        "Braxton Soderman",
+    ],
+
+    "UCI Gender & Sexuality Studies": [
+        "Laura Hyun Yi Kang",
+        "Rudo Mudiwa",
+        "Catherine Sameh",
+        "Jeanne Scheper",
+    ],
+
+    "UCI History": [
+        "Kevan Aguilar",
+        "Rachel Baron-Bloch",
+        "Emily Baum",
+        "Houri Berberian",
+        "Sharon Block",
+        "Alex Borucki",
+        "Vinayak Chaturvedi",
+        "Yong Chen",
+        "Ian Coller",
+        "Touraj Daryaee",
+        "Samantha De Vera",
+        "Sarah Farmer",
+        "David Fedman",
+        "Margaux Fitoussi",
+        "Andrew Highsmith",
+        "David Igler",
+        "Adria Imada",
+        "Felix Jean-Louis III",
+        "Mark LeVine",
+        "Joan Malczewski",
+        "Nancy McLoughlin",
+        "Rasul Miller",
+        "Jessica Millward",
+        "Laura Mitchell",
+        "Susan Morrissey",
+        "Nivedita Nath",
+        "Diu-Huong Nguyen",
+        "Rachel O'Toole",
+        "Allison Perlman",
+        "Renee Raphael",
+        "James Robertson",
+        "Ana Elizabeth Rosas",
+        "Chelsea Schields",
+        "Patricia Seed",
+        "Heidi Tinsman",
+        "Jeffrey Wasserstrom",
+        "Judy Tzu-Chun Wu",
+    ],
+
+    "UCI Latin American & Iberian Cultures": [
+        "Nicole T. Hughes",
+        "Horacio Legrás",
+        "Viviane Mahieux",
+        "Santiago Morales-Rivera",
+        "Rocío Pichon-Rivière",
+        "Jacobo Sefamí",
+        "Julio Torres",
+    ],
+
+    "UCI Philosophy": [
+        "Anastasia Berg",
+        "Sven Bernecker",
+        "Anna Boncompagni",
+        "Annalisa Coliva",
+        "Marcello Oreste Fiocco",
+        "Juan Garcia Torres",
+        "Jeffrey Helmreich",
+        "Aaron James",
+        "Allison Koslow",
+        "Christophe Litwin",
+        "Casey Perin",
+        "Duncan Pritchard",
+        "Katherine Ritchie",
+    ],
+
+    "UCI Anthropology": [
+        "Samar Al-Bulushi",
+        "Tom Boellstorff",
+        "Kim Fortun",
+        "Michael Fortun",
+        "David Theo Goldberg",
+        "Sherine Hamdy",
+        "Anneeth Kaur Hundle",
+        "Eleana Kim",
+        "Lilith Mahmud",
+        "George Marcus",
+        "Bill Maurer",
+        "Keith Murphy",
+        "Valerie Olson",
+        "Kristin Peterson",
+        "Justin Richland",
+        "Damien Sojoyner",
+        "António Tomás",
+        "Roxanne Varzi",
+        "Salvador Zárate",
+        "Mei Zhan",
+    ],
+
+    "UCI Chicano/Latino Studies": [
+        "Isabel F. Almeida",
+        "Belinda Campos",
+        "Anita Casavantes Bradford",
+        "Louis DeSipio",
+        "Laura Enriquez",
+        "Glenda M. Flores",
+        "Génesis Lara",
+        "Alana LeBron",
+        "Christofer A. Rodelo",
+        "Ana Elizabeth Rosas",
+        "Luis Sánchez-López",
+        "Hector Tobar",
+    ],
+
+    "UCI Global & International Studies": [
+        "Yousuf Al-Bulushi",
+        "Long T. Bui",
+        "Sylvia Croese",
+        "Eve Darian-Smith",
+        "Christopher Paul Harris",
+        "Alexander David Huezo",
+        "Yatta Kiazolu",
+        "Maria Montenegro",
+        "Tiara R. Na'puti",
+        "Brenda Nicolas",
+        "Mamyrah Prosper",
+        "Vibhuti Ramachandran",
+        "Fantasia L Shaw",
+        "Sarah Whitt",
+        "Tiffany Willoughby-Herard",
+        "Ka-eul Yoo",
+    ],
+
+    "UCI Language Science": [
+        "Richard Futrell",
+        "David Inman",
+        "Connor Mayer",
+        "Lisa Pearl",
+        "Gregory Scontras",
+        "Xin Xie",
+    ],
+
+    "UCI Logic & Philosophy of Science": [
+        "Jeffrey A. Barrett",
+        "Kenny Easwaran",
+        "Jeremy Heis",
+        "Simon Huttegger",
+        "JB Manchak",
+        "Toby Meadows",
+        "Cailin O'Connor",
+        "Lauren Ross",
+        "Brian Skyrms",
+        "P. Kyle Stanford",
+        "James Owen Weatherall",
+        "Kai Wehmeier",
+    ],
+
+    "UCI Criminology, Law & Society": [
+        "Lee Cabatingan",
+        "Simon A. Cole",
+        "Susan Bibler Coutin",
+        "Elliott P. Currie",
+        "Amanda Geller",
+        "Julian E. Gerez",
+        "Jon Gould",
+        "Sora Han",
+        "John R. Hipp",
+        "Nicole Iturriaga",
+        "Valerie Jenness",
+        "Charis E. Kubrin",
+        "Mona Lynch",
+        "Richard McCleary",
+        "Ojmarrh Mitchell",
+        "Ana Muñiz",
+        "Emily Owens",
+        "Miguel Quintana-Navarrete",
+        "Keramet Reiter",
+        "Mercy Romero",
+        "Christopher Seeds",
+        "Eraldo Souza dos Santos",
+        "Jeffrey Swindle",
+        "George E. Tita",
+        "Carolina Valdivia Ordorica",
+    ],
+
+    "UCI Urban Planning & Public Policy": [
+        "Dominic J. Bednar",
+        "Ajay Garde",
+        "Douglas Houston",
+        "Hun Kee Kim",
+        "Jae Hong Kim",
+        "Eli Knaap",
+        "Mukul Kumar",
+        "T. William Lester",
+        "Nicholas J. Marantz",
+        "Richard Matthew",
+        "Michael Méndez",
+        "Walter Nicholls",
+        "Virginia Parks",
+        "Seth Pipkin",
+        "María G. Rendón",
+        "L. Alejandra Reyes R.C.",
+        "Nícola Ulibarrí",
+    ],
+
+    "UCI Law": [
+        "Swethaa Ballakrishnen",
+        "Mehrsa Baradaran",
+        "Mario Barnes",
+        "Joshua D. Blank",
+        "Robert S. Chang",
+        "Veena Dubal",
+        "Victor Fleischer",
+        "Howard Gillman",
+        "Andrew Gold",
+        "Kevin Haeberle",
+        "Dalié Jiménez",
+        "Sung Eun (Summer) Kim",
+        "Dana Lee",
+        "Stephen Lee",
+        "Christopher Leslie",
+        "Ji Li",
+        "Omri Marian",
+        "Carrie Menkel-Meadow",
+        "Austen Parrish",
+        "Katherine Porter",
+        "Trevor G. Reed",
+        "Tony Reese",
+        "L. Song Richardson",
+        "Kenneth W. Simons",
+        "Ji Seon Song",
+        "Ann Southworth",
+        "Shauhin Talesh",
+        "Emily Taylor Poppe",
+        "Charles Tyler",
+        "Ari Waldman",
+        "Christopher Whytock",
+        "Christopher Williams",
+    ],
+
+    "UCI Education": [
+        "June Ahn",
+        "Richard Arum",
+        "Drew Bailey",
+        "Andreas de Barros",
+        "Andres Bustamante",
+        "Gustavo Carlo",
+        "Penelope Collins",
+        "Frances Contreras",
+        "Eupha Jeanne Daramola",
+        "Shayan Doroudi",
+        "Greg Duncan",
+        "Brandy Gatlin-Nash",
+        "Paola Andrea Guerrero Rosada",
+        "Symone Gyles",
+        "Michael Hebert",
+        "Jade Jenkins",
+        "Hosun Kang",
+        "Young-Suk Kim",
+        "Judith Kroll",
+        "Nia Nixon",
+        "Fred Oswald",
+        "Emily Penner",
+        "Elizabeth Peña",
+        "Stephanie Reich",
+        "Katherine Rhodes",
+        "Lindsey Richland",
+        "Rossella Santagata",
+        "Asli Sezen-Barrie",
+        "Lena Shi",
+        "Sandra Simpkins",
+        "Mark Warschauer",
+        "Julie Washington",
+        "Di Xu",
+    ],
+
+    "UCI Merage School of Business": [
+        "Vibhanshu Abhishek",
+        "Noah Askin",
+        "Christopher W. Bauman",
+        "Patrick Bergemann",
+        "Behnaz Bojd",
+        "Tonya Williams Bradford",
+        "Vidyanand (VC) Choudhary",
+        "Elizabeth Chuk",
+        "N. Edward Coulson",
+        "Imran Currim",
+        "Sanjeev Dewan",
+        "Zuguang Gao",
+        "Luyi Gui",
+        "Manuel Hoffmann",
+        "Jingyuan Hu",
+        "Chong Huang",
+        "John Joseph",
+        "Byungwook Kim",
+        "Sharon Koppman",
+        "Loraine Lau-Gesk",
+        "Ming D. Leung",
+        "Chuchu Liang",
+        "Ben Lourie",
+        "Radhika Lunawat",
+        "Tingting Nian",
+        "Gerardo Okhuysen",
+        "Connie Pechmann",
+        "Luke Rhee",
+        "Violina Rindova",
+        "Hope Schau",
+        "Christopher Schwarz",
+        "Devin M. Shanthikumar",
+        "Jinfei Sheng",
+        "Eric Spangenberg",
+        "Zheng Sun",
+        "John Turner",
+        "Rajeev Tyagi",
+        "Kalinda Ukanwa",
+        "Ian O. Williamson",
+        "Franco Wong",
+        "Mingdi Xin",
+        "Yuhai Xuan",
+        "Shuya Yin",
+        "Maia Young",
+        "Amy Zhao-Ding",
+        "Lu Zheng",
+    ],
+
+    "UCI Pharmaceutical Sciences": [
+        "Lauren Albrecht",
+        "Nicole Avalon",
+        "Claudia Benavente",
+        "John Chaput",
+        "Olivier Civelli",
+        "Suzann Duan",
+        "Stephen Hanessian",
+        "Naoto Hoshi",
+        "Mahtab Jafari",
+        "Young Jik Kwon",
+        "Andrej Luptak",
+        "Thomas Martínez",
+        "Glenn Micalizio",
+        "David Mobley",
+        "Brian Paegel",
+        "Thomas Poulos",
+        "Benita Sjogren",
+        "Robert Spitale",
+        "Darci Trader",
+        "Qun-Yong Zhou",
+    ],
+
+    "UCI Developmental & Cell Biology": [
+        "Kavita Arora",
+        "Scott Atwood",
+        "Lee Bardwell",
+        "Bruce Blumberg",
+        "Ken W. Cho",
+        "Aimee Lara Edinger",
+        "Dae Seok Eom",
+        "Steven P. Gross",
+        "Seungsoo Kim",
+        "Piotr Konieczny",
+        "Evgeny Kvon",
+        "Pablo Lara Gonzalez",
+        "Grant R. MacGregor",
+        "Michael J. Parsons",
+        "Maksim Plikus",
+        "Thomas F. Schilling",
+        "Xiaoyu Shi",
+        "Christine Suetterlin",
+        "Sha Sun",
+        "Katherine L. Thompson-Peer",
+        "Wenqi Wang",
+        "Rahul Warrior",
+    ],
+
+    "UCI Systems Biology": [
+        "Haleh Alimohamadi",
+        "Olivier Cinquin",
+        "Arthur D. Lander",
+    ],
+
+    "UCI Environmental & Occupational Health": [
+        "Scott Bartell",
+        "Saurabh Chatterjee",
+        "Andrea De Vizcaya Ruiz",
+        "Rufus Edwards",
+        "Jill Johnston",
+        "Masashi Kitazawa",
+        "Karen Lincoln",
+        "Ulrike Luderer",
+        "Marizen Ramirez",
+        "David Richardson",
+        "Nicole Sparks",
+        "Veronica Vieira",
+        "Jun Wu",
+    ],
+
+    "UCI Health, Society & Behavior": [
+        "Bernadette Boden-Albala",
+        "Tim Bruckner",
+        "Jason A. Douglas",
+        "Alein Haro-Ramos",
+        "Suellen Hopfer",
+        "Jessica Jones-Smith",
+        "Cynthia Lakon",
+        "Alana LeBrón",
+        "Brandy Lipton",
+        "Brittany Morey",
+        "Denise Diaz Payán",
+        "Annie Ro",
+        "Dylan Roby",
+        "Sora Park Tanjasiri",
+        "Leigh Turner",
+        "Kristina Uban",
     ],
 }
